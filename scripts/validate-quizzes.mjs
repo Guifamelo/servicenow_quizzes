@@ -33,6 +33,26 @@ for (const id of configs) {
   if (missing.length) fail('IDs inexistentes', missing);
 }
 
+console.log('\n=== Pacotes de 65 (Rota C) ===');
+const packs = ['pacote-1', 'pacote-2', 'pacote-3'].map((id) =>
+  JSON.parse(fs.readFileSync(path.join(root, 'src/data/quizzes', id + '.json'), 'utf8')));
+const seen = new Map();
+for (const p of packs) {
+  if (p.questionIds.length !== 65) fail(p.id, 'deve ter 65 questões, tem', p.questionIds.length);
+  if (p.questionCount !== p.questionIds.length) fail(p.id, 'questionCount inconsistente');
+  for (const qid of p.questionIds) {
+    if (!bankIds.has(qid)) fail(p.id, 'ID inexistente', qid);
+    if (seen.has(qid)) fail(qid, 'aparece em', seen.get(qid), 'e', p.id);
+    seen.set(qid, p.id);
+  }
+  const doms = {};
+  p.questionIds.forEach((qid) => { const d = bankMap.get(qid)?.domain; doms[d] = (doms[d] || 0) + 1; });
+  console.log(`  ${p.id}: ${p.questionIds.length} questões |`, Object.entries(doms).map(([d, n]) => `${d} ${n}`).join(', '));
+}
+const uncovered = bank.filter((q) => !seen.has(q.id)).map((q) => q.id);
+if (uncovered.length) fail('questões fora dos pacotes:', uncovered);
+console.log('  Cobertura:', seen.size, '/', bank.length, '| sem repetição entre pacotes:', seen.size === packs.reduce((a, p) => a + p.questionIds.length, 0));
+
 console.log('\n=== Simulação de ordem aleatória (2 tentativas quiz-30) ===');
 const cfg30 = JSON.parse(fs.readFileSync(path.join(root, 'src/data/quizzes/quiz-30.json'), 'utf8'));
 function shuffle(arr) {

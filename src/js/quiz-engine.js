@@ -5,6 +5,7 @@
 //   buildPicker : (ctx) => html da tela inicial (opcional; padrão = 5 simulados)
 //   getModeLabel: (modeId) => rótulo legível (opcional)
 //   loadData    : async () => carrega dados extras (opcional; padrão = quizzes fixos)
+//   quizFiles   : nomes dos quizzes fixos em src/data/quizzes/ (padrão = 30/40/50/75)
 const PAGE = window.QUIZ_PAGE || {};
 const HISTORY_KEY = 'cisdf_quiz_history_v2';
 const SESSION_KEY = PAGE.sessionKey || 'cisdf_session_v1';
@@ -96,7 +97,7 @@ function startTestWithIds(modeId, ids){
 }
 
 async function loadQuizConfigs(){
-  const files = ['quiz-30','quiz-40','quiz-50','quiz-75'];
+  const files = PAGE.quizFiles || ['quiz-30','quiz-40','quiz-50','quiz-75'];
   const bankIds = new Set(questionBank.map(q=>q.id));
   quizConfigs = [];
   for(const file of files){
@@ -198,7 +199,7 @@ function showIdleScreen(){
   quizArea.style.display = 'block';
   resultsArea.style.display = 'none';
   quizArea.innerHTML = typeof PAGE.buildPicker === 'function'
-    ? PAGE.buildPicker({ questionBank, studyMeta, history: getHistory() })
+    ? PAGE.buildPicker({ questionBank, studyMeta, quizConfigs, history: getHistory() })
     : buildModePickerHtml();
   document.getElementById('qNumLabel').textContent = '0';
   document.getElementById('qTotalLabel').textContent = questionBank.length;
