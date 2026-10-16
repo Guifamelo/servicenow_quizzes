@@ -1,0 +1,39 @@
+{
+  "domains": [
+    { "code": "csdm", "name": "CSDM: modelo, domínios, estágios e papéis", "short": "CSDM" },
+    { "code": "ire", "name": "IRE: identificação, reconciliação, CMDB 360", "short": "IRE" },
+    { "code": "data-manager", "name": "CMDB Data Manager (Retire/Archive/Delete/Attestation/Certification)", "short": "Data Manager" },
+    { "code": "ingestao", "name": "Ingestão: Discovery, SGC, IntegrationHub ETL, Import Sets, ACC, Service Mapping", "short": "Ingestão" },
+    { "code": "data-foundations", "name": "Data Foundations Dashboard (CMDB e CSDM) + Playbooks", "short": "Data Foundations" },
+    { "code": "class-manager", "name": "CI Class Manager e desenho de classes", "short": "Class Manager" },
+    { "code": "health", "name": "CMDB Health Dashboard", "short": "Health" },
+    { "code": "lifecycle-grupos", "name": "Lifecycle, sincronização de grupos e Asset↔CI", "short": "Lifecycle & grupos" },
+    { "code": "workspace-mapas", "name": "CMDB Workspace, mapas e Query Builder", "short": "Workspace & mapas" },
+    { "code": "duplicados", "name": "Duplicados e de-duplicação", "short": "Duplicados" }
+  ],
+  "phases": [
+    { "id": 1, "title": "Fase 1 — Fundamentos", "domains": ["csdm", "class-manager"] },
+    { "id": 2, "title": "Fase 2 — Como o dado entra", "domains": ["ingestao", "ire"] },
+    { "id": 3, "title": "Fase 3 — Como o dado se mantém saudável", "domains": ["health", "duplicados", "data-manager", "data-foundations"] },
+    { "id": 4, "title": "Fase 4 — Como o dado é consumido", "domains": ["lifecycle-grupos", "workspace-mapas"] }
+  ],
+  "levels": [
+    { "code": "fato", "name": "Fatos", "description": "Onde fica, qual aba, qual nome — memorização direta." },
+    { "code": "conceito", "name": "Conceitos", "description": "Diferença entre X e Y, propósito de cada ferramenta." },
+    { "code": "cenario", "name": "Cenários", "description": "Dado o caso, qual decisão tomar — o tipo que mais cai no exame." }
+  ],
+  "pairs": [
+    { "id": "attestation-certification", "title": "Attestation vs Certification", "hint": "O CI existe? (Attestation) vs os campos estão corretos? (Certification)" },
+    { "id": "retire-archive-delete", "title": "Retire vs Archive vs Delete", "hint": "Retire marca EOL; Archive guarda com restauração; Delete remove. Archive/Delete exigem End of Life – Retired." },
+    { "id": "health-kpis", "title": "Correctness vs Completeness vs Compliance", "hint": "Correctness = stale/orphan/duplicate; Completeness = required/recommended; Compliance = audit." },
+    { "id": "dashboards", "title": "Health Dashboard vs CMDB Data Foundations vs CSDM Data Foundations", "hint": "Health = qualidade do dado; CMDB DF = configuração vs boas práticas + playbooks; CSDM DF = alinhamento ao modelo CSDM." },
+    { "id": "scope-rules", "title": "Health Inclusion Rules vs CMDB Groups vs Data Refresh Rules vs Reconciliation Rules", "hint": "Inclusion = escopo do Health; CMDB Groups = agrupamento para scores; Data Refresh = fonte de menor prioridade após inatividade; Reconciliation = fonte autoritativa por atributo." },
+    { "id": "class-switch-upgrade", "title": "Class Switch vs Class Upgrade vs Class Downgrade", "hint": "Upgrade = para classe filha mais específica; Downgrade = para classe pai; Switch = entre classes não relacionadas." },
+    { "id": "dedup-template-remediator", "title": "De-dup Template vs Duplicate CI Remediator", "hint": "Template resolve em lote; Remediator é wizard individual (Main CI: mais antigo / mais relacionamentos)." },
+    { "id": "query-types", "title": "Service Mapping Query vs CMDB Query", "hint": "SM Query alcança tabelas não-CMDB (ex.: Incident); CMDB Query percorre relacionamentos de CIs." },
+    { "id": "maps", "title": "Relationship Map vs Unified Map", "hint": "Relationship Map = conexões diretas entre CIs; Unified Map = topologia do serviço com painel contextual (Related items)." },
+    { "id": "ingest-methods", "title": "Import Set vs IntegrationHub ETL vs Service Graph Connector vs Table API", "hint": "SGC = menor tech debt e maior time-to-value; IH-ETL = usa IRE sem código; Import Set = você mantém; Table API = bypassa IRE." },
+    { "id": "groups", "title": "Managed by vs Support vs Change vs Assignment Group", "hint": "Managed by = dono da classe (Data Manager usa); Support/Change = sincronizados via Technical Service Offering; Assignment = preenchido no Change a partir do Change Group do CI." },
+    { "id": "walk-run", "title": "Walk vs Run no CSDM", "hint": "Walk = impacto em Business Services (Business Service → Application Service); Run = ofertas técnicas dirigindo operação (ex.: grupos via TSO)." }
+  ]
+}

@@ -2,11 +2,67 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=cis_df_quiz.html?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CIS-DF Practice Quiz</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CIS-DF Practice Quiz — Início</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=3">
 </head>
 <body>
-<p>Redirecionando para o quiz… <a href="cis_df_quiz.html">Clique aqui</a> se não abrir.</p>
+<div class="app">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>CIS-DF Practice Quiz</h1>
+        <div class="sub">CMDB &amp; CSDM · escolha como quer praticar</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="route-list">
+    <div class="route-card">
+      <div class="kicker">Rota A</div>
+      <h2>Simulados</h2>
+      <p>Pratique no formato do exame: questões misturadas de todos os tópicos, cronômetro e relatório completo.</p>
+      <ul>
+        <li>Quiz Completo com todas as questões</li>
+        <li>Quizzes fixos de 30, 40, 50 e 75 questões</li>
+        <li>Refazer só as erradas e histórico de tentativas</li>
+      </ul>
+      <a class="btn-primary" href="cis_df_quiz.html">Abrir simulados</a>
+    </div>
+    <div class="route-card">
+      <div class="kicker">Rota B</div>
+      <h2>Estudo por classificação</h2>
+      <p>Estude por tema, do fundamento ao consumo, e ataque os conceitos que o exame mais confunde.</p>
+      <ul>
+        <li>Trilha de estudo em 4 fases (10 domínios)</li>
+        <li>Pares confundíveis, filtros por nível e por tag</li>
+        <li>Lista de questões sinalizadas para revisão</li>
+      </ul>
+      <a class="btn-primary" href="estudo.html">Abrir estudo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Tema compartilhado com as outras páginas (mesma chave do localStorage).
+const THEME_KEY = 'cisdf-theme';
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(THEME_KEY, theme);
+  const btn = document.getElementById('themeToggle');
+  if(btn) btn.textContent = theme === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+</script>
 </body>
 </html>

@@ -10,6 +10,26 @@
     "sources": {
       "quiz_1": 70,
       "quiz_2": 125
+    },
+    "classification": {
+      "domains": [
+        "csdm",
+        "ire",
+        "data-manager",
+        "ingestao",
+        "data-foundations",
+        "class-manager",
+        "health",
+        "lifecycle-grupos",
+        "workspace-mapas",
+        "duplicados"
+      ],
+      "levels": [
+        "fato",
+        "conceito",
+        "cenario"
+      ],
+      "note": "Classificação para a trilha de estudo. Metadados (nomes, fases, pares) em src/data/study.json."
     }
   },
   "questions": [
@@ -36,7 +56,14 @@
       ],
       "explanation": "The Sell/Consume domain is the layer end users and business consumers actually interact with. Business Service is what the business offers, and Business Service Offering is the specific version/tier of it (e.g., \"Gold\" vs \"Standard\" support). Business Capability and Information Object belong to the Design domain, while Application Service and Technology Service belong to the Manage Technical Services domain.",
       "analogy": "Think of a restaurant menu: the Business Service is \"Dinner Service,\" and Business Service Offerings are the specific menu tiers customers pick from (\"Prix Fixe\" vs \"À la Carte\"). The kitchen equipment behind the scenes (Application/Technology Services) isn't what the customer orders from.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Sell/Consume",
+        "CMDB Architect"
+      ]
     },
     {
       "id": "q1-2",
@@ -58,7 +85,15 @@
       ],
       "explanation": "Service Mapping offers different discovery approaches depending on how precise you need the map to be. Connection Suggestion (pattern-based) traces real network connections between processes, so it's used where accuracy really matters (mission-critical apps). Top-down mapping starts from an entry point and is well suited to dynamic, cloud-native or containerized environments where the underlying infrastructure changes constantly.",
       "analogy": "Connection Suggestion is like tracing every wire behind your TV to know exactly what's plugged into what — precise but effort-intensive, worth it for the systems that really matter. Top-down mapping is more like glancing at the whole entertainment center and guessing the setup from what's visible — faster, and well suited to setups that get rearranged often (like cloud/container workloads).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Service Mapping",
+        "Application Service"
+      ],
+      "review": true,
+      "reviewNote": "Associações invertidas em relação a q2-122. Pela documentação, Top-down (pattern-based) é o método preciso para aplicações de missão crítica; Connection Suggestion/Tag-based servem para ambientes cloud-native. Esta versão veio de screenshot parcial e deve ser corrigida."
     },
     {
       "id": "q1-3",
@@ -83,7 +118,17 @@
       ],
       "explanation": "The Correctness KPI on the CMDB Health Dashboard checks whether CMDB data is accurate and current — it covers duplicates, orphan CIs, and staleness (CIs not updated within a defined time frame, 60 days by default). Completeness checks whether required/recommended fields are populated, and Compliance checks CIs against desired-state audits.",
       "analogy": "Completeness asks \"did you fill out the whole form?\" Compliance asks \"does the form match the rules?\" Correctness asks \"is this form still up to date, or has it gone stale in the drawer?\" Staleness is squarely a Correctness concern.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Correctness",
+        "CMDB Administrator"
+      ],
+      "pair": "health-kpis",
+      "review": true,
+      "reviewNote": "A explicação afirma staleness padrão de 60 dias; q2-11 dá 30 dias como gabarito. Confirmar o valor padrão na release em uso e alinhar as duas questões."
     },
     {
       "id": "q1-4",
@@ -108,7 +153,15 @@
       ],
       "explanation": "The CMDB Workspace is ServiceNow's central hub for everything CMDB-related — data quality, data sources, duplicates, and connector management all live there so admins don't have to hop between separate apps. Service Graph Connector Central surfaces as a tab inside this same workspace.",
       "analogy": "Think of the CMDB Workspace as mission control, and Service Graph Connector Central as one more screen on the same control panel — you don't need to walk into a different room to check it.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "fato",
+      "tags": [
+        "Service Graph Connector",
+        "CMDB Workspace",
+        "Data Owner",
+        "Platform Owner"
+      ]
     },
     {
       "id": "q1-5",
@@ -137,7 +190,15 @@
       ],
       "explanation": "An Archive policy moves CI records out of the active CMDB tables into archive tables, but keeps them retrievable for a retention period — useful for compliance or historical reference. Delete permanently removes records (no restore), Retire just marks a CI as no longer in use (it stays in the live table), and Certification is about verifying data accuracy, not removing records.",
       "analogy": "Archiving is like moving old files into a labeled storage box in the attic — out of your daily workspace, but you can still go get the box back if you need it. Deleting is shredding the paper.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Archive",
+        "Configuration Manager"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q1-6",
@@ -162,7 +223,14 @@
       ],
       "explanation": "The de-duplication dashboard in CMDB Workspace is purpose-built to surface duplicate CIs (identified via CI Identification Rules) and provide tools like the Duplicate CI Remediator to merge or resolve them in bulk, rather than hunting through generic task lists.",
       "analogy": "It's the difference between sorting your inbox manually versus using a dedicated \"find duplicate emails\" tool that shows you all the copies at once and lets you merge them in a few clicks.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "duplicados",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "De-duplication",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-7",
@@ -191,7 +259,15 @@
       ],
       "explanation": "Presenting offerings to business consumers and managing a service portfolio (what's sold/offered to the business) is exactly what the Sell/Consume domain represents — it holds Business Service, Business Service Offering, and Service Portfolio-related tables used by SPM.",
       "analogy": "This is the \"storefront\" layer — the catalog page customers browse and subscribe to, as opposed to the kitchen (Build) or the equipment running behind the counter (Service Delivery).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Sell/Consume",
+        "SPM",
+        "Business Relationship Manager"
+      ]
     },
     {
       "id": "q1-8",
@@ -220,7 +296,14 @@
       ],
       "explanation": "The contextual side panel in the Unified Map shows detail and related records — like open incidents or planned changes — for whichever node you've selected, without leaving the map view.",
       "analogy": "It's like clicking a pin on a map app and having a small info card slide out with reviews, hours, and directions for that exact location — you get the detail without losing your place on the map.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "Unified Map",
+        "Service Owner"
+      ],
+      "pair": "maps"
     },
     {
       "id": "q1-9",
@@ -254,7 +337,15 @@
       ],
       "explanation": "CMDB Data Manager's core end-of-life policy types are Retire, Archive, Delete, Attestation, and Certification. \"Lost,\" \"Decommission,\" and \"Disposed\" are lifecycle status values you might see elsewhere, but they aren't Data Manager policy types.",
       "analogy": "Retire and Archive are two named tools in the same toolbox — \"Decommission\" or \"Lost\" describe the state a CI ends up in, not the tool you used to get it there.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "Retire",
+        "Archive"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q1-10",
@@ -284,7 +375,14 @@
       ],
       "explanation": "The CMDB and CSDM Data Foundations Dashboard (a free store app) checks that key data — like identification rules, principal classes, and locations — is valid and properly configured, and it can trigger automation to fix certain issues it finds. It links out to remediation playbooks for guidance, but the playbooks themselves are reference material, not a separate \"framework for custom metrics.\"",
       "analogy": "Picture a car's dashboard warning light system: it checks your engine is configured correctly (B), and in some cases can auto-adjust settings (D) — while the owner's manual (the playbook) explains what to do next, but isn't a metric-building framework itself.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "CMDB Administrator"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q1-11",
@@ -313,7 +411,15 @@
       ],
       "explanation": "Delete and Archive policies are end-of-life actions that follow retirement — a CI is normally retired first, and only once it's in the End of Life - Retired state does it become a candidate for archiving or deletion. You generally wouldn't delete/archive a CI that's still in active use.",
       "analogy": "It's a sequence, not a shortcut: an item gets \"discontinued\" (retired) before it gets boxed up for storage (archived) or thrown out (deleted). You don't skip straight to the dumpster from the sales floor.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Lifecycle",
+        "Configuration Manager"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q1-12",
@@ -347,7 +453,14 @@
       ],
       "explanation": "CMDB 360 (Multisource CMDB) is built to compare how different discovery sources see the same CI — surfacing gaps (missing attribute data from a source) and conflicts (different values reported for the same attribute). Duplicate and orphan CI detection are handled by identification rules and orphan rules feeding the Correctness KPI, not CMDB 360 queries specifically.",
       "analogy": "Imagine three different witnesses describing the same car accident — CMDB 360 is the tool that lines up their statements side by side so you can see where they disagree (different values) or where one witness simply didn't mention a detail (a gap).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "conceito",
+      "tags": [
+        "CMDB 360",
+        "Multisource",
+        "Configuration Manager"
+      ]
     },
     {
       "id": "q1-13",
@@ -372,7 +485,14 @@
       ],
       "explanation": "The Home tab's \"Important actions\" tile in CMDB Workspace is designed to surface time-sensitive housekeeping items — like de-duplication tasks generated when the IRE detects duplicate CIs — right where an admin lands when they open the workspace.",
       "analogy": "It's the equivalent of a to-do widget on your phone's home screen, versus having to dig through a settings menu to find the same task.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "duplicados",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "IRE",
+        "De-duplication"
+      ]
     },
     {
       "id": "q1-14",
@@ -397,7 +517,14 @@
       ],
       "explanation": "Discovery and the IRE only populate attributes they can technically detect on a device. Warranty dates, contract terms, and similar business data live in external systems (like a vendor's warranty database), so a scheduled data import pulls that external data in on a regular cadence to keep it current.",
       "analogy": "Discovery tools are like a technician who can scan a laptop's hardware specs, but has no way of knowing when the warranty expires — that information has to be imported from the vendor's own records on a schedule, like a monthly statement arriving in the mail.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Import Sets",
+        "Scheduled Import",
+        "Non-discoverable attributes"
+      ]
     },
     {
       "id": "q1-15",
@@ -430,7 +557,14 @@
       ],
       "explanation": "Service Delivery / Manage Technical Services is the domain that models the \"provider view\" of deployed technology — Application Services, Technical Services, Technical Service Offerings, and the infrastructure that supports them. That's exactly the set of relationships described here.",
       "analogy": "This is the domain that answers \"what technical machinery is actually running, and what infrastructure keeps it alive?\" — the engine room view, as opposed to the storefront (Sell/Consume) or the blueprint stage (Design).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Service Delivery",
+        "Technical Service Offering"
+      ]
     },
     {
       "id": "q1-16",
@@ -459,7 +593,16 @@
       ],
       "explanation": "These four tools work together across the duplicate-CI lifecycle: the Correctness scorecard first flags that duplicates exist; De-Duplication Tasks route the cleanup work to a responsible group; De-Duplication Templates let you resolve many similar duplicates at once (bulk); and the Duplicate CI Remediator wizard walks an admin through resolving one duplicate set carefully, attribute by attribute.",
       "analogy": "Think of cleaning up a messy shared drive: the scorecard is the report showing how many duplicate files exist, the task is the ticket assigned to someone to fix it, the template is a \"bulk rename/merge\" macro, and the wizard is the careful one-by-one review for the trickier files.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "duplicados",
+      "level": "conceito",
+      "tags": [
+        "Duplicate CI Remediator",
+        "De-duplication Templates",
+        "CMDB Health Dashboard",
+        "CMDB Administrator"
+      ],
+      "pair": "dedup-template-remediator"
     },
     {
       "id": "q1-17",
@@ -489,7 +632,14 @@
       ],
       "explanation": "The dashboard is designed to be actioned via its linked remediation playbooks, and best practice is to prioritize the metrics flagged Critical or High first, since those represent the biggest risk to data quality. Simply removing CIs or adjusting exclusion rules to make a score look better doesn't actually fix the underlying data problem — it just hides it.",
       "analogy": "If your car's dashboard shows three warning lights, you read the manual for each light (playbook) and fix the most urgent one first (Critical/High priority) — you don't just tape over the warning lights to make the dashboard look calmer.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "Playbooks",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-18",
@@ -518,7 +668,15 @@
       ],
       "explanation": "Service Graph Connectors are pre-built, ServiceNow-supported integrations designed for exactly this \"fastest time to value\" scenario — they come with out-of-the-box scheduled imports, mappings, and identification/reconciliation logic already wired up for SCCM, so you don't have to build transform maps or scripts from scratch.",
       "analogy": "It's the difference between buying flat-pack furniture with pre-drilled holes and clear instructions (Service Graph Connector) versus cutting your own wood and figuring out the joinery yourself (custom import sets and transform maps).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Service Graph Connector",
+        "SCCM",
+        "CMDB Administrator"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q1-19",
@@ -548,7 +706,14 @@
       ],
       "explanation": "Changing which classes are marked as Principal Classes touches dictionary-level configuration, so it requires personalize_dictionary along with sn_cmdb_admin, the role that governs CMDB class administration. cmdb_query_builder only grants access to build CMDB queries, and sn_csdm_admin isn't the role tied to this specific action.",
       "analogy": "It's like needing both a building permit (personalize_dictionary, for touching the underlying structure) and being the property owner of record (sn_cmdb_admin) before you can officially change what's listed on the building's directory board.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "Roles"
+      ]
     },
     {
       "id": "q1-20",
@@ -581,7 +746,15 @@
       ],
       "explanation": "Certification policies validate that data meets defined standards on specific fields (for example, that the Location field is correctly populated) across a set of CIs. Attestation is closer to a human physically confirming a CI still exists, whereas Certification checks the correctness of specific field values.",
       "analogy": "Certification is like a quality-control check confirming the label on a product matches what's actually inside the box, rather than confirming the box itself physically exists on the shelf (that's Attestation).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Certification",
+        "Configuration Manager"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q1-21",
@@ -606,7 +779,14 @@
       ],
       "explanation": "Windows Server uses the \"most reported\" dynamic reconciliation rule, which picks the value that the largest number of data sources agree on, not the highest or lowest number. Here, 75 GB is reported by two sources (Tivoli and ServiceNow) while 50 GB and 80 GB are each reported by only one source, so 75 GB wins as the most commonly reported value.",
       "analogy": "It's like taking a vote among four witnesses: two say \"75,\" one says \"50,\" one says \"80.\" \"Most reported\" goes with whichever answer got the most votes — 75 — rather than the highest or lowest number called out.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "CMDB 360",
+        "Reconciliation Rules",
+        "Dynamic Reconciliation"
+      ]
     },
     {
       "id": "q1-22",
@@ -636,7 +816,14 @@
       ],
       "explanation": "ServiceNow keeps Asset and CI records in sync through business rules that fire in both directions: one that pushes changes made on the CI table over to the linked Asset, and one that pushes changes made on the Asset table over to the linked CI. Both need to be active for two-way synchronization.",
       "analogy": "It's like keeping two calendars in sync — you need automatic updates flowing both ways: changes on Calendar A show up on Calendar B, and changes on Calendar B show up on Calendar A. If only one direction is wired up, they'll drift apart.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Asset Management",
+        "Asset-CI Sync",
+        "Asset Manager"
+      ]
     },
     {
       "id": "q1-23",
@@ -661,7 +848,14 @@
       ],
       "explanation": "The Asset-CI Field Mapping module is the supported, out-of-the-box way to define which fields automatically replicate between a CI and its related Asset — no custom scripting required. Writing a custom business rule or hiding fields with dot-walking would both work technically, but they're unsupported customizations rather than the designed mechanism.",
       "analogy": "It's the built-in \"auto-fill\" settings menu for linking two forms together, rather than writing your own macro to copy one field to another every time someone hits save.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "cenario",
+      "tags": [
+        "Asset-CI Field Mapping",
+        "Asset Management",
+        "Configuration Analyst"
+      ]
     },
     {
       "id": "q1-24",
@@ -690,7 +884,15 @@
       ],
       "explanation": "Business Criticality on the Service Offering captures how important that specific offering is to the business (e.g., revenue impact), which is exactly the data ITSM processes use to prioritize incidents affecting customer-facing services — it directly ties technical impact to business consequence.",
       "analogy": "It's the label on a hospital patient's chart that says how urgent their case is — everything downstream (which doctor gets called, how fast) is driven by that one criticality flag, not by which department the equipment happens to sit in.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Service Offering",
+        "Business Criticality",
+        "Incident Management"
+      ]
     },
     {
       "id": "q1-25",
@@ -715,7 +917,13 @@
       ],
       "explanation": "The Configuration Item field on a Change Request can be populated with a Dynamic CI Group, which represents a query-based set of CIs (for example, \"all web servers in Detroit\"). This lets a single Change record apply across many matching CIs at once instead of requiring one Change per CI.",
       "analogy": "It's like addressing one memo to \"all Sales staff\" instead of writing a separate memo for every single person in the department — the dynamic CI group is that named distribution list.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "cenario",
+      "tags": [
+        "Dynamic CI Group",
+        "Change Management"
+      ]
     },
     {
       "id": "q1-26",
@@ -740,7 +948,14 @@
       ],
       "explanation": "An Information Object in the Design domain describes the logical data that a Business Application handles or exchanges — it's a conceptual data description tied to the application, useful for things like tracking regulated data types (e.g., PII) across the application landscape.",
       "analogy": "If the Business Application is a filing cabinet, the Information Object is the label describing what kind of documents are stored inside it (e.g., \"customer financial records\") — it's about the nature of the data, not the wiring between systems.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Information Object",
+        "Design"
+      ]
     },
     {
       "id": "q1-27",
@@ -769,7 +984,14 @@
       ],
       "explanation": "Natural Language Queries let a user type a plain-English question about CMDB data and get results, and this capability lives in CMDB Workspace, ServiceNow's unified place for exploring and managing CMDB data.",
       "analogy": "It's like typing a question into a search bar instead of writing a database query — and that search bar lives inside the same workspace you already use to browse CMDB data.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "NLQ",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-28",
@@ -790,7 +1012,14 @@
       ],
       "explanation": "The IRE evaluates identifier entries in priority order (lowest number first) until it finds a match. CI1 matches on \"name,\" which is a defined criterion attribute (priority 300), so it's recognized as the existing record and updated. CI2 only matches on IP address, which isn't listed as a criterion attribute in any identifier entry for this rule at all, so the IRE has no basis to treat it as an existing CI — it gets inserted as new.",
       "analogy": "Think of airport check-in with a list of accepted ID types in priority order (passport, then driver's license, then loyalty card). CI1 shows an accepted ID (name) and gets matched to their existing reservation. CI2 shows something that's not on the accepted-ID list at all (IP address) — so the counter has no way to recognize them and issues a brand-new booking.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Identification Rules",
+        "IRE",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-29",
@@ -815,7 +1044,14 @@
       ],
       "explanation": "On the Basic Info tab of CI Class Manager, Principal Class is a simple checkbox — checking it flags that class as a Principal Class, which then makes it available in Principal Class filters used across ITSM processes.",
       "analogy": "It's a plain on/off toggle, like ticking a checkbox to mark an email as \"Important\" — no separate button or dropdown menu needed.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-30",
@@ -844,7 +1080,15 @@
       ],
       "explanation": "The CSDM Data Foundation Dashboard specifically measures alignment to CSDM service-modeling guidance and links out to playbooks for improving that alignment — it's the CSDM-focused counterpart to the more general CMDB Health Dashboard.",
       "analogy": "If the CMDB Health Dashboard checks \"is your data clean?\", the CSDM Data Foundation Dashboard checks \"is your data modeled the way CSDM recommends?\" — a different, more structural kind of health check.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CSDM Data Foundations Dashboard",
+        "Playbooks",
+        "Configuration Manager"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q1-31",
@@ -874,7 +1118,16 @@
       ],
       "explanation": "CSDM guidance points Incident and other ITSM records at operational, discoverable classes — Service Offering and Application Service — because those represent live, running things that can actually be impacted. Business Application and Service Portfolio are more conceptual/planning-oriented classes (Design and Sell/Consume portfolio views) that aren't meant to be attached to operational incidents.",
       "analogy": "An incident report references the actual running kitchen equipment that broke (Application Service) and the specific meal service affected (Service Offering) — not the restaurant's overall business plan (Business Application) or its menu strategy (Service Portfolio).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Incident Management",
+        "Service Offering",
+        "Application Service",
+        "Incident Process Owner"
+      ]
     },
     {
       "id": "q1-32",
@@ -907,7 +1160,14 @@
       ],
       "explanation": "When the same application can be installed multiple times on one server, the file path (the specific install directory) is what actually distinguishes each individual instance — file name, class, version, and port can all be identical across multiple installs of the same app, so they wouldn't reliably tell the installs apart.",
       "analogy": "Imagine two identical apps installed in two different folders on the same computer. The file name and version are the same for both — the folder path is the one detail that actually tells them apart, like two identical twins living at two different addresses.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Identification Rules",
+        "Criterion attributes",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-33",
@@ -936,7 +1196,14 @@
       ],
       "explanation": "Saved queries specific to CMDB 360/Multisource CMDB live in the Saved queries window under the CMDB 360 tab in CMDB Workspace — right alongside the multisource data they're built to query.",
       "analogy": "It's like keeping your saved search filters in the same folder as the data set they search — not off in a completely different app.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "CMDB 360",
+        "CMDB Workspace",
+        "Saved Queries"
+      ]
     },
     {
       "id": "q1-34",
@@ -961,7 +1228,14 @@
       ],
       "explanation": "Pinned Classes lets a CI Class Owner keep the classes they're responsible for (like Windows Server) readily accessible in CI Class Manager instead of searching for them every time.",
       "analogy": "It's the same idea as pinning your most-used apps to your phone's home screen instead of scrolling through the full app list each time.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Pinned Classes",
+        "CI Class Owner"
+      ]
     },
     {
       "id": "q1-35",
@@ -990,7 +1264,14 @@
       ],
       "explanation": "The Life Cycle Mapping table is specifically where the correspondence between legacy status fields and the newer CSDM Life Cycle Stage/Stage Status values is configured and can be adjusted, which is why it's the table you'd touch during this kind of migration.",
       "analogy": "It's the translation table between an old filing system's labels and a new one's labels — you edit the translation key itself, not the label sets on either side.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "fato",
+      "tags": [
+        "Life Cycle Mapping",
+        "Lifecycle",
+        "Governance"
+      ]
     },
     {
       "id": "q1-36",
@@ -1019,7 +1300,16 @@
       ],
       "explanation": "Setting coalesce on the appropriate field mappings in a transform map tells the import to check for an existing matching record (based on that field) before inserting — which is the standard mechanism to prevent duplicate records from a straightforward import set/transform map workflow.",
       "analogy": "Coalesce fields work like a \"check if this ID already exists before creating a new customer record\" rule at checkout — match first, insert only if nothing matches.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Import Sets",
+        "Transform Maps",
+        "Coalesce",
+        "CMDB Administrator"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q1-37",
@@ -1046,7 +1336,16 @@
       ],
       "explanation": "Completeness aggregates Required and Recommended attribute checks. Compliance is driven by Audit results (desired-state comparisons). Correctness covers Orphan CIs, Staleness, and Duplicates. \"Stability,\" \"Certify,\" and \"Suggested\" aren't sub-metric names used by the dashboard.",
       "analogy": "Think of a school report card: Completeness is \"did you turn in all your assignments\" (required work), Compliance is \"did your answers meet the rubric\" (audit against a standard), and Correctness is \"is this still your current, undiscarded work\" (not an orphaned or stale draft).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Correctness",
+        "Completeness",
+        "Compliance"
+      ],
+      "pair": "health-kpis"
     },
     {
       "id": "q1-38",
@@ -1075,7 +1374,14 @@
       ],
       "explanation": "Each of these system properties toggles a distinct, narrow piece of CMDB 360 functionality — the master on/off switch, an extension to non-CMDB classes, a logging toggle, and a numeric safety limit on how many CIs a recompute job will process at once (to protect performance).",
       "analogy": "Think of a circuit breaker panel: one switch is the main power (multisource_enabled), one extends power to an outbuilding (non-CMDB classes), one just controls a warning light (logging), and one is a fuse limiting how much load can run at once (the recompute CI limit).",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "CMDB 360",
+        "System Properties",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-39",
@@ -1104,7 +1410,15 @@
       ],
       "explanation": "A Technical Service can be linked to a support group, and that relationship is used to automatically populate and keep the support group in sync on the CIs tied to that service — so the support team responsible for a given technical service is always identifiable from its CIs.",
       "analogy": "It's like assigning a whole apartment building to one maintenance company — every unit in the building automatically inherits the same point of contact, rather than each tenant having to look one up individually.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "cenario",
+      "tags": [
+        "Technical Service",
+        "Support Group",
+        "CMDB Administrator"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q1-40",
@@ -1133,7 +1447,14 @@
       ],
       "explanation": "Once a Data Manager policy runs and generates tasks (like retire/archive/attestation tasks), the assigned users review and act on them from the My Work tab in CMDB Workspace, which centralizes tasks assigned to that person or group.",
       "analogy": "It's your personal task inbox — the place you check to see what's been assigned to you, rather than a general dashboard report.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "CMDB Workspace",
+        "My Work"
+      ]
     },
     {
       "id": "q1-41",
@@ -1163,7 +1484,14 @@
       ],
       "explanation": "The supported approach is to standardize on shared CI classes/attributes via CI Class Manager and let the Identification and Reconciliation Engine handle matching and resolving conflicting data from multiple sources — that's precisely what IRE is built for. Letting each source define its own classes (B) recreates the original problem, and custom scripting (D) works around the platform instead of using its built-in tools.",
       "analogy": "It's like getting every department in a company to agree on one shared naming convention and filing system (standardized classes), then using a receptionist whose job is to recognize \"Bob from Sales\" and \"Robert Smith, Sales Dept\" as the same person (IRE) — rather than letting every department invent its own naming scheme.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "IRE",
+        "CI Class Manager",
+        "Multisource"
+      ]
     },
     {
       "id": "q1-42",
@@ -1188,7 +1516,15 @@
       ],
       "explanation": "The Relationship Map visualizes direct connections between CIs — a straightforward graph of what's linked to what — which is the tool for the general \"how are CIs connected\" question. The Unified Map is more oriented toward viewing a service's full topology with contextual detail, and \"Business Service Map\" isn't the specific tool name here.",
       "analogy": "The Relationship Map is like a simple wiring diagram showing which devices plug into which — quick and direct, versus a full architectural blueprint (Unified Map) that layers in more contextual information.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "workspace-mapas",
+      "level": "conceito",
+      "tags": [
+        "Relationship Map",
+        "CMDB Workspace",
+        "Configuration Manager"
+      ],
+      "pair": "maps"
     },
     {
       "id": "q1-43",
@@ -1213,7 +1549,14 @@
       ],
       "explanation": "A CMDB Data Foundation Playbook is a step-by-step guide tied to a specific data-quality metric (like missing serial numbers) that walks the team through diagnosing and fixing the root cause — exactly the \"structured approach\" being described.",
       "analogy": "It's the recipe card that comes with a specific dashboard warning — not the whole kitchen (CI Class Manager) or a new ingredient delivery service (Service Graph Connectors), but the actual instructions for fixing this one problem.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q1-44",
@@ -1243,7 +1586,13 @@
       ],
       "explanation": "Service Graph Connectors are organized by category on the ServiceNow Store, with Cloud (AWS, Azure, GCP, etc.) and Observability (monitoring/APM tools) among the recognized categories. \"Workflow Automation\" and \"DevOps\" aren't the category labels used for this connector catalog.",
       "analogy": "Think of an app store organized into sections like \"Cloud Tools\" and \"Monitoring Tools\" — you're picking from the actual section headings the store uses, not inventing your own category names.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "fato",
+      "tags": [
+        "Service Graph Connector",
+        "ServiceNow Store"
+      ]
     },
     {
       "id": "q1-45",
@@ -1272,7 +1621,14 @@
       ],
       "explanation": "\"Allow fallback to parent's rules\" tells the IRE that if the Tomcat class's own identification rule doesn't find a match, it should try the identification rule of the parent class (Application) as a backup, rather than giving up or creating a duplicate.",
       "analogy": "It's like a customer service rep who checks a specialist policy first, and if that doesn't apply, is explicitly allowed to fall back to the general company policy instead of leaving the case unresolved.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Identification Rules",
+        "CI Class Manager",
+        "Fallback to parent"
+      ]
     },
     {
       "id": "q1-46",
@@ -1298,7 +1654,15 @@
       ],
       "explanation": "Each tool covers a different ingestion approach: Discovery actively scans the network agentlessly; Service Graph Connectors pull data from external/third-party systems via APIs; Service Mapping builds full application-to-infrastructure topologies; and ACC is an installed agent that reports endpoint data in near real time.",
       "analogy": "Discovery is like a patrol car driving the neighborhood checking on houses; Service Graph Connectors are like a mail-forwarding service from other post offices; Service Mapping draws the full delivery route showing how packages flow through the whole system; and ACC is like a resident reporting live updates about their own house.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Discovery",
+        "Service Graph Connector",
+        "Service Mapping",
+        "Agent Client Collector"
+      ]
     },
     {
       "id": "q1-47",
@@ -1327,7 +1691,14 @@
       ],
       "explanation": "Identification rules (and their identifier entries/criterion attributes) are configured per CI class in CI Class Manager, which is the tool built specifically for managing class-level structure and rules like this.",
       "analogy": "It's the settings page for a specific product line, not a general dashboard — you go to where the class itself is defined to change how it's identified.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "Identification Rules",
+        "CI Class Manager",
+        "Configuration Manager"
+      ]
     },
     {
       "id": "q1-48",
@@ -1356,7 +1727,13 @@
       ],
       "explanation": "ServiceNow's own CMDB best-practice guidance stresses that a CMDB is an ongoing program, not a one-time project — it needs clear governance (owners, processes) and continuous health monitoring to stay trustworthy over time. Automation alone, sheer data volume, or unrestricted edit access don't guarantee accuracy or long-term reliability without that governance layer.",
       "analogy": "A CMDB is more like a community garden than a one-time planting: without ongoing tending and clear rules about who's responsible for which bed, it doesn't matter how much you planted on day one — it goes to weeds.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Governance",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-49",
@@ -1385,7 +1762,16 @@
       ],
       "explanation": "\"Managed by group\" is the attribute configured at the class level in CI Class Manager to designate ownership responsibility, so Data Manager policies use this same field to route generated tasks to the right group consistently.",
       "analogy": "It's like routing all maintenance tickets to whichever team is listed as the building's official property manager — you use the one authoritative ownership field, not a different list each time.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "CI Class Manager",
+        "Managed by Group",
+        "Process Owner"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q1-50",
@@ -1414,7 +1800,14 @@
       ],
       "explanation": "Basic Info is where high-level, identity-related class settings live — name, description, icon, and the Principal Class checkbox — so that's where you'd go to change something visual like the class icon.",
       "analogy": "It's the \"profile settings\" page for the class — the place you'd update a display photo, not the detailed settings pages further in.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Basic Info",
+        "CI Class Owner"
+      ]
     },
     {
       "id": "q1-51",
@@ -1444,7 +1837,14 @@
       ],
       "explanation": "CMDB Query Builder offers two complementary query types for this scenario: a Service Mapping Query, which can reach beyond pure CMDB tables to pull in related non-CMDB records like Incidents, and a CMDB Query, which traverses CI relationships to gather application services and their supporting infrastructure. Combining both gets you the full picture the scenario asks for.",
       "analogy": "It's like using two different search tools for one investigation — one tool that pulls in related case files from outside the main filing system (Incidents), and another that maps out everyone connected in the org chart (application services and infrastructure) — then combining both results.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "workspace-mapas",
+      "level": "cenario",
+      "tags": [
+        "CMDB Query Builder",
+        "Service Mapping Query"
+      ],
+      "pair": "query-types"
     },
     {
       "id": "q1-52",
@@ -1469,7 +1869,14 @@
       ],
       "explanation": "ServiceNow provides Service Graph Connectors as pre-built, supported integrations, but once an admin customizes the out-of-the-box mappings, that customization falls outside ServiceNow's support scope — the organization becomes responsible for maintaining and supporting their own modified version going forward.",
       "analogy": "It's like a manufacturer's warranty on a car: it covers the factory-built parts, but once you swap in your own custom modifications, you're on your own for supporting those changes.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Service Graph Connector",
+        "Customization",
+        "Support"
+      ]
     },
     {
       "id": "q1-53",
@@ -1503,7 +1910,14 @@
       ],
       "explanation": "Service Mapping and Discovery are the tools designed to actually trace real connections between running application components and automatically build the relationship records that tie them into an Application Service. IntegrationHub ETL, Data Manager, and Event Management serve different purposes (data transformation, lifecycle policies, and event correlation, respectively) and aren't built to auto-discover CI relationships.",
       "analogy": "Discovery and Service Mapping are like technicians who physically trace the cables between servers and note down what's connected to what — the other tools listed do different jobs entirely (moving data, managing lifecycle, watching for alerts), not cable-tracing.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Service Mapping",
+        "Discovery",
+        "Relationships"
+      ]
     },
     {
       "id": "q1-54",
@@ -1528,7 +1942,15 @@
       ],
       "explanation": "CMDB Groups (a Foundation domain concept) let you define a custom grouping of CIs based on chosen criteria — such as region — and the Health Dashboard can then report scores against that group. There's no built-in \"group by region\" toggle on the scheduled jobs or health settings; you create the grouping yourself via CMDB Groups.",
       "analogy": "It's like creating a custom playlist (the CMDB Group) so your music app can show you stats just for that playlist, instead of hoping the app has a built-in \"by mood\" filter already baked in.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "health",
+      "level": "cenario",
+      "tags": [
+        "CMDB Health Dashboard",
+        "CMDB Groups",
+        "Configuration Manager"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q1-55",
@@ -1557,7 +1979,15 @@
       ],
       "explanation": "Health Inclusion Rules control which CIs are counted as part of CMDB Health calculations — by default all CIs are included, but inclusion rules let you filter out classes or records not yet ready to be measured, so the dashboard reflects genuinely relevant data.",
       "analogy": "It's like setting up filters on a survey so responses from a test group don't skew your real results — you're deciding who's actually eligible to be counted.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "health",
+      "level": "cenario",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Health Inclusion Rules",
+        "CMDB Administrator"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q1-56",
@@ -1586,7 +2016,15 @@
       ],
       "explanation": "Each tool has a distinct architecture: ACC installs an agent on the endpoint that reports data automatically; Import Sets are what your own team builds and maintains using transform maps; Service Graph Connectors are integrations built by third-party vendors/partners; and Discovery is agentless — it scans devices remotely without installing software on them.",
       "analogy": "ACC is like a resident who lives in the house and reports on it directly (agent-based); Discovery is like a drone flying overhead scanning houses without ever going inside (agentless); Import Sets are the spreadsheet your own team built and maintains; and a Service Graph Connector is a pre-wired connection built by an outside vendor.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Agent Client Collector",
+        "Import Sets",
+        "Service Graph Connector",
+        "Discovery"
+      ]
     },
     {
       "id": "q1-57",
@@ -1615,7 +2053,14 @@
       ],
       "explanation": "CMDB Data Manager's full set of policy types is Retire, Archive, Delete, Attestation, and Certification — the other answer options are all missing at least one of these five.",
       "analogy": "It's a checklist of five distinct tools in the toolbox; any answer missing one of them is just an incomplete inventory.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "Policy types"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q1-58",
@@ -1644,7 +2089,14 @@
       ],
       "explanation": "Dynamic reconciliation rules (like \"most reported\" or \"lowest value\") depend on having multiple sources reporting on the same CI, which is exactly what CMDB 360/Multisource CMDB tracks and enables — it's the underlying feature that makes dynamic rules possible in the first place.",
       "analogy": "Dynamic reconciliation rules are like a vote-counting mechanism — but you need the voter registration system (CMDB 360/Multisource) turned on first, or there's no pool of votes to count from.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ire",
+      "level": "conceito",
+      "tags": [
+        "CMDB 360",
+        "Reconciliation Rules",
+        "Dynamic Reconciliation"
+      ]
     },
     {
       "id": "q1-59",
@@ -1674,7 +2126,13 @@
       ],
       "explanation": "The CMDB's core value proposition is being a single, centralized, relationship-aware view of the IT estate, which in turn supports better organization-wide decision-making and operational efficiency. The other two options describe narrower, specific use cases (a particular license-tracking function, or a sweeping claim about extending to \"all enterprise departments\") rather than the CMDB's general alignment to business processes.",
       "analogy": "It's the difference between describing what a company's shared database is fundamentally for (a single source of truth that helps everyone make better decisions) versus naming one narrow report that a specific executive might pull from it.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "CMDB"
+      ]
     },
     {
       "id": "q1-60",
@@ -1703,7 +2161,15 @@
       ],
       "explanation": "Service Graph Connectors are built and maintained by ServiceNow (or certified partners) with ongoing updates, so they minimize the custom code and manual upkeep your team would otherwise be on the hook for — that upkeep burden is exactly what \"technical debt\" refers to here. Building your own solution via Table API or transform maps means your team owns all future maintenance.",
       "analogy": "Buying a professionally maintained appliance with a service plan (Service Graph Connector) versus building your own custom machine from scratch (Table API/transform maps) that only you know how to repair when it breaks.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Service Graph Connector",
+        "Technical debt",
+        "Configuration Manager"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q1-61",
@@ -1732,7 +2198,13 @@
       ],
       "explanation": "The out-of-the-box CMDB relationship type here reads as Application \"Runs\" on Server, with the reverse direction being Server \"Runs On\" back to the Application — captured as the paired relationship type Runs::Runs On.",
       "analogy": "It's like a job title pair: from the Application's side you'd say \"I run on that server,\" and from the Server's side you'd say \"that application runs on me\" — same relationship, described from each direction.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "fato",
+      "tags": [
+        "Relationships",
+        "Runs On"
+      ]
     },
     {
       "id": "q1-62",
@@ -1761,7 +2233,14 @@
       ],
       "explanation": "Data Quality checks run through scheduled jobs that periodically evaluate CI data against configured rules — a recurring, automated check rather than something triggered ad hoc by a business rule on save.",
       "analogy": "It's a routine inspection that runs on a schedule (like a nightly security sweep), not a rule that only fires the instant someone edits a specific record.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "Scheduled Jobs",
+        "Data Quality",
+        "CMDB Administrator"
+      ]
     },
     {
       "id": "q1-63",
@@ -1794,7 +2273,16 @@
       ],
       "explanation": "CSDM's phased adoption model runs Foundation → Crawl → Walk → Run → Fly. Using Technical Service Offerings to actively drive operational data like support group assignment reflects a more mature stage of adoption — the Run phase, where the focus shifts to understanding technology's impact on business operations, not just establishing the basic building blocks (Crawl/Walk).",
       "analogy": "Crawl and Walk are like learning to set up your filing cabinets and label folders; Run is like actually using that filing system to automatically route incoming mail to the right department — a more advanced, operational use of the same structure.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Run",
+        "Technical Service Offering",
+        "ITSM Manager"
+      ],
+      "pair": "walk-run"
     },
     {
       "id": "q1-64",
@@ -1819,7 +2307,14 @@
       ],
       "explanation": "Life cycle mappings are exactly where the correspondence between older/legacy status values and the newer CSDM Life Cycle Stage and Life Cycle Stage Status values is defined and reviewed.",
       "analogy": "Same idea as an earlier question: it's the translation key connecting an old labeling system to a new one, and that's the specific place you'd go to review or adjust it.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "lifecycle-grupos",
+      "level": "fato",
+      "tags": [
+        "Life Cycle Mapping",
+        "Lifecycle",
+        "Configuration Manager"
+      ]
     },
     {
       "id": "q1-65",
@@ -1849,7 +2344,15 @@
       ],
       "explanation": "The Duplicate CI Remediator suggests which duplicate should become the \"Main\" surviving CI based on signals like which record is the oldest (most established, likely most referenced historically) and which has the most related items (most connected, so keeping it preserves the most existing relationships).",
       "analogy": "When merging two duplicate contact entries in your phone, you'd naturally keep the older, more established entry with the most linked history (call logs, messages) rather than the newer, more isolated one — same logic here.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "duplicados",
+      "level": "fato",
+      "tags": [
+        "Duplicate CI Remediator",
+        "Main CI",
+        "CMDB Administrator"
+      ],
+      "pair": "dedup-template-remediator"
     },
     {
       "id": "q1-66",
@@ -1878,7 +2381,13 @@
       ],
       "explanation": "The CMDB and CSDM Data Foundations Dashboard is available as a free plugin/application on the ServiceNow Store — it needs to be actively installed, it isn't active out of the box by default, and it isn't a paid product or something sourced from an \"Innovation Lab.\"",
       "analogy": "Think of it like a free add-on you have to go download from an app store — it doesn't come pre-installed on the device, and there's no charge to get it.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "ServiceNow Store"
+      ]
     },
     {
       "id": "q1-67",
@@ -1904,7 +2413,15 @@
       ],
       "explanation": "CSDM governance assigns different personas to different domains based on who actually owns the decisions in that area: Service Owners anchor the Foundation, Technology/Application Service Owners anchor Portfolio-related tables, Enterprise Architects lead Design decisions, and the Technical Domain draws on a broader mix (Architects, Data Stewards, Process Owners) because it spans both design and operational concerns — with the Platform Owner involved across all of them as the connective role.",
       "analogy": "It's like a company's org chart for a big cross-functional project: different specialists own different sections, but there's always one program manager (the Platform Owner) with a seat at every table to keep everything connected.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Governance",
+        "Roles",
+        "Platform Owner"
+      ]
     },
     {
       "id": "q1-68",
@@ -1930,7 +2447,14 @@
       ],
       "explanation": "Each domain delivers a distinct kind of business value: Design & Planning gives visibility into applications/capabilities for roadmap and cost decisions; Service Delivery gives operational visibility into how technical services are supported; Service Consumption gives the business-facing view of what's offered and to whom; and Foundation is the underlying data layer that makes every other domain, and every ServiceNow product built on top of it, work correctly.",
       "analogy": "Think of a company built in layers: Foundation is the building's structural framework everything else stands on; Design & Planning is the architect's blueprint for future renovations; Service Delivery is the facilities team keeping the building running; and Service Consumption is the tenant directory showing who's renting what space.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Domains",
+        "Enterprise Architect"
+      ]
     },
     {
       "id": "q1-69",
@@ -1959,7 +2483,14 @@
       ],
       "explanation": "The recommended playbook approach is a careful, verified cleanup: review both duplicate location records, reassign the CIs pointing to the wrong one over to the correct location, and only then remove the duplicate — protecting against silently breaking references by skipping validation.",
       "analogy": "It's like consolidating two duplicate customer addresses in a database: you check which one is actually correct, make sure every order record points to the right address, and only then delete the leftover duplicate — you don't just delete first and hope nothing important was pointing at it.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard",
+        "Locations"
+      ]
     },
     {
       "id": "q1-70",
@@ -1989,7 +2520,16 @@
       ],
       "explanation": "The Design & Planning domain (Business Capabilities, Business Applications, Information Objects) is primarily the territory of the Application Owner, who owns the application itself, and the Enterprise Architect, who designs how capabilities and applications map to business goals. Application Service Owner and Business Relationship Manager are personas tied to other domains (Service Delivery and Sell/Consume, respectively).",
       "analogy": "Designing the blueprint of a building involves the architect and the person who owns the building's intended use — not the facilities manager who runs it day to day, or the leasing agent who sells space in it. Those are important roles, just for a different stage.",
-      "source": "quiz_1"
+      "source": "quiz_1",
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Design",
+        "Roles",
+        "Enterprise Architect",
+        "Application Owner"
+      ]
     },
     {
       "id": "q2-0",
@@ -2022,6 +2562,13 @@
       ],
       "correct": [
         "D"
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Governance",
+        "CMDB Administrator"
       ]
     },
     {
@@ -2047,7 +2594,16 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Service Graph Connector",
+        "SCCM",
+        "Customization"
+      ],
+      "review": true,
+      "reviewNote": "Gabarito aponta \"Scheduled Jobs precisam ser configurados\". Alterar a query de um SGC é customização; o efeito documentado é que atualizações do conector passam a ser puladas no upgrade (compare com q2-69). Verificar."
     },
     {
       "id": "q2-2",
@@ -2076,7 +2632,16 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Lifecycle",
+        "Archive",
+        "Delete"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q2-3",
@@ -2109,7 +2674,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "fato",
+      "tags": [
+        "CSDM Data Foundations Dashboard",
+        "Foundation"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q2-4",
@@ -2134,7 +2706,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "cenario",
+      "tags": [
+        "Asset-CI Field Mapping",
+        "Asset Management",
+        "Configuration Analyst"
+      ],
+      "duplicateOf": "q1-23"
     },
     {
       "id": "q2-5",
@@ -2159,7 +2739,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "duplicados",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "De-duplication",
+        "CMDB Administrator"
+      ],
+      "duplicateOf": "q1-6"
     },
     {
       "id": "q2-6",
@@ -2184,7 +2772,15 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Delete",
+        "CMDB Administrator"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q2-7",
@@ -2213,6 +2809,14 @@
       ],
       "correct": [
         "D"
+      ],
+      "domain": "health",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "Health Preferences",
+        "CMDB Health Dashboard",
+        "Recommended fields"
       ]
     },
     {
@@ -2238,6 +2842,12 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "workspace-mapas",
+      "level": "cenario",
+      "tags": [
+        "CMDB Query Builder",
+        "CMDB Administrator"
       ]
     },
     {
@@ -2263,6 +2873,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "Basic Info"
       ]
     },
     {
@@ -2292,7 +2909,15 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Data Refresh Rules",
+        "Multisource",
+        "Priority"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q2-11",
@@ -2321,7 +2946,17 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "health",
+      "level": "fato",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Staleness",
+        "Correctness"
+      ],
+      "pair": "health-kpis",
+      "review": true,
+      "reviewNote": "Gabarito: 30 dias. A explicação de q1-3 fala em 60 dias. Confirmar o padrão de staleness na release em uso."
     },
     {
       "id": "q2-12",
@@ -2346,6 +2981,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "Playbooks",
+        "Governance",
+        "Owned by"
       ]
     },
     {
@@ -2375,6 +3017,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Documentation",
+        "CMDB Administrator"
       ]
     },
     {
@@ -2404,7 +3053,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "CMDB 360",
+        "CMDB Workspace",
+        "Saved Queries"
+      ],
+      "duplicateOf": "q1-33"
     },
     {
       "id": "q2-15",
@@ -2433,6 +3090,13 @@
       ],
       "correct": [
         "D"
+      ],
+      "domain": "class-manager",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "Configuration Manager"
       ]
     },
     {
@@ -2458,6 +3122,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "fato",
+      "tags": [
+        "Life Cycle Mapping",
+        "Life Cycle Sync",
+        "Discrepancy Report"
       ]
     },
     {
@@ -2487,6 +3158,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "ire",
+      "level": "conceito",
+      "tags": [
+        "CMDB 360",
+        "IRE",
+        "Multisource"
       ]
     },
     {
@@ -2516,6 +3194,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "class-manager",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "ITSM"
       ]
     },
     {
@@ -2545,7 +3230,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "NLQ"
+      ],
+      "duplicateOf": "q1-27"
     },
     {
       "id": "q2-20",
@@ -2574,7 +3266,15 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "IRE",
+        "Class Switch",
+        "Reclassification"
+      ],
+      "pair": "class-switch-upgrade"
     },
     {
       "id": "q2-21",
@@ -2603,7 +3303,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "fato",
+      "tags": [
+        "CSDM Data Foundations Dashboard",
+        "Walk"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q2-22",
@@ -2632,6 +3339,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "class-manager",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "Inheritance",
+        "CMDB Administrator"
       ]
     },
     {
@@ -2661,7 +3375,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Service Graph Connector",
+        "SCCM",
+        "CMDB Administrator"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q2-24",
@@ -2686,7 +3408,16 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Correctness",
+        "CMDB Administrator"
+      ],
+      "pair": "health-kpis",
+      "duplicateOf": "q1-3"
     },
     {
       "id": "q2-25",
@@ -2715,7 +3446,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Identification Rules",
+        "IRE"
+      ],
+      "duplicateOf": "q1-28"
     },
     {
       "id": "q2-26",
@@ -2740,6 +3478,12 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "CMDB Administrator"
       ]
     },
     {
@@ -2769,6 +3513,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "ire",
+      "level": "conceito",
+      "tags": [
+        "CMDB 360",
+        "Multisource",
+        "CMDB Manager"
       ]
     },
     {
@@ -2802,7 +3553,14 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Attestation"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q2-29",
@@ -2831,7 +3589,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "duplicados",
+      "level": "cenario",
+      "tags": [
+        "De-duplication Templates",
+        "CMDB Administrator"
+      ],
+      "pair": "dedup-template-remediator"
     },
     {
       "id": "q2-30",
@@ -2856,7 +3621,15 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "duplicados",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "IRE",
+        "De-duplication"
+      ],
+      "duplicateOf": "q1-13"
     },
     {
       "id": "q2-31",
@@ -2885,6 +3658,12 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "CMDB 360",
+        "System Properties"
       ]
     },
     {
@@ -2914,7 +3693,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "fato",
+      "tags": [
+        "Life Cycle Mapping",
+        "Lifecycle",
+        "Governance"
+      ],
+      "duplicateOf": "q1-35"
     },
     {
       "id": "q2-33",
@@ -2939,6 +3726,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "ingestao",
+      "level": "fato",
+      "tags": [
+        "IntegrationHub ETL",
+        "Service Graph Connector",
+        "Field mappings"
       ]
     },
     {
@@ -2964,7 +3758,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "cenario",
+      "tags": [
+        "Technical Service Offering",
+        "CI Class Manager",
+        "Managed by Group"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q2-35",
@@ -2993,7 +3795,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard",
+        "Locations"
+      ],
+      "duplicateOf": "q1-69"
     },
     {
       "id": "q2-36",
@@ -3026,7 +3836,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Change Management",
+        "Assignment Group",
+        "Change Group"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q2-37",
@@ -3051,7 +3869,17 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "Health Inclusion Rules",
+        "CI Class Manager",
+        "IRE"
+      ],
+      "pair": "scope-rules",
+      "review": true,
+      "reviewNote": "Health Inclusion Rules definem o escopo do CMDB Health Dashboard, não do processo de identificação do IRE. Enunciado e gabarito confundem os dois conceitos."
     },
     {
       "id": "q2-38",
@@ -3076,6 +3904,14 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Information Object",
+        "Business Application",
+        "Enterprise Architect"
       ]
     },
     {
@@ -3105,7 +3941,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Attestation",
+        "CMDB Administrator"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q2-40",
@@ -3134,6 +3978,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Naming convention",
+        "Technical debt"
       ]
     },
     {
@@ -3167,6 +4018,13 @@
       ],
       "correct": [
         "E"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Sell/Consume",
+        "Service Catalog"
       ]
     },
     {
@@ -3200,6 +4058,14 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Design",
+        "Business Capability",
+        "Enterprise Architect"
       ]
     },
     {
@@ -3233,6 +4099,13 @@
       ],
       "correct": [
         "E"
+      ],
+      "domain": "health",
+      "level": "fato",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Staleness",
+        "last_discovery"
       ]
     },
     {
@@ -3258,6 +4131,14 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Crawl",
+        "Roles",
+        "CMDB Architect"
       ]
     },
     {
@@ -3283,6 +4164,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard",
+        "CMDB Administrator"
       ]
     },
     {
@@ -3312,7 +4200,14 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "csdm",
+      "level": "fato",
+      "tags": [
+        "Relationships",
+        "Runs On"
+      ],
+      "duplicateOf": "q1-61"
     },
     {
       "id": "q2-47",
@@ -3337,7 +4232,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "Import Sets",
+        "Scheduled Import",
+        "Non-discoverable attributes"
+      ],
+      "duplicateOf": "q1-14"
     },
     {
       "id": "q2-48",
@@ -3366,7 +4269,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "Unified Map",
+        "Related items",
+        "Service Desk Manager"
+      ],
+      "pair": "maps"
     },
     {
       "id": "q2-49",
@@ -3399,7 +4310,15 @@
       ],
       "correct": [
         "E"
-      ]
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Walk",
+        "Service Portfolio Manager"
+      ],
+      "pair": "walk-run"
     },
     {
       "id": "q2-50",
@@ -3424,7 +4343,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Completeness",
+        "CMDB Administrator"
+      ],
+      "pair": "health-kpis"
     },
     {
       "id": "q2-51",
@@ -3453,6 +4380,12 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Roles",
+        "Configuration Manager"
       ]
     },
     {
@@ -3482,7 +4415,14 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "CMDB Administrator"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q2-53",
@@ -3511,6 +4451,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Information Object",
+        "PII"
       ]
     },
     {
@@ -3540,6 +4487,14 @@
       ],
       "correct": [
         "D"
+      ],
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "CMDB Workspace",
+        "Management tab",
+        "CMDB Data Manager (persona)"
       ]
     },
     {
@@ -3565,7 +4520,14 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Archive"
+      ],
+      "pair": "retire-archive-delete"
     },
     {
       "id": "q2-56",
@@ -3594,7 +4556,16 @@
       ],
       "correct": [
         "D"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "fato",
+      "tags": [
+        "Import Sets",
+        "Transform Maps",
+        "IRE",
+        "onAfter"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q2-57",
@@ -3627,6 +4598,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Information Object",
+        "Maturity"
       ]
     },
     {
@@ -3652,7 +4630,16 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "IRE",
+        "Class Upgrade",
+        "Discovery",
+        "Reclassification"
+      ],
+      "pair": "class-switch-upgrade"
     },
     {
       "id": "q2-59",
@@ -3681,7 +4668,17 @@
       ],
       "correct": [
         "D"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "cenario",
+      "tags": [
+        "Playbooks",
+        "CMDB Health Dashboard",
+        "Serial number"
+      ],
+      "pair": "dashboards",
+      "review": true,
+      "reviewNote": "Gabarito: \"CMDB Health Dashboard Playbooks\". A q1-43 (mesmo cenário) aponta \"CMDB Data Foundation Playbook\". Os Remediation Playbooks pertencem ao Data Foundations Dashboard; verificar qual gabarito está correto."
     },
     {
       "id": "q2-60",
@@ -3714,6 +4711,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Service Delivery",
+        "Platform Owner"
       ]
     },
     {
@@ -3743,6 +4747,16 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "fato",
+      "tags": [
+        "CSDM",
+        "Rollout",
+        "Crawl",
+        "Walk",
+        "Run",
+        "Fly"
       ]
     },
     {
@@ -3768,7 +4782,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "cenario",
+      "tags": [
+        "IntegrationHub ETL",
+        "IRE",
+        "CMDB Administrator"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q2-63",
@@ -3793,7 +4815,14 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager"
+      ],
+      "review": true,
+      "reviewNote": "Gabarito aponta \"enforcement de relationship rules\". O propósito do CMDB Data Manager é automatizar o ciclo de vida (retire/archive/delete/attestation/certification); a alternativa \"arquivamento e exclusão por políticas de retenção\" é a mais aderente. Gabarito suspeito."
     },
     {
       "id": "q2-64",
@@ -3818,6 +4847,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "health",
+      "level": "fato",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Scheduled Jobs",
+        "CMDB Manager"
       ]
     },
     {
@@ -3847,7 +4883,16 @@
       ],
       "correct": [
         "D"
-      ]
+      ],
+      "domain": "health",
+      "level": "cenario",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Compliance",
+        "CMDB Data Manager",
+        "Certification"
+      ],
+      "pair": "health-kpis"
     },
     {
       "id": "q2-66",
@@ -3876,7 +4921,16 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "health",
+      "level": "cenario",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Health Inclusion Rules",
+        "Orphan",
+        "Duplicate"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q2-67",
@@ -3905,6 +4959,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Incident Management",
+        "Affected CI"
       ]
     },
     {
@@ -3930,6 +4991,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Reconciliation Rules",
+        "Dynamic Reconciliation",
+        "CMDB 360"
       ]
     },
     {
@@ -3955,6 +5023,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Service Graph Connector",
+        "Customization",
+        "Upgrade"
       ]
     },
     {
@@ -3984,6 +5059,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Principal Class",
+        "CMDB Administrator"
       ]
     },
     {
@@ -4009,6 +5091,13 @@
       ],
       "correct": [
         "A"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Change Management",
+        "Service Mapping",
+        "Application Service"
       ]
     },
     {
@@ -4034,6 +5123,14 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Reconciliation Rules",
+        "CMDB 360",
+        "Licensing",
+        "Data Owner"
       ]
     },
     {
@@ -4063,6 +5160,13 @@
       ],
       "correct": [
         "B"
+      ],
+      "domain": "class-manager",
+      "level": "conceito",
+      "tags": [
+        "CI Class Manager",
+        "Relationships",
+        "Cardinality"
       ]
     },
     {
@@ -4088,7 +5192,14 @@
       ],
       "correct": [
         "A"
-      ]
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CSDM Data Foundations Dashboard",
+        "CMDB Administrator"
+      ],
+      "pair": "dashboards"
     },
     {
       "id": "q2-75",
@@ -4117,7 +5228,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Attestation",
+        "Certification"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q2-76",
@@ -4142,6 +5261,14 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "csdm",
+      "level": "cenario",
+      "tags": [
+        "CSDM",
+        "Roles",
+        "Technology Service Owner",
+        "Service Catalog"
       ]
     },
     {
@@ -4167,7 +5294,15 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Walk",
+        "Business Service"
+      ],
+      "pair": "walk-run"
     },
     {
       "id": "q2-78",
@@ -4196,6 +5331,13 @@
       ],
       "correct": [
         "D"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Roles",
+        "Custom class"
       ]
     },
     {
@@ -4225,7 +5367,14 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "duplicados",
+      "level": "cenario",
+      "tags": [
+        "Duplicate CI Remediator",
+        "CMDB Administrator"
+      ],
+      "pair": "dedup-template-remediator"
     },
     {
       "id": "q2-80",
@@ -4254,7 +5403,16 @@
       ],
       "correct": [
         "C"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Identification Rules",
+        "Service Mapping",
+        "Criterion attributes"
+      ],
+      "review": true,
+      "reviewNote": "Version está listada como criterion attribute; se a versão muda, o IRE não encontra match e tende a criar um novo CI. O gabarito \"CI existente reconciliado e versão atualizada\" parece inconsistente com a regra descrita. Verificar."
     },
     {
       "id": "q2-81",
@@ -4283,7 +5441,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Reconciliation Rules",
+        "Priority",
+        "Configuration Manager"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q2-82",
@@ -4312,7 +5478,15 @@
       ],
       "correct": [
         "B"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Attestation",
+        "Configuration Manager"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q2-83",
@@ -4341,7 +5515,14 @@
       ],
       "correct": [
         "D"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Manager",
+        "Certification"
+      ],
+      "pair": "attestation-certification"
     },
     {
       "id": "q2-84",
@@ -4366,6 +5547,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "CMDB Workspace",
+        "My Work"
       ]
     },
     {
@@ -4395,6 +5583,13 @@
       ],
       "correct": [
         "C"
+      ],
+      "domain": "class-manager",
+      "level": "fato",
+      "tags": [
+        "CI Class Manager",
+        "Attributes",
+        "Added"
       ]
     },
     {
@@ -4425,7 +5620,16 @@
       "correct": [
         "A",
         "B"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "Policy types"
+      ],
+      "pair": "retire-archive-delete",
+      "review": true,
+      "reviewNote": "Gabarito inclui \"De-duplication\", que não é um tipo de policy do CMDB Data Manager. As policies são Retire, Archive, Delete, Attestation e Certification — a resposta deveria ser Archive + Retire."
     },
     {
       "id": "q2-87",
@@ -4455,6 +5659,13 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "CMDB Workspace",
+        "Discovery",
+        "Duplicates"
       ]
     },
     {
@@ -4485,6 +5696,12 @@
       "correct": [
         "A",
         "D"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "SecOps"
       ]
     },
     {
@@ -4515,6 +5732,13 @@
       "correct": [
         "B",
         "D"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "Change Management",
+        "Service Mapping"
       ]
     },
     {
@@ -4545,6 +5769,13 @@
       "correct": [
         "B",
         "C"
+      ],
+      "domain": "data-manager",
+      "level": "cenario",
+      "tags": [
+        "CMDB Data Manager",
+        "Certification",
+        "Data Filters"
       ]
     },
     {
@@ -4575,7 +5806,15 @@
       "correct": [
         "B",
         "C"
-      ]
+      ],
+      "domain": "workspace-mapas",
+      "level": "conceito",
+      "tags": [
+        "Unified Map",
+        "Service Mapping",
+        "CMDB Administrator"
+      ],
+      "pair": "maps"
     },
     {
       "id": "q2-92",
@@ -4605,7 +5844,16 @@
       "correct": [
         "A",
         "B"
-      ]
+      ],
+      "domain": "data-manager",
+      "level": "fato",
+      "tags": [
+        "CMDB Data Manager",
+        "Assignment",
+        "Managed by Group",
+        "Support Group"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q2-93",
@@ -4635,6 +5883,12 @@
       "correct": [
         "B",
         "C"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Governance",
+        "Business Value"
       ]
     },
     {
@@ -4665,7 +5919,16 @@
       "correct": [
         "A",
         "D"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Technical Service Offering",
+        "Dynamic CI Group",
+        "Change Group",
+        "Support Group"
+      ],
+      "pair": "groups"
     },
     {
       "id": "q2-95",
@@ -4695,7 +5958,14 @@
       "correct": [
         "A",
         "C"
-      ]
+      ],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "IntegrationHub ETL",
+        "IRE"
+      ],
+      "pair": "ingest-methods"
     },
     {
       "id": "q2-96",
@@ -4725,6 +5995,12 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "data-foundations",
+      "level": "fato",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard"
       ]
     },
     {
@@ -4755,6 +6031,13 @@
       "correct": [
         "B",
         "C"
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard",
+        "CMDB Administrator"
       ]
     },
     {
@@ -4785,7 +6068,15 @@
       "correct": [
         "A",
         "C"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Asset Management",
+        "Asset-CI Sync",
+        "Asset Manager"
+      ],
+      "duplicateOf": "q1-22"
     },
     {
       "id": "q2-99",
@@ -4815,7 +6106,15 @@
       "correct": [
         "A",
         "B"
-      ]
+      ],
+      "domain": "health",
+      "level": "fato",
+      "tags": [
+        "CMDB Groups",
+        "Tag-based",
+        "Encoded query"
+      ],
+      "pair": "scope-rules"
     },
     {
       "id": "q2-100",
@@ -4845,6 +6144,12 @@
       "correct": [
         "B",
         "D"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "Event Management"
       ]
     },
     {
@@ -4875,6 +6180,14 @@
       "correct": [
         "C",
         "D"
+      ],
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "Identification Rules",
+        "CI Class Manager",
+        "CI Identifiers",
+        "Configuration Manager"
       ]
     },
     {
@@ -4905,6 +6218,14 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "class-manager",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "CMDB CI Class Models",
+        "IoT",
+        "CMDB Administrator"
       ]
     },
     {
@@ -4935,6 +6256,11 @@
       "correct": [
         "B",
         "C"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value"
       ]
     },
     {
@@ -4965,6 +6291,13 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Discovery",
+        "Service Mapping",
+        "Relationships"
       ]
     },
     {
@@ -4995,7 +6328,15 @@
       "correct": [
         "A",
         "D"
-      ]
+      ],
+      "domain": "workspace-mapas",
+      "level": "fato",
+      "tags": [
+        "Unified Map",
+        "Filters",
+        "Service Owner"
+      ],
+      "pair": "maps"
     },
     {
       "id": "q2-106",
@@ -5025,7 +6366,18 @@
       "correct": [
         "A",
         "B"
-      ]
+      ],
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Technical Service Offering",
+        "Dynamic CI Group",
+        "Owned by Group",
+        "Managed by Group"
+      ],
+      "pair": "groups",
+      "review": true,
+      "reviewNote": "Gabarito (Owned by + Managed by) conflita com q2-94 (Change + Support) e q2-34 (Managed by vem da TSO). A sincronização via Technical Service Offering cobre Support, Managed by e Change group; alinhar as três questões."
     },
     {
       "id": "q2-107",
@@ -5055,6 +6407,13 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "ire",
+      "level": "cenario",
+      "tags": [
+        "Reconciliation Rules",
+        "Priority",
+        "Multisource"
       ]
     },
     {
@@ -5085,6 +6444,13 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "ire",
+      "level": "fato",
+      "tags": [
+        "Reconciliation Rules",
+        "Dynamic Reconciliation",
+        "CMDB 360"
       ]
     },
     {
@@ -5119,7 +6485,15 @@
       "correct": [
         "B",
         "D"
-      ]
+      ],
+      "domain": "health",
+      "level": "fato",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Duplicate",
+        "Stale"
+      ],
+      "pair": "health-kpis"
     },
     {
       "id": "q2-110",
@@ -5149,6 +6523,12 @@
       "correct": [
         "C",
         "D"
+      ],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "Change Management"
       ]
     },
     {
@@ -5179,6 +6559,14 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "data-foundations",
+      "level": "fato",
+      "tags": [
+        "Playbooks",
+        "CMDB Data Foundations Dashboard",
+        "Govern Data",
+        "Fix Data"
       ]
     },
     {
@@ -5209,6 +6597,11 @@
       "correct": [
         "B",
         "D"
+      ],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Agent Client Collector"
       ]
     },
     {
@@ -5239,6 +6632,14 @@
       "correct": [
         "C",
         "D"
+      ],
+      "domain": "class-manager",
+      "level": "cenario",
+      "tags": [
+        "CI Class Manager",
+        "CMDB CI Class Models",
+        "Technical debt",
+        "Process Owner"
       ]
     },
     {
@@ -5269,7 +6670,14 @@
       "correct": [
         "A",
         "B"
-      ]
+      ],
+      "domain": "workspace-mapas",
+      "level": "cenario",
+      "tags": [
+        "CMDB Query Builder",
+        "Non-CMDB tables"
+      ],
+      "pair": "query-types"
     },
     {
       "id": "q2-115",
@@ -5299,6 +6707,12 @@
       "correct": [
         "A",
         "C"
+      ],
+      "domain": "data-foundations",
+      "level": "conceito",
+      "tags": [
+        "CMDB Data Foundations Dashboard",
+        "Metrics"
       ]
     },
     {
@@ -5334,7 +6748,19 @@
           "desc": "Actual values of specified fields are compared to expected values defined in a template"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "health",
+      "level": "conceito",
+      "tags": [
+        "CMDB Health Dashboard",
+        "Duplicate",
+        "Required",
+        "Orphan",
+        "Stale",
+        "Recommended",
+        "Audit"
+      ],
+      "pair": "health-kpis"
     },
     {
       "id": "q2-117",
@@ -5361,7 +6787,16 @@
           "desc": "ServiceNow Discovery"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Agent Client Collector",
+        "Import Sets",
+        "Service Graph Connector",
+        "Discovery"
+      ],
+      "duplicateOf": "q1-56"
     },
     {
       "id": "q2-118",
@@ -5384,7 +6819,15 @@
           "desc": "Published to Business Users and underpins one or more business capabilities."
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Application Service",
+        "Technical Service",
+        "Business Service"
+      ]
     },
     {
       "id": "q2-119",
@@ -5411,7 +6854,17 @@
           "desc": "Provides a wizard to resolve de-duplication tasks individually"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "duplicados",
+      "level": "conceito",
+      "tags": [
+        "Duplicate CI Remediator",
+        "De-duplication Templates",
+        "CMDB Health Dashboard",
+        "CMDB Administrator"
+      ],
+      "pair": "dedup-template-remediator",
+      "duplicateOf": "q1-16"
     },
     {
       "id": "q2-120",
@@ -5438,7 +6891,16 @@
           "desc": "Provides life cycle information about services, helping to align incidents with the status and history of services"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Business Value",
+        "Incident Management",
+        "Hardware Asset Management",
+        "Discovery",
+        "SPM"
+      ]
     },
     {
       "id": "q2-121",
@@ -5465,7 +6927,15 @@
           "desc": "Sell / Consume domain"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "CSDM",
+        "Domains"
+      ],
+      "review": true,
+      "reviewNote": "Associação \"Business Process → Foundation\" é questionável: no CSDM 4 o Business Process pertence ao domínio Design and Planning. Confirmar com a versão do CSDM adotada."
     },
     {
       "id": "q2-122",
@@ -5492,7 +6962,18 @@
           "desc": "Ideal for small application services that can be easily identified using filters and CMDB queries"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "ingestao",
+      "level": "conceito",
+      "tags": [
+        "Service Mapping",
+        "Application Service",
+        "Tag-Based",
+        "Dynamic CI Group"
+      ],
+      "duplicateOf": "q1-2",
+      "review": true,
+      "reviewNote": "Versão alinhada à documentação (Top-down = pattern-based/missão crítica). Conflita com q1-2, que está invertida."
     },
     {
       "id": "q2-123",
@@ -5519,7 +7000,14 @@
           "desc": "This table uses the type of CI (hardware, document, logical, etc.) to determine which sub-level life cycle state values are available."
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "lifecycle-grupos",
+      "level": "conceito",
+      "tags": [
+        "Life Cycle Mapping",
+        "Lifecycle",
+        "life_cycle_object"
+      ]
     },
     {
       "id": "q2-124",
@@ -5546,7 +7034,15 @@
           "desc": "Obtains highest level role for CMDB privileges"
         }
       ],
-      "distractors": []
+      "distractors": [],
+      "domain": "csdm",
+      "level": "conceito",
+      "tags": [
+        "Roles",
+        "Configuration Manager",
+        "CI Analyst",
+        "Process Owner"
+      ]
     }
   ]
 }
