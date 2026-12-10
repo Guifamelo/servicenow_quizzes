@@ -34,7 +34,7 @@ const resultsArea = document.getElementById('resultsArea');
 
 async function loadQuestions(){
   try {
-    const res = await fetch('questions.json');
+    const res = await fetch('questions.json', {cache:'no-cache'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     questionBank = data.questions || [];
@@ -65,7 +65,7 @@ function validateFullQuestionBank(){
 }
 
 async function loadStudyMeta(){
-  const res = await fetch('src/data/study.json');
+  const res = await fetch('src/data/study.json', {cache:'no-cache'});
   if(!res.ok) throw new Error('Não foi possível carregar study.json');
   studyMeta = await res.json();
   const codes = new Set(studyMeta.domains.map(d=>d.code));
@@ -916,8 +916,19 @@ function renderFeedback(idx){
   }
   if(q.explanation) html += `<div style="margin-top:8px;">${escapeHtml(q.explanation)}</div>`;
   if(q.analogy) html += `<div class="analogy"><b>Think of it this way:</b> ${escapeHtml(q.analogy)}</div>`;
+  html += buildDocsHtml(q.docs);
   html += '</div>';
   document.getElementById('feedbackArea').innerHTML = html;
+}
+
+// Links de documentação oficial; só aceita URLs https.
+function buildDocsHtml(docs){
+  if(!Array.isArray(docs)) return '';
+  const links = docs
+    .filter(d=>d && typeof d.url === 'string' && /^https:\/\//.test(d.url))
+    .map(d=>`<a href="${escapeAttr(d.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title || d.url)}</a>`);
+  if(!links.length) return '';
+  return `<div class="docs-links"><b>Documentação oficial:</b> ${links.join(' · ')}</div>`;
 }
 
 function refreshJump(){

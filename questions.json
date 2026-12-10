@@ -126,9 +126,7 @@
         "Correctness",
         "CMDB Administrator"
       ],
-      "pair": "health-kpis",
-      "review": true,
-      "reviewNote": "A explicação afirma staleness padrão de 60 dias; q2-11 dá 30 dias como gabarito. Confirmar o valor padrão na release em uso e alinhar as duas questões."
+      "pair": "health-kpis"
     },
     {
       "id": "q1-4",
@@ -1296,9 +1294,9 @@
         }
       ],
       "correct": [
-        "D"
+        "B"
       ],
-      "explanation": "Setting coalesce on the appropriate field mappings in a transform map tells the import to check for an existing matching record (based on that field) before inserting — which is the standard mechanism to prevent duplicate records from a straightforward import set/transform map workflow.",
+      "explanation": "To prevent duplicates from Import Sets, call the CMDBTransformUtil API in the onBefore transform map script. It sends each row through the Identification and Reconciliation Engine (IRE), which updates the matching CI instead of inserting a duplicate (set ignore = true so the transform does not write the record again). Coalesce on field mappings only matches on those fields and bypasses the IRE and its identification rules.",
       "analogy": "Coalesce fields work like a \"check if this ID already exists before creating a new customer record\" rule at checkout — match first, insert only if nothing matches.",
       "source": "quiz_1",
       "domain": "ingestao",
@@ -1309,7 +1307,17 @@
         "Coalesce",
         "CMDB Administrator"
       ],
-      "pair": "ingest-methods"
+      "pair": "ingest-methods",
+      "docs": [
+        {
+          "title": "Apply IRE to Import Sets",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/identification-import-sets.html"
+        },
+        {
+          "title": "CMDBTransformUtil API",
+          "url": "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_CMDBTransformUtilAPI.html"
+        }
+      ]
     },
     {
       "id": "q1-37",
@@ -1406,9 +1414,9 @@
         }
       ],
       "correct": [
-        "B"
+        "D"
       ],
-      "explanation": "A Technical Service can be linked to a support group, and that relationship is used to automatically populate and keep the support group in sync on the CIs tied to that service — so the support team responsible for a given technical service is always identifiable from its CIs.",
+      "explanation": "Set the Support group (and Change group / Managed by group) on the Technology Management Offering (Technical Service Offering) and relate the offering to a Dynamic CI Group. The values are synchronized to every CI in the group and kept in sync by the CSDM Data Sync job. The Technical Service itself does not carry the group; the offering does.",
       "analogy": "It's like assigning a whole apartment building to one maintenance company — every unit in the building automatically inherits the same point of contact, rather than each tenant having to look one up individually.",
       "source": "quiz_1",
       "domain": "lifecycle-grupos",
@@ -1418,7 +1426,13 @@
         "Support Group",
         "CMDB Administrator"
       ],
-      "pair": "groups"
+      "pair": "groups",
+      "docs": [
+        {
+          "title": "Synchronize user groups for a technology management offering",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-enable-tso.html"
+        }
+      ]
     },
     {
       "id": "q1-40",
@@ -1512,9 +1526,9 @@
         }
       ],
       "correct": [
-        "A"
+        "B"
       ],
-      "explanation": "The Relationship Map visualizes direct connections between CIs — a straightforward graph of what's linked to what — which is the tool for the general \"how are CIs connected\" question. The Unified Map is more oriented toward viewing a service's full topology with contextual detail, and \"Business Service Map\" isn't the specific tool name here.",
+      "explanation": "The Unified Map is the map available in CMDB Workspace: it shows CIs as nodes and their relationships and references as lines, so you can see how CIs are connected upstream and downstream. It combines capabilities of the legacy Dependency Views and Service Mapping maps. There is no ServiceNow tool called \"Relationship Map\".",
       "analogy": "The Relationship Map is like a simple wiring diagram showing which devices plug into which — quick and direct, versus a full architectural blueprint (Unified Map) that layers in more contextual information.",
       "source": "quiz_1",
       "domain": "workspace-mapas",
@@ -1524,7 +1538,13 @@
         "CMDB Workspace",
         "Configuration Manager"
       ],
-      "pair": "maps"
+      "pair": "maps",
+      "docs": [
+        {
+          "title": "Unified Map in CMDB Workspace",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/unified-map/cmdb-workspace-unified-map.html"
+        }
+      ]
     },
     {
       "id": "q1-43",
@@ -1832,10 +1852,10 @@
         }
       ],
       "correct": [
-        "C",
+        "A",
         "D"
       ],
-      "explanation": "CMDB Query Builder offers two complementary query types for this scenario: a Service Mapping Query, which can reach beyond pure CMDB tables to pull in related non-CMDB records like Incidents, and a CMDB Query, which traverses CI relationships to gather application services and their supporting infrastructure. Combining both gets you the full picture the scenario asks for.",
+      "explanation": "Use a CMDB Query to include the application services and their related infrastructure, and add the Incident table as a non-CMDB table to that query. Non-CMDB tables can only be added to a CMDB Query (they cannot be the starting node). A Service Mapping Query only matches patterns inside application service maps; it does not pull in non-CMDB records such as incidents, so options B and C are wrong.",
       "analogy": "It's like using two different search tools for one investigation — one tool that pulls in related case files from outside the main filing system (Incidents), and another that maps out everyone connected in the org chart (application services and infrastructure) — then combining both results.",
       "source": "quiz_1",
       "domain": "workspace-mapas",
@@ -1844,7 +1864,17 @@
         "CMDB Query Builder",
         "Service Mapping Query"
       ],
-      "pair": "query-types"
+      "pair": "query-types",
+      "docs": [
+        {
+          "title": "CMDB Query Builder — query types",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/querying-cmdb.html"
+        },
+        {
+          "title": "Build a CMDB query",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/use-cmdb-query-builder.html"
+        }
+      ]
     },
     {
       "id": "q1-52",
@@ -2194,9 +2224,9 @@
         }
       ],
       "correct": [
-        "D"
+        "A"
       ],
-      "explanation": "The out-of-the-box CMDB relationship type here reads as Application \"Runs\" on Server, with the reverse direction being Server \"Runs On\" back to the Application — captured as the paired relationship type Runs::Runs On.",
+      "explanation": "Software running on hardware uses the \"Runs on::Runs\" relationship type, with the application as the parent: the application Runs on the server, and the server Runs the application (ServiceNow example: \"Tomcat Runs on Linux server\"). \"Runs::Runs On\" reverses the direction and would make the server depend on the application.",
       "analogy": "It's like a job title pair: from the Application's side you'd say \"I run on that server,\" and from the Server's side you'd say \"that application runs on me\" — same relationship, described from each direction.",
       "source": "quiz_1",
       "domain": "csdm",
@@ -2204,6 +2234,12 @@
       "tags": [
         "Relationships",
         "Runs On"
+      ],
+      "docs": [
+        {
+          "title": "CI relationships in the CMDB",
+          "url": "https://www.servicenow.com/docs/r/zurich/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+        }
       ]
     },
     {
@@ -2240,7 +2276,9 @@
         "Scheduled Jobs",
         "Data Quality",
         "CMDB Administrator"
-      ]
+      ],
+      "review": true,
+      "reviewNote": "Fontes divergem: a maioria dos bancos públicos dá \"Data Quality Scheduled Job\" (gabarito atual), outros dão \"CMDB Workspace\". O enunciado é ambíguo; gabarito mantido."
     },
     {
       "id": "q1-63",
@@ -2269,9 +2307,9 @@
         }
       ],
       "correct": [
-        "B"
+        "D"
       ],
-      "explanation": "CSDM's phased adoption model runs Foundation → Crawl → Walk → Run → Fly. Using Technical Service Offerings to actively drive operational data like support group assignment reflects a more mature stage of adoption — the Run phase, where the focus shifts to understanding technology's impact on business operations, not just establishing the basic building blocks (Crawl/Walk).",
+      "explanation": "Technology Management Services, Technology Management Offerings and Dynamic CI Groups are Walk-stage tables. Relating offerings to Dynamic CI Groups so that the support group (and other group fields) is synchronized onto the CIs is one of the documented benefits of the Walk stage. Run focuses on business services and business service offerings.",
       "analogy": "Crawl and Walk are like learning to set up your filing cabinets and label folders; Run is like actually using that filing system to automatically route incoming mail to the right department — a more advanced, operational use of the same structure.",
       "source": "quiz_1",
       "domain": "csdm",
@@ -2282,7 +2320,17 @@
         "Technical Service Offering",
         "ITSM Manager"
       ],
-      "pair": "walk-run"
+      "pair": "walk-run",
+      "docs": [
+        {
+          "title": "CSDM implementation stage — Walk",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-walk-stage.html"
+        },
+        {
+          "title": "Synchronize user groups for a technology management offering",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-enable-tso.html"
+        }
+      ]
     },
     {
       "id": "q1-64",
@@ -2924,7 +2972,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A CMDB Administrator wants to leverage the Staleness metric from the CMDB Health Dashboard - Correctness Scorecard. What is the default duration of this metric?",
-      "explanation": "",
+      "explanation": "The base system includes a default staleness rule on the Configuration Item [cmdb_ci] class with an Effective Duration of 60 days. It applies to all extended classes and can be overridden by class-specific staleness rules in CI Class Manager.",
       "analogy": "",
       "options": [
         {
@@ -2945,7 +2993,7 @@
         }
       ],
       "correct": [
-        "B"
+        "D"
       ],
       "domain": "health",
       "level": "fato",
@@ -2955,8 +3003,12 @@
         "Correctness"
       ],
       "pair": "health-kpis",
-      "review": true,
-      "reviewNote": "Gabarito: 30 dias. A explicação de q1-3 fala em 60 dias. Confirmar o padrão de staleness na release em uso."
+      "docs": [
+        {
+          "title": "CMDB Health KPIs and metrics",
+          "url": "https://www.servicenow.com/docs/r/xanadu/servicenow-platform/configuration-management-database-cmdb/r_CMDBHealthMetrics.html"
+        }
+      ]
     },
     {
       "id": "q2-12",
@@ -3244,7 +3296,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A Windows server is reclassified from the Server table [cmdb_ci_server] to the Windows Server table [cmdb_ci_win_server] when processed through the Identification and Reconciliation Engine (IRE). Which process occurred?",
-      "explanation": "",
+      "explanation": "Moving a CI to a class lower in the hierarchy (a child class with additional attributes), such as Server to Windows Server, is a Class Upgrade. A Downgrade moves to a parent class, and a Switch moves to a class in a different branch (for example Linux Server to Windows Server). \"Class Change\" is not a reclassification type.",
       "analogy": "",
       "options": [
         {
@@ -3265,7 +3317,7 @@
         }
       ],
       "correct": [
-        "A"
+        "C"
       ],
       "domain": "ire",
       "level": "cenario",
@@ -3274,7 +3326,13 @@
         "Class Switch",
         "Reclassification"
       ],
-      "pair": "class-switch-upgrade"
+      "pair": "class-switch-upgrade",
+      "docs": [
+        {
+          "title": "Reclassify a CI",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_ManuallyReclassifyCI.html"
+        }
+      ]
     },
     {
       "id": "q2-21",
@@ -4073,7 +4131,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "The CMDB Administrator wants to leverage the Staleness metric from the CMDB Health Dashboard - Correctness Scorecard. Which field is used to calculate the duration of this metric?",
-      "explanation": "",
+      "explanation": "A CI is considered stale when it was not updated, based on the Updated (sys_updated_on) field, within the Effective Duration of the staleness rule for its class. The most recent discovery date is not used for this metric.",
       "analogy": "",
       "options": [
         {
@@ -4098,7 +4156,7 @@
         }
       ],
       "correct": [
-        "E"
+        "C"
       ],
       "domain": "health",
       "level": "fato",
@@ -4106,6 +4164,12 @@
         "CMDB Health Dashboard",
         "Staleness",
         "last_discovery"
+      ],
+      "docs": [
+        {
+          "title": "Create a CMDB Health staleness rule",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/t_CreateCMDBHealthStaleRule.html"
+        }
       ]
     },
     {
@@ -4113,7 +4177,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A CMDB Architect intends to populate the CMDB using the CSDM guidance. Which key stakeholders from the organization should be involved in decisions regarding population of the CMDB using the CSDM Crawl Stage?",
-      "explanation": "",
+      "explanation": "The Crawl stage focuses on business applications and their application services (service instances), so the Application Owner and the Application Service Owner are the key stakeholders. Business services and technology services belong to later stages (Run and Walk).",
       "analogy": "",
       "options": [
         {
@@ -4130,7 +4194,7 @@
         }
       ],
       "correct": [
-        "A"
+        "B"
       ],
       "domain": "csdm",
       "level": "conceito",
@@ -4139,6 +4203,12 @@
         "Crawl",
         "Roles",
         "CMDB Architect"
+      ],
+      "docs": [
+        {
+          "title": "CSDM implementation stage — Crawl",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-crawl-stage.html"
+        }
       ]
     },
     {
@@ -4178,7 +4248,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "What is the relationship between an application and a server?",
-      "explanation": "",
+      "explanation": "Software running on hardware uses the \"Runs on::Runs\" relationship type, with the application as the parent: the application Runs on the server, and the server Runs the application (ServiceNow example: \"Tomcat Runs on Linux server\"). \"Runs::Runs On\" reverses the direction and would make the server depend on the application.",
       "analogy": "",
       "options": [
         {
@@ -4199,7 +4269,7 @@
         }
       ],
       "correct": [
-        "B"
+        "C"
       ],
       "domain": "csdm",
       "level": "fato",
@@ -4207,7 +4277,13 @@
         "Relationships",
         "Runs On"
       ],
-      "duplicateOf": "q1-61"
+      "duplicateOf": "q1-61",
+      "docs": [
+        {
+          "title": "CI relationships in the CMDB",
+          "url": "https://www.servicenow.com/docs/r/zurich/servicenow-platform/configuration-management-database-cmdb/c_CIRelationships.html"
+        }
+      ]
     },
     {
       "id": "q2-47",
@@ -4284,7 +4360,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A Service Portfolio Manager wants to know what Application Services their Business Service Offerings depend on. What stage of CSDM would map this relationship?",
-      "explanation": "",
+      "explanation": "Relating Business Service Offerings to the Application Services they depend on is done in the Run stage, which adds business services and business service offerings and enables business impact assessment. Walk covers Technology Management Services and Offerings; Crawl covers business applications and application services.",
       "analogy": "",
       "options": [
         {
@@ -4309,7 +4385,7 @@
         }
       ],
       "correct": [
-        "E"
+        "D"
       ],
       "domain": "csdm",
       "level": "conceito",
@@ -4318,7 +4394,13 @@
         "Walk",
         "Service Portfolio Manager"
       ],
-      "pair": "walk-run"
+      "pair": "walk-run",
+      "docs": [
+        {
+          "title": "CSDM implementation stage — Run",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-run-stage.html"
+        }
+      ]
     },
     {
       "id": "q2-50",
@@ -4534,7 +4616,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "When integrating data into the CMDB using import sets and transform maps, which type of script is added to ensure the data is processed through the IRE?",
-      "explanation": "",
+      "explanation": "To process Import Set data through the IRE, call the CMDBTransformUtil API in the onBefore transform map script, so identification runs before the record is written. Set ignore = true so the transform does not insert or update the record a second time.",
       "analogy": "",
       "options": [
         {
@@ -4555,7 +4637,7 @@
         }
       ],
       "correct": [
-        "D"
+        "B"
       ],
       "domain": "ingestao",
       "level": "fato",
@@ -4565,7 +4647,17 @@
         "IRE",
         "onAfter"
       ],
-      "pair": "ingest-methods"
+      "pair": "ingest-methods",
+      "docs": [
+        {
+          "title": "Apply IRE to Import Sets",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/identification-import-sets.html"
+        },
+        {
+          "title": "CMDBTransformUtil API",
+          "url": "https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_CMDBTransformUtilAPI.html"
+        }
+      ]
     },
     {
       "id": "q2-57",
@@ -4797,7 +4889,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "Which is a purpose or requirement of CMDB Data Manager in ServiceNow?",
-      "explanation": "",
+      "explanation": "CMDB Data Manager is a policy-driven framework for bulk CI life-cycle operations such as retirement, archival and deletion (plus attestation and certification). Archive policies keep retired CIs in an archive table for a retention period and then delete them. It does not enforce relationship rules between CIs and does not encrypt archived records.",
       "analogy": "",
       "options": [
         {
@@ -4814,15 +4906,19 @@
         }
       ],
       "correct": [
-        "A"
+        "B"
       ],
       "domain": "data-manager",
       "level": "conceito",
       "tags": [
         "CMDB Data Manager"
       ],
-      "review": true,
-      "reviewNote": "Gabarito aponta \"enforcement de relationship rules\". O propósito do CMDB Data Manager é automatizar o ciclo de vida (retire/archive/delete/attestation/certification); a alternativa \"arquivamento e exclusão por políticas de retenção\" é a mais aderente. Gabarito suspeito."
+      "docs": [
+        {
+          "title": "Working with CMDB Data Manager",
+          "url": "https://www.servicenow.com/docs/r/zurich/servicenow-platform/configuration-management-database-cmdb/cmdb-data-management.html"
+        }
+      ]
     },
     {
       "id": "q2-64",
@@ -4937,7 +5033,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A healthcare provider faces a critical incident affecting its patient management system. The provider needs to determine the users impacted to mitigate disruption effectively. Which CSDM-related data should they leverage?",
-      "explanation": "",
+      "explanation": "Business service offerings record who consumes a service through the \"Subscribed by\" related lists (by department, location, user, group and company). An incident can use these subscriptions to identify who is impacted. The Affected CIs list shows which CIs are affected, not which users.",
       "analogy": "",
       "options": [
         {
@@ -4958,7 +5054,7 @@
         }
       ],
       "correct": [
-        "B"
+        "A"
       ],
       "domain": "csdm",
       "level": "cenario",
@@ -4966,6 +5062,16 @@
         "CSDM",
         "Incident Management",
         "Affected CI"
+      ],
+      "docs": [
+        {
+          "title": "CSDM implementation stage — Run",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-run-stage.html"
+        },
+        {
+          "title": "Change Management use case (CSDM)",
+          "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/itsm-change-use-case-example.html"
+        }
       ]
     },
     {
@@ -5167,7 +5273,9 @@
         "CI Class Manager",
         "Relationships",
         "Cardinality"
-      ]
+      ],
+      "review": true,
+      "reviewNote": "Fontes divergem entre many-to-many (gabarito atual) e one-to-many. Gabarito mantido."
     },
     {
       "id": "q2-74",
@@ -5276,7 +5384,7 @@
       "source": "quiz_2",
       "type": "single",
       "text": "A customer's CMDB is aligned to the CSDM Walk stage. What benefit is provided by the CMDB?",
-      "explanation": "",
+      "explanation": "In the Walk stage, Technology Management Services and Technology Management Offerings are added and related to Dynamic CI Groups, so support, change and managed-by groups can be organized per offering with their own commitments (such as OLAs). This stratifies the technical support structure. Impact assessment on Business Services is a Run-stage benefit, and APM Foundation readiness relates to Crawl (business applications).",
       "analogy": "",
       "options": [
         {
@@ -5293,7 +5401,7 @@
         }
       ],
       "correct": [
-        "C"
+        "A"
       ],
       "domain": "csdm",
       "level": "conceito",
@@ -5302,7 +5410,17 @@
         "Walk",
         "Business Service"
       ],
-      "pair": "walk-run"
+      "pair": "walk-run",
+      "docs": [
+        {
+          "title": "CSDM implementation stage — Walk",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-walk-stage.html"
+        },
+        {
+          "title": "CSDM implementation stage — Run",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-implement-run-stage.html"
+        }
+      ]
     },
     {
       "id": "q2-78",
@@ -5597,7 +5715,7 @@
       "source": "quiz_2",
       "type": "multi",
       "text": "What types of policies can be created within CMDB Data Manager?",
-      "explanation": "",
+      "explanation": "CMDB Data Manager policy types are Retire, Archive, Delete, Delete CMDB Related Entry, Attestation and Certification. De-duplication (handled by de-duplication tasks and templates) and Reconciliation (handled by the IRE) are not Data Manager policy types.",
       "analogy": "",
       "options": [
         {
@@ -5618,8 +5736,8 @@
         }
       ],
       "correct": [
-        "A",
-        "B"
+        "B",
+        "D"
       ],
       "domain": "data-manager",
       "level": "fato",
@@ -5628,8 +5746,12 @@
         "Policy types"
       ],
       "pair": "retire-archive-delete",
-      "review": true,
-      "reviewNote": "Gabarito inclui \"De-duplication\", que não é um tipo de policy do CMDB Data Manager. As policies são Retire, Archive, Delete, Attestation e Certification — a resposta deveria ser Archive + Retire."
+      "docs": [
+        {
+          "title": "Working with CMDB Data Manager",
+          "url": "https://www.servicenow.com/docs/r/zurich/servicenow-platform/configuration-management-database-cmdb/cmdb-data-management.html"
+        }
+      ]
     },
     {
       "id": "q2-87",
@@ -6008,7 +6130,7 @@
       "source": "quiz_2",
       "type": "multi",
       "text": "A CMDB Administrator is considering whether to start using the playbooks provided on the CMDB Data Foundation Dashboard. What are the benefits to support the decision to leverage this feature?",
-      "explanation": "",
+      "explanation": "The remediation playbooks linked from the CMDB Data Foundations dashboard explain the context of each issue, including the downstream impact of a poorly performing metric, and give guidelines and remediation steps to bring CIs into compliance. They are guidance articles, not templates or automated scripts.",
       "analogy": "",
       "options": [
         {
@@ -6029,7 +6151,7 @@
         }
       ],
       "correct": [
-        "B",
+        "A",
         "C"
       ],
       "domain": "data-foundations",
@@ -6038,6 +6160,12 @@
         "Playbooks",
         "CMDB Data Foundations Dashboard",
         "CMDB Administrator"
+      ],
+      "docs": [
+        {
+          "title": "CMDB Data Foundations dashboard (referência geral)",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-data-foundations-dashboard.html"
+        }
       ]
     },
     {
@@ -6083,7 +6211,7 @@
       "source": "quiz_2",
       "type": "multi",
       "text": "A Windows administration team wants a grouping of CIs using CMDB groups. Which methods can be used?",
-      "explanation": "",
+      "explanation": "A CMDB group can be populated by manually adding CIs, by selecting saved CMDB queries (built in CMDB Query Builder), or by building encoded queries in the group itself. \"Tag-based\" and \"scripted\" queries are not population methods for CMDB groups.",
       "analogy": "",
       "options": [
         {
@@ -6104,8 +6232,8 @@
         }
       ],
       "correct": [
-        "A",
-        "B"
+        "B",
+        "D"
       ],
       "domain": "health",
       "level": "fato",
@@ -6114,7 +6242,13 @@
         "Tag-based",
         "Encoded query"
       ],
-      "pair": "scope-rules"
+      "pair": "scope-rules",
+      "docs": [
+        {
+          "title": "CMDB groups",
+          "url": "https://www.servicenow.com/docs/r/xanadu/servicenow-platform/configuration-management-database-cmdb/cmdb-groups.html"
+        }
+      ]
     },
     {
       "id": "q2-100",
@@ -6384,7 +6518,7 @@
       "source": "quiz_2",
       "type": "multi",
       "text": "A CMDB Administrator has a number of similar de-duplication tasks generated from the Reconciliation Rules configured for ServiceNow, Altiris, and SCCM data sources on the Windows Server class (priorities: ServiceNow 100, Altiris 200, SCCM 300). Which of the following are true?",
-      "explanation": "",
+      "explanation": "In static reconciliation rules a smaller priority number means a higher priority. Once a source updates an attribute, later updates are accepted only from the same source or a higher-priority one. ServiceNow (100) therefore CAN update records from Altiris and SCCM (A is false); Altiris (200) can update records inserted by SCCM (300) (B is true); any authorized source, including SCCM, can insert new records (C is true); SCCM has the lowest priority, not the highest (D is false).",
       "analogy": "",
       "options": [
         {
@@ -6405,7 +6539,7 @@
         }
       ],
       "correct": [
-        "A",
+        "B",
         "C"
       ],
       "domain": "ire",
@@ -6414,6 +6548,12 @@
         "Reconciliation Rules",
         "Priority",
         "Multisource"
+      ],
+      "docs": [
+        {
+          "title": "Create a CI reconciliation rule",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/create-reconciliation-rule.html"
+        }
       ]
     },
     {
@@ -6421,7 +6561,7 @@
       "source": "quiz_2",
       "type": "multi",
       "text": "With CMDB 360/Multisource CMDB the Dynamic Reconciliation Rules will also be enabled. Based on the request of the management, a CMDB Administrator has to set up multiple Dynamic Reconciliation Rules. Which are available 'Dynamic Rule Types' within the 'Create Reconciliation Rule' wizard?",
-      "explanation": "",
+      "explanation": "Dynamic reconciliation rules choose a value from the CMDB 360 / Multisource CMDB data. The available Dynamic Rule Types are First Reported, Most Reported, Last Reported, Largest Value and Smallest Value. \"Last Created\" and \"Last Updated\" are not dynamic rule types.",
       "analogy": "",
       "options": [
         {
@@ -6443,7 +6583,7 @@
       ],
       "correct": [
         "A",
-        "C"
+        "D"
       ],
       "domain": "ire",
       "level": "fato",
@@ -6451,6 +6591,16 @@
         "Reconciliation Rules",
         "Dynamic Reconciliation",
         "CMDB 360"
+      ],
+      "docs": [
+        {
+          "title": "Create a CI reconciliation rule",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/create-reconciliation-rule.html"
+        },
+        {
+          "title": "Reconciliation rules",
+          "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/r_ReconciliationRulesPrinciples.html"
+        }
       ]
     },
     {
@@ -6567,7 +6717,9 @@
         "CMDB Data Foundations Dashboard",
         "Govern Data",
         "Fix Data"
-      ]
+      ],
+      "review": true,
+      "reviewNote": "Fontes divergem entre Fix Data + Govern Data (gabarito atual) e Fix Data + Analyze Data. Gabarito mantido."
     },
     {
       "id": "q2-112",

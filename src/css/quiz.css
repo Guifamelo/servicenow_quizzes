@@ -213,6 +213,8 @@
     border-left:3px solid var(--analogy-border);border-radius:6px;font-size:13.5px;font-style:italic;
   }
   .analogy b{font-style:normal;color:var(--analogy-accent);}
+  .docs-links{margin-top:10px;font-size:13px;line-height:1.6;}
+  .docs-links a{color:var(--sn-blue);text-decoration:underline;word-break:break-word;}
   .results{text-align:center;padding:24px 10px;}
   .results h2{margin-top:0;font-size:22px;}
   .score-grid{

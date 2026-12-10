@@ -34,6 +34,6 @@
     { "id": "maps", "title": "Relationship Map vs Unified Map", "hint": "Relationship Map = conexões diretas entre CIs; Unified Map = topologia do serviço com painel contextual (Related items)." },
     { "id": "ingest-methods", "title": "Import Set vs IntegrationHub ETL vs Service Graph Connector vs Table API", "hint": "SGC = menor tech debt e maior time-to-value; IH-ETL = usa IRE sem código; Import Set = você mantém; Table API = bypassa IRE." },
     { "id": "groups", "title": "Managed by vs Support vs Change vs Assignment Group", "hint": "Managed by = dono da classe (Data Manager usa); Support/Change = sincronizados via Technical Service Offering; Assignment = preenchido no Change a partir do Change Group do CI." },
-    { "id": "walk-run", "title": "Walk vs Run no CSDM", "hint": "Walk = impacto em Business Services (Business Service → Application Service); Run = ofertas técnicas dirigindo operação (ex.: grupos via TSO)." }
+    { "id": "walk-run", "title": "Walk vs Run no CSDM", "hint": "Walk = Technology Management Services/Offerings + Dynamic CI Groups (ex.: sincronizar support group via TSO); Run = Business Services/Offerings ligados a Application Services (impacto no negócio, assinantes)." }
   ]
 }
