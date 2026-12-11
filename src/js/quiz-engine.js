@@ -6,9 +6,14 @@
 //   getModeLabel: (modeId) => rótulo legível (opcional)
 //   loadData    : async () => carrega dados extras (opcional; padrão = quizzes fixos)
 //   quizFiles   : nomes dos quizzes fixos em src/data/quizzes/ (padrão = 30/40/50/75)
+//   questionsUrl: banco de questões (padrão = questions.json do CIS-DF)
+//   studyUrl    : metadados de domínios (padrão = src/data/study.json)
+//   historyKey  : chave do histórico, separada por certificação
 const PAGE = window.QUIZ_PAGE || {};
-const HISTORY_KEY = 'cisdf_quiz_history_v2';
+const HISTORY_KEY = PAGE.historyKey || 'cisdf_quiz_history_v2';
 const SESSION_KEY = PAGE.sessionKey || 'cisdf_session_v1';
+const QUESTIONS_URL = PAGE.questionsUrl || 'questions.json';
+const STUDY_URL = PAGE.studyUrl || 'src/data/study.json';
 const MAX_HISTORY = 15;
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -27,6 +32,7 @@ let sessionMode = 'full'; // full | wrong-only
 let timerInterval = null;
 let timerStartedAt = null;
 let timerElapsedMs = 0;
+let timeLimitMs = 0; // 0 = sem limite (cronômetro crescente)
 let historySaved = false;
 
 const quizArea = document.getElementById('quizArea');
@@ -34,7 +40,7 @@ const resultsArea = document.getElementById('resultsArea');
 
 async function loadQuestions(){
   try {
-    const res = await fetch('questions.json', {cache:'no-cache'});
+    const res = await fetch(QUESTIONS_URL, {cache:'no-cache'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     questionBank = data.questions || [];
@@ -65,7 +71,7 @@ function validateFullQuestionBank(){
 }
 
 async function loadStudyMeta(){
-  const res = await fetch('src/data/study.json', {cache:'no-cache'});
+  const res = await fetch(STUDY_URL, {cache:'no-cache'});
   if(!res.ok) throw new Error('Não foi possível carregar study.json');
   studyMeta = await res.json();
   const codes = new Set(studyMeta.domains.map(d=>d.code));
@@ -87,13 +93,14 @@ function questionsFromIds(ids){
 }
 
 // Ponto de entrada genérico usado pela página de estudo.
-function startTestWithIds(modeId, ids){
+// opts.timeLimitMs: limite de tempo do teste (contagem regressiva; entrega ao zerar).
+function startTestWithIds(modeId, ids, opts){
   const list = questionsFromIds(ids);
   if(!list.length){
     alert('Nenhuma questão disponível para este modo.');
     return;
   }
-  startTest(modeId, list);
+  startTest(modeId, list, opts);
 }
 
 async function loadQuizConfigs(){
@@ -195,6 +202,7 @@ function showIdleScreen(){
   clearSession();
   stopTimer();
   timerElapsedMs = 0;
+  timeLimitMs = 0;
   updateTimerDisplay();
   quizArea.style.display = 'block';
   resultsArea.style.display = 'none';
@@ -219,11 +227,12 @@ function startTestFromConfig(configId){
   startTest(configId, questionList);
 }
 
-function startTest(mode, questionList){
+function startTest(mode, questionList, opts){
   if(!questionBank.length) return;
   stopTimer();
   sessionState = 'running';
   sessionMode = mode || 'full';
+  timeLimitMs = (opts && opts.timeLimitMs) || 0;
   historySaved = false;
 
   if(questionList && questionList.length){
@@ -268,6 +277,7 @@ function saveSession(){
       sessionState: 'running',
       sessionMode,
       timerElapsedMs: getCurrentElapsedMs(),
+      timeLimitMs,
       current,
       score,
       questionIds: questions.map(q=>q.id),
@@ -328,7 +338,11 @@ function showResumePrompt(saved){
         Modo: <strong>${escapeHtml(getModeLabelFor(saved.sessionMode))}</strong><br>
         Questão <strong>${saved.current + 1}</strong> / ${saved.questionIds.length}<br>
         Respondidas: <strong>${answeredCount}</strong> · Acertos: <strong>${saved.score}</strong><br>
-        Tempo: <strong>${formatDuration(totalMs)}</strong>
+        ${saved.timeLimitMs
+          ? (totalMs >= saved.timeLimitMs
+              ? '<strong>O tempo do exame esgotou.</strong> Ao continuar, o exame será entregue.'
+              : `Tempo restante: <strong>${formatDuration(saved.timeLimitMs - totalMs)}</strong>`)
+          : `Tempo: <strong>${formatDuration(totalMs)}</strong>`}
       </p>
       <div class="btn-row" style="justify-content:center;">
         <button class="btn-primary" onclick="restoreSession()">Continuar teste</button>
@@ -353,6 +367,7 @@ function restoreSession(){
   questions = saved.questionIds.map(id=>bankMap.get(id));
   sessionState = 'running';
   sessionMode = saved.sessionMode || 'full';
+  timeLimitMs = saved.timeLimitMs || 0;
   historySaved = !!saved.historySaved;
   current = saved.current;
   score = saved.score;
@@ -370,6 +385,10 @@ function restoreSession(){
   resultsArea.style.display = 'none';
   document.getElementById('qTotalLabel').textContent = questions.length;
   updateHeaderControls();
+  if(timeLimitMs && totalElapsed >= timeLimitMs){
+    finishByTimeLimit();
+    return;
+  }
   goTo(current);
   saveSession();
 }
@@ -409,6 +428,18 @@ function finishTestNaturally(){
   saveAttemptHistory();
   updateHeaderControls();
   showPostTestNotice('Teste concluído! Gere o relatório para ver o desempenho.');
+}
+
+function finishByTimeLimit(){
+  if(sessionState !== 'running') return;
+  stopTimer();
+  timerElapsedMs = timeLimitMs;
+  updateTimerDisplay();
+  sessionState = 'finished';
+  clearSession();
+  saveAttemptHistory();
+  updateHeaderControls();
+  showPostTestNotice('Tempo esgotado! O exame foi entregue. Questões não respondidas contam como erradas no total.');
 }
 
 function showPostTestNotice(message){
@@ -631,6 +662,7 @@ function startTimer(){
     if(!timerStartedAt) return;
     timerElapsedMs = Date.now() - timerStartedAt;
     updateTimerDisplay();
+    if(timeLimitMs && timerElapsedMs >= timeLimitMs) finishByTimeLimit();
   }, 1000);
 }
 
@@ -647,7 +679,16 @@ function stopTimer(){
 }
 
 function updateTimerDisplay(){
-  document.getElementById('timerDisplay').textContent = formatDuration(timerElapsedMs);
+  const el = document.getElementById('timerDisplay');
+  if(timeLimitMs){
+    const left = Math.max(0, timeLimitMs - timerElapsedMs);
+    // Arredonda para cima para não mostrar 00:00:00 com tempo ainda restante.
+    el.textContent = formatDuration(Math.ceil(left / 1000) * 1000);
+    el.classList.toggle('low', left <= 5 * 60 * 1000);
+  } else {
+    el.textContent = formatDuration(timerElapsedMs);
+    el.classList.remove('low');
+  }
 }
 
 function formatDuration(ms){
@@ -914,6 +955,7 @@ function renderFeedback(idx){
     const correctText = q.options.filter(o=>q.correct.includes(o.l)).map(o=>o.l+'. '+o.t).join(' | ');
     html += `<div><b>Correct answer:</b> ${escapeHtml(correctText)}</div>`;
   }
+  if(q.answerNote) html += `<div class="answer-note">${escapeHtml(q.answerNote)}</div>`;
   if(q.explanation) html += `<div style="margin-top:8px;">${escapeHtml(q.explanation)}</div>`;
   if(q.analogy) html += `<div class="analogy"><b>Think of it this way:</b> ${escapeHtml(q.analogy)}</div>`;
   html += buildDocsHtml(q.docs);

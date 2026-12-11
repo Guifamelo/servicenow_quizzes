@@ -1,0 +1,145 @@
+{
+  "domains": [
+    {
+      "code": "data-model",
+      "name": "CSM foundational data model",
+      "short": "Modelo de dados",
+      "weight": 27
+    },
+    {
+      "code": "configuration",
+      "name": "CSM configuration",
+      "short": "Configuração",
+      "weight": 38
+    },
+    {
+      "code": "case-management",
+      "name": "Case management",
+      "short": "Gestão de casos",
+      "weight": 17
+    },
+    {
+      "code": "workspace",
+      "name": "CSM Workspace, Portals, Service Catalog, Analytics, Reporting",
+      "short": "Workspace e portais",
+      "weight": 8
+    },
+    {
+      "code": "best-practices",
+      "name": "CSM Best Practices and Knowledge Management",
+      "short": "Boas práticas e KM",
+      "weight": 10
+    }
+  ],
+  "themes": [
+    {
+      "id": "accounts",
+      "domain": "data-model",
+      "title": "Contas, contatos e parceiros"
+    },
+    {
+      "id": "consumers",
+      "domain": "data-model",
+      "title": "Consumidores (B2C) e households"
+    },
+    {
+      "id": "roles",
+      "domain": "data-model",
+      "title": "Papéis e acesso de clientes"
+    },
+    {
+      "id": "products",
+      "domain": "data-model",
+      "title": "Produtos, ativos e install base"
+    },
+    {
+      "id": "entitlements",
+      "domain": "data-model",
+      "title": "Contratos, entitlements e SLAs"
+    },
+    {
+      "id": "routing",
+      "domain": "configuration",
+      "title": "Roteamento e atribuição (AWA, matching rules)"
+    },
+    {
+      "id": "case-config",
+      "domain": "configuration",
+      "title": "Tipos de caso e configuração base"
+    },
+    {
+      "id": "channels",
+      "domain": "configuration",
+      "title": "Canais de comunicação"
+    },
+    {
+      "id": "ai-guidance",
+      "domain": "configuration",
+      "title": "Virtual Agent, IA e orientação ao agente"
+    },
+    {
+      "id": "integrations",
+      "domain": "configuration",
+      "title": "Integrações (ITSM, FSM, IntegrationHub)"
+    },
+    {
+      "id": "install",
+      "domain": "configuration",
+      "title": "Plugins, instalação e atendimento proativo"
+    },
+    {
+      "id": "lifecycle",
+      "domain": "case-management",
+      "title": "Ciclo de vida do caso"
+    },
+    {
+      "id": "escalation",
+      "domain": "case-management",
+      "title": "Escalonamento"
+    },
+    {
+      "id": "major-issue",
+      "domain": "case-management",
+      "title": "Major issue e comunicação direcionada"
+    },
+    {
+      "id": "workspace",
+      "domain": "workspace",
+      "title": "CSM Workspace, analytics e special handling"
+    },
+    {
+      "id": "portals",
+      "domain": "workspace",
+      "title": "Portais, comunidades e autoatendimento"
+    },
+    {
+      "id": "catalog",
+      "domain": "workspace",
+      "title": "Catálogo e record producers"
+    },
+    {
+      "id": "knowledge",
+      "domain": "best-practices",
+      "title": "Knowledge Management"
+    },
+    {
+      "id": "implementation",
+      "domain": "best-practices",
+      "title": "Implementação e boas práticas"
+    }
+  ],
+  "exam": {
+    "questions": 60,
+    "minutes": 90,
+    "quotas": {
+      "data-model": 16,
+      "configuration": 23,
+      "case-management": 10,
+      "workspace": 5,
+      "best-practices": 6
+    }
+  },
+  "phases": [],
+  "pairs": [],
+  "levels": []
+}

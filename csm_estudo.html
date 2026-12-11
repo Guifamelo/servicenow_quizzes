@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CIS-CSM Practice Quiz — Estudo por tema</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=8">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>CIS-CSM Practice Quiz</h1>
+        <div class="sub">Estudo por tema</div>
+      </div>
+      <div class="header-actions">
+        <a class="hdr-btn" href="index.html#csm" title="Voltar à página inicial">Início</a>
+        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Iniciar teste</button>
+        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Parar teste</button>
+        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Gerar relatório</button>
+        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Só erradas</button>
+        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">Histórico</button>
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+      </div>
+    </div>
+    <div class="header-bar">
+      <div class="timer-wrap">
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+      </div>
+      <div class="header-stats">
+        <span>Q <b id="qNumLabel">0</b>/<b id="qTotalLabel">0</b></span>
+        &nbsp;·&nbsp;
+        <span>Score <b id="scoreLabel">0</b></span>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  </header>
+
+  <div id="quizArea"></div>
+  <div id="resultsArea" style="display:none;"></div>
+</div>
+
+<script>
+window.CERT = { id: 'csm', dataDir: 'src/data/csm', historyKey: 'csm_quiz_history_v1' };
+</script>
+<script src="src/js/cert-estudo.js?v=8"></script>
+<script src="src/js/quiz-engine.js?v=8"></script>
+</body>
+</html>

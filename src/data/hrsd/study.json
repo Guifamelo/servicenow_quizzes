@@ -1,0 +1,103 @@
+{
+  "domains": [
+    {
+      "code": "architecture",
+      "name": "HR System Architecture",
+      "short": "Arquitetura",
+      "weight": 30
+    },
+    {
+      "code": "core-apps",
+      "name": "Core HR Applications and Employee Center",
+      "short": "Aplicações e Employee Center",
+      "weight": 40
+    },
+    {
+      "code": "security",
+      "name": "Platform, Role, and Contextual Security",
+      "short": "Segurança",
+      "weight": 30
+    },
+    {
+      "code": "additional",
+      "name": "Additional / legacy training topics",
+      "short": "Tópicos adicionais",
+      "weight": 0,
+      "extra": true
+    }
+  ],
+  "themes": [
+    {
+      "id": "scopes-plugins",
+      "domain": "architecture",
+      "title": "Escopos, aplicações e plugins"
+    },
+    {
+      "id": "data-model",
+      "domain": "architecture",
+      "title": "Tabelas, COEs, perfis HR e modelo de dados"
+    },
+    {
+      "id": "cases",
+      "domain": "core-apps",
+      "title": "Casos, serviços e atribuição"
+    },
+    {
+      "id": "lifecycle",
+      "domain": "core-apps",
+      "title": "Lifecycle Events, campanhas e público-alvo"
+    },
+    {
+      "id": "employee-center",
+      "domain": "core-apps",
+      "title": "Employee Center, catálogo e busca"
+    },
+    {
+      "id": "documents",
+      "domain": "core-apps",
+      "title": "Documentos, formulários e e-signature"
+    },
+    {
+      "id": "analytics-integrations",
+      "domain": "core-apps",
+      "title": "Relatórios, pesquisas e integrações"
+    },
+    {
+      "id": "roles",
+      "domain": "security",
+      "title": "Papéis HR e administração de grupos"
+    },
+    {
+      "id": "contextual-security",
+      "domain": "security",
+      "title": "Segurança contextual e COE"
+    },
+    {
+      "id": "platform-security",
+      "domain": "security",
+      "title": "ACLs, escopos e segurança da plataforma"
+    },
+    {
+      "id": "user-criteria",
+      "domain": "security",
+      "title": "User criteria e acesso ao conhecimento"
+    },
+    {
+      "id": "additional",
+      "domain": "additional",
+      "title": "Tópicos adicionais de treinamento"
+    }
+  ],
+  "exam": {
+    "questions": 60,
+    "minutes": 90,
+    "quotas": {
+      "architecture": 18,
+      "core-apps": 24,
+      "security": 18
+    }
+  },
+  "phases": [],
+  "pairs": [],
+  "levels": []
+}

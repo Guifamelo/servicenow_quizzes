@@ -148,6 +148,81 @@ for (const p of study.pairs) console.log(`    ${p.id.padEnd(28)} ${String(byPair
 console.log('  Duplicatas (' + duplicates.length + '):', duplicates.map(([a, b]) => `${a}→${b}`).join(', '));
 console.log('  Sinalizadas para revisão (' + review.length + '):', review.join(', '));
 
+// ---------------------------------------------------------------------------
+// Certificações com banco revisado (src/data/<cert>/)
+// Status: reviewed (simulados), unconfirmed/legacy (estudo, com aviso),
+// open (só leitura, sem gabarito). Domínios com extra: true ficam fora do exame.
+// ---------------------------------------------------------------------------
+function validateCert(label, dir) {
+  console.log(`\n=== ${label} (src/data/${dir}/) ===`);
+  const certBank = JSON.parse(fs.readFileSync(path.join(root, 'src/data', dir, 'questions.json'), 'utf8')).questions;
+  const certStudy = JSON.parse(fs.readFileSync(path.join(root, 'src/data', dir, 'study.json'), 'utf8'));
+  const domains = new Set(certStudy.domains.map((d) => d.code));
+  const official = certStudy.domains.filter((d) => !d.extra);
+  const themes = new Map(certStudy.themes.map((t) => [t.id, t]));
+  const statuses = ['reviewed', 'unconfirmed', 'legacy', 'open'];
+
+  if (new Set(certBank.map((q) => q.id)).size !== certBank.length) fail(label, 'IDs duplicados');
+  if (themes.size !== certStudy.themes.length) fail(label, 'temas com ID repetido');
+  for (const t of certStudy.themes) if (!domains.has(t.domain)) fail(label, 'tema', t.id, 'com domínio inválido');
+  const weightSum = official.reduce((a, d) => a + d.weight, 0);
+  if (weightSum !== 100) fail(label, 'pesos dos domínios somam', weightSum);
+
+  const byStatus = {};
+  const reviewedByDomain = {};
+  const reviewedByTheme = {};
+  for (const q of certBank) {
+    const letters = (q.options || []).map((o) => o.l);
+    if (!['single', 'multi'].includes(q.type)) fail(q.id, 'tipo inválido:', q.type);
+    if (letters.length < 2 || new Set(letters).size !== letters.length) fail(q.id, 'alternativas inválidas');
+    if (q.status === 'open') {
+      if (!Array.isArray(q.correct) || q.correct.length) fail(q.id, 'questão em aberto não deve ter gabarito');
+    } else {
+      if (!Array.isArray(q.correct) || !q.correct.length || q.correct.some((l) => !letters.includes(l))) fail(q.id, 'gabarito inválido:', q.correct);
+      if (q.type === 'single' && q.correct.length !== 1) fail(q.id, 'single com', q.correct.length, 'respostas');
+      if (q.type === 'multi' && q.correct.length < 2) fail(q.id, 'multi com menos de 2 respostas');
+    }
+    if (!q.text || !q.explanation) fail(q.id, 'sem enunciado ou explicação');
+    if (!Array.isArray(q.docs) || !q.docs.length || q.docs.some((d) => !/^https:\/\//.test(d.url) || !d.title)) fail(q.id, 'docs inválidos');
+    else if (new Set(q.docs.map((d) => d.url)).size !== q.docs.length) fail(q.id, 'link de documentação repetido');
+    if (!domains.has(q.domain)) fail(q.id, 'domínio inválido:', q.domain);
+    const theme = themes.get(q.theme);
+    if (!theme) fail(q.id, 'tema inválido:', q.theme);
+    else if (theme.domain !== q.domain) fail(q.id, 'tema', q.theme, 'não pertence ao domínio', q.domain);
+    if (!statuses.includes(q.status)) fail(q.id, 'status inválido:', q.status);
+    if (q.status !== 'reviewed' && !q.answerNote) fail(q.id, 'questão', q.status, 'sem aviso (answerNote)');
+    if (q.status === 'reviewed' && certStudy.domains.find((d) => d.code === q.domain)?.extra) fail(q.id, 'revisada em domínio extra');
+    byStatus[q.status] = (byStatus[q.status] || 0) + 1;
+    if (q.status === 'reviewed') {
+      reviewedByDomain[q.domain] = (reviewedByDomain[q.domain] || 0) + 1;
+      reviewedByTheme[q.theme] = (reviewedByTheme[q.theme] || 0) + 1;
+    }
+  }
+
+  // O exame sorteia por domínio só entre as revisadas
+  const quotas = certStudy.exam.quotas;
+  const quotaSum = Object.values(quotas).reduce((a, b) => a + b, 0);
+  if (quotaSum !== certStudy.exam.questions) fail(label, 'cotas somam', quotaSum, 'e o exame tem', certStudy.exam.questions);
+  for (const d of official) {
+    if (!quotas[d.code]) fail(label, 'domínio', d.code, 'sem cota no exame');
+    if ((reviewedByDomain[d.code] || 0) < (quotas[d.code] || 0)) fail(label, 'domínio', d.code, 'tem menos revisadas que a cota do exame');
+  }
+  const officialThemes = certStudy.themes.filter((t) => official.some((d) => d.code === t.domain));
+  for (const t of officialThemes) {
+    if (!reviewedByTheme[t.id]) fail(label, 'tema', t.id, 'sem questões revisadas');
+  }
+
+  console.log('  Questões:', certBank.length, '| por status:', byStatus);
+  console.log('  Exame:', certStudy.exam.questions, 'questões em', certStudy.exam.minutes, 'min');
+  for (const d of official) {
+    console.log(`    ${d.code.padEnd(16)} peso ${String(d.weight).padStart(2)}% | revisadas ${String(reviewedByDomain[d.code] || 0).padStart(2)} | cota ${quotas[d.code]}`);
+  }
+  console.log('  Temas:', officialThemes.length, '| menor tema:', Math.min(...officialThemes.map((t) => reviewedByTheme[t.id] || 0)), 'revisadas');
+}
+
+validateCert('CIS-CSM', 'csm');
+validateCert('CIS-HRSD', 'hrsd');
+
 if (failures) {
   console.error(`\n${failures} falha(s) encontrada(s).`);
   process.exit(1);

@@ -6,16 +6,16 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CIS-DF Practice Quiz — Início</title>
-<link rel="stylesheet" href="src/css/quiz.css?v=5">
+<title>ServiceNow Practice Quiz — Início</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=8">
 </head>
 <body>
 <div class="app">
   <header>
     <div class="header-top">
       <div>
-        <h1>CIS-DF Practice Quiz</h1>
-        <div class="sub">CMDB &amp; CSDM · escolha como quer praticar</div>
+        <h1>ServiceNow Practice Quiz</h1>
+        <div class="sub" id="pageSub">Escolha a certificação que você quer praticar</div>
       </div>
       <div class="header-actions">
         <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
@@ -23,6 +23,38 @@
     </div>
   </header>
 
+  <section class="cert-section" id="cert-chooser">
+  <h2>Qual certificação você vai estudar?</h2>
+  <p>Escolha uma certificação para ver os modos de prática. Seu progresso fica salvo separadamente em cada uma.</p>
+  <div class="cert-list">
+    <a class="cert-card" href="#cis-df">
+      <span class="kicker">CIS-DF</span>
+      <strong>Data Foundations</strong>
+      <span class="cert-desc">CMDB &amp; CSDM</span>
+      <span class="cert-meta">195 questões · simulados, estudo por classificação e pacotes de 65</span>
+      <span class="cert-go">Escolher →</span>
+    </a>
+    <a class="cert-card" href="#hrsd">
+      <span class="kicker">CIS-HRSD</span>
+      <strong>HR Service Delivery</strong>
+      <span class="cert-desc">HR, Employee Center e segurança contextual</span>
+      <span class="cert-meta">99 questões revisadas · exame de 60 questões em 90 min · estudo por tema</span>
+      <span class="cert-go">Escolher →</span>
+    </a>
+    <a class="cert-card" href="#csm">
+      <span class="kicker">CIS-CSM</span>
+      <strong>Customer Service Management</strong>
+      <span class="cert-desc">Casos, contas, canais e portais</span>
+      <span class="cert-meta">164 questões revisadas · exame de 60 questões em 90 min · estudo por tema</span>
+      <span class="cert-go">Escolher →</span>
+    </a>
+  </div>
+  </section>
+
+  <section class="cert-section" id="cis-df" data-title="CIS-DF · Data Foundations" hidden>
+  <a class="back-link" href="#">← Trocar certificação</a>
+  <h2>CIS-DF · Data Foundations</h2>
+  <p>CMDB &amp; CSDM · 195 questões</p>
   <div class="route-list">
     <div class="route-card">
       <div class="kicker">Rota A</div>
@@ -58,6 +90,67 @@
       <a class="btn-primary" href="pacotes.html">Abrir pacotes</a>
     </div>
   </div>
+  </section>
+
+  <section class="cert-section" id="csm" data-title="CIS-CSM · Customer Service Management" hidden>
+  <a class="back-link" href="#">← Trocar certificação</a>
+  <h2>CIS-CSM · Customer Service Management</h2>
+  <p>164 questões com gabarito confirmado, mais 54 para estudo com aviso</p>
+  <div class="route-list">
+    <div class="route-card">
+      <div class="kicker">Rota A</div>
+      <h2>Simulados</h2>
+      <p>Pratique no formato do exame, só com questões de gabarito confirmado na documentação oficial.</p>
+      <ul>
+        <li>Exame no formato oficial: 60 questões em 90 minutos</li>
+        <li>Todas as 164 questões revisadas</li>
+        <li>Refazer só as erradas e histórico de tentativas</li>
+      </ul>
+      <a class="btn-primary" href="csm_quiz.html">Abrir simulados</a>
+    </div>
+    <div class="route-card">
+      <div class="kicker">Rota B</div>
+      <h2>Estudo por tema</h2>
+      <p>Estude um domínio ou um tema de cada vez e veja onde precisa reforçar.</p>
+      <ul>
+        <li>5 domínios do exame, com o peso de cada um</li>
+        <li>19 temas dentro dos domínios</li>
+        <li>Questões não confirmadas e históricas, com aviso</li>
+      </ul>
+      <a class="btn-primary" href="csm_estudo.html">Abrir estudo</a>
+    </div>
+  </div>
+  </section>
+
+  <section class="cert-section" id="hrsd" data-title="CIS-HRSD · HR Service Delivery" hidden>
+  <a class="back-link" href="#">← Trocar certificação</a>
+  <h2>CIS-HRSD · HR Service Delivery</h2>
+  <p>99 questões com gabarito confirmado, 12 históricas e 39 em aberto para leitura</p>
+  <div class="route-list">
+    <div class="route-card">
+      <div class="kicker">Rota A</div>
+      <h2>Simulados</h2>
+      <p>Pratique no formato do exame, só com questões de gabarito confirmado na documentação oficial.</p>
+      <ul>
+        <li>Exame no formato oficial: 60 questões em 90 minutos</li>
+        <li>Todas as 99 questões revisadas</li>
+        <li>Refazer só as erradas e histórico de tentativas</li>
+      </ul>
+      <a class="btn-primary" href="hrsd_quiz.html">Abrir simulados</a>
+    </div>
+    <div class="route-card">
+      <div class="kicker">Rota B</div>
+      <h2>Estudo por tema</h2>
+      <p>Estude um domínio ou um tema de cada vez e veja onde precisa reforçar.</p>
+      <ul>
+        <li>3 domínios do exame, com o peso de cada um</li>
+        <li>11 temas dentro dos domínios</li>
+        <li>Questões históricas e em aberto, com aviso</li>
+      </ul>
+      <a class="btn-primary" href="hrsd_estudo.html">Abrir estudo</a>
+    </div>
+  </div>
+  </section>
 </div>
 
 <script>
@@ -74,6 +167,23 @@ function toggleTheme(){
   applyTheme(cur === 'dark' ? 'light' : 'dark');
 }
 applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+
+// Etapa 1: escolha da certificação; etapa 2: modos da certificação (#cis-df, #csm, #hrsd).
+// O hash permite voltar pelo navegador e abrir direto uma certificação a partir das outras páginas.
+const CERT_IDS = ['cis-df', 'csm', 'hrsd'];
+function showView(){
+  const id = location.hash.slice(1);
+  const cert = CERT_IDS.includes(id) ? id : null;
+  document.getElementById('cert-chooser').hidden = !!cert;
+  CERT_IDS.forEach(c => { document.getElementById(c).hidden = c !== cert; });
+  const section = cert && document.getElementById(cert);
+  document.getElementById('pageSub').textContent = section
+    ? section.dataset.title + ' · escolha como quer praticar'
+    : 'Escolha a certificação que você quer praticar';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showView);
+showView();
 </script>
 </body>
 </html>
