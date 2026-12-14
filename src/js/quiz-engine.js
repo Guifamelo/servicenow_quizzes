@@ -58,7 +58,7 @@ async function loadQuestions(){
     else showIdleScreen();
     updateHeaderControls();
   } catch(e){
-    quizArea.innerHTML = '<div class="card load-error"><p><strong>Não foi possível carregar os dados do quiz.</strong></p><p>' + escapeHtml(e.message || String(e)) + '</p><p>Abra o quiz via servidor local:</p><p><code>python3 -m http.server</code></p></div>';
+    quizArea.innerHTML = '<div class="card load-error"><p><strong>Could not load the quiz data.</strong></p><p>' + escapeHtml(e.message || String(e)) + '</p><p>Open the quiz through a local server:</p><p><code>python3 -m http.server</code></p></div>';
   }
 }
 
@@ -66,18 +66,18 @@ function validateFullQuestionBank(){
   const ids = questionBank.map(q=>q.id);
   const unique = new Set(ids);
   if(ids.length !== unique.size){
-    throw new Error('Banco principal contém IDs duplicados.');
+    throw new Error('The question bank contains duplicate IDs.');
   }
 }
 
 async function loadStudyMeta(){
   const res = await fetch(STUDY_URL, {cache:'no-cache'});
-  if(!res.ok) throw new Error('Não foi possível carregar study.json');
+  if(!res.ok) throw new Error('Could not load study.json');
   studyMeta = await res.json();
   const codes = new Set(studyMeta.domains.map(d=>d.code));
   const missing = questionBank.filter(q=>!codes.has(q.domain));
   if(missing.length){
-    throw new Error('Questões sem domínio válido: ' + missing.slice(0,3).map(q=>q.id).join(', '));
+    throw new Error('Questions without a valid domain: ' + missing.slice(0,3).map(q=>q.id).join(', '));
   }
 }
 
@@ -97,7 +97,7 @@ function questionsFromIds(ids){
 function startTestWithIds(modeId, ids, opts){
   const list = questionsFromIds(ids);
   if(!list.length){
-    alert('Nenhuma questão disponível para este modo.');
+    alert('No questions available for this mode.');
     return;
   }
   startTest(modeId, list, opts);
@@ -108,8 +108,8 @@ async function loadQuizConfigs(){
   const bankIds = new Set(questionBank.map(q=>q.id));
   quizConfigs = [];
   for(const file of files){
-    const res = await fetch('src/data/quizzes/' + file + '.json');
-    if(!res.ok) throw new Error('Não foi possível carregar ' + file + '.json');
+    const res = await fetch('src/data/quizzes/' + file + '.json', {cache:'no-cache'});
+    if(!res.ok) throw new Error('Could not load ' + file + '.json');
     const cfg = await res.json();
     validateQuizConfig(cfg, bankIds);
     quizConfigs.push(cfg);
@@ -118,25 +118,25 @@ async function loadQuizConfigs(){
 
 function validateQuizConfig(cfg, bankIds){
   if(!cfg || !cfg.id || !cfg.title || !Array.isArray(cfg.questionIds)){
-    throw new Error('Configuração inválida: ' + (cfg && cfg.id ? cfg.id : 'desconhecido'));
+    throw new Error('Invalid configuration: ' + (cfg && cfg.id ? cfg.id : 'unknown'));
   }
   const unique = new Set(cfg.questionIds);
   if(unique.size !== cfg.questionIds.length){
-    throw new Error(cfg.id + ' contém IDs duplicados.');
+    throw new Error(cfg.id + ' contains duplicate IDs.');
   }
   const missing = cfg.questionIds.filter(id=>!bankIds.has(id));
   if(missing.length){
-    throw new Error(cfg.id + ' referencia IDs inexistentes: ' + missing.slice(0,3).join(', '));
+    throw new Error(cfg.id + ' references missing IDs: ' + missing.slice(0,3).join(', '));
   }
   if(cfg.questionCount && cfg.questionCount !== cfg.questionIds.length){
-    throw new Error(cfg.id + ' tem questionCount inconsistente.');
+    throw new Error(cfg.id + ' has an inconsistent questionCount.');
   }
 }
 
 // Rótulo legível para qualquer modo (desta página ou de outra, via histórico).
 function getModeLabelFor(mode){
-  if(mode === 'wrong-only') return 'Só erradas';
-  if(mode === 'full') return 'Quiz Completo';
+  if(mode === 'wrong-only') return 'Wrong answers only';
+  if(mode === 'full') return 'Full Quiz';
   const cfg = quizConfigs.find(c=>c.id === mode);
   if(cfg) return cfg.title;
   if(typeof PAGE.getModeLabel === 'function'){
@@ -145,14 +145,14 @@ function getModeLabelFor(mode){
   }
   // Modos da página de estudo, resolvidos pelo metadado compartilhado.
   const [kind, value] = String(mode).split(':');
-  if(kind === 'domain') return 'Domínio: ' + getDomainName(value);
+  if(kind === 'domain') return 'Domain: ' + getDomainName(value);
   if(kind === 'pair'){
     const p = studyMeta.pairs.find(x=>x.id === value);
-    return 'Par: ' + (p ? p.title : value);
+    return 'Pair: ' + (p ? p.title : value);
   }
   if(kind === 'level'){
     const l = studyMeta.levels.find(x=>x.code === value);
-    return 'Nível: ' + (l ? l.name : value);
+    return 'Level: ' + (l ? l.name : value);
   }
   if(kind === 'tag') return 'Tag: ' + (mode.slice(4));
   return mode;
@@ -165,32 +165,32 @@ function getModeLabel(){
 function buildModePickerHtml(){
   let html = `
     <div class="card mode-picker">
-      <h2>Escolha o modo de quiz</h2>
-      <p class="intro">Selecione qual conjunto de questões deseja praticar. Nos modos parciais, as questões são sempre as mesmas; apenas a ordem muda a cada tentativa.</p>
+      <h2>Choose a quiz mode</h2>
+      <p class="intro">Select the set of questions you want to practice. In the partial modes the questions are always the same; only the order changes on each attempt.</p>
       <div class="mode-list">
         <div class="mode-item featured">
           <div class="mode-info">
-            <strong>Quiz Completo</strong>
-            <span class="count">${questionBank.length} questões</span>
-            <div class="desc">Todas as questões do banco. Ordem aleatória a cada tentativa.</div>
+            <strong>Full Quiz</strong>
+            <span class="count">${questionBank.length} questions</span>
+            <div class="desc">Every question in the bank, in random order on each attempt.</div>
           </div>
-          <button type="button" class="btn-start" onclick="startTestFromConfig('full')">Iniciar</button>
+          <button type="button" class="btn-start" onclick="startTestFromConfig('full')">Start</button>
         </div>`;
   quizConfigs.forEach(cfg=>{
     html += `
         <div class="mode-item">
           <div class="mode-info">
             <strong>${escapeHtml(cfg.title)}</strong>
-            <span class="count">${cfg.questionIds.length} questões</span>
+            <span class="count">${cfg.questionIds.length} questions</span>
             <div class="desc">${escapeHtml(cfg.description || '')}</div>
           </div>
-          <button type="button" class="btn-start" onclick="startTestFromConfig('${escapeAttr(cfg.id)}')">Iniciar</button>
+          <button type="button" class="btn-start" onclick="startTestFromConfig('${escapeAttr(cfg.id)}')">Start</button>
         </div>`;
   });
   html += `
       </div>
       <div class="btn-row" style="margin-top:16px;">
-        <button class="btn-secondary" onclick="showHistory()">Ver histórico</button>
+        <button class="btn-secondary" onclick="showHistory()">View history</button>
       </div>
     </div>`;
   return html;
@@ -240,7 +240,7 @@ function startTest(mode, questionList, opts){
   } else {
     questions = shuffle(questionBank.slice());
     if(questions.length !== questionBank.length){
-      console.error('Quiz Completo: contagem inesperada', questions.length, questionBank.length);
+      console.error('Full Quiz: unexpected count', questions.length, questionBank.length);
     }
   }
 
@@ -332,21 +332,21 @@ function showResumePrompt(saved){
   resultsArea.style.display = 'none';
   quizArea.innerHTML = `
     <div class="card start-screen">
-      <h2 style="margin-top:0;font-size:18px;">Teste em andamento</h2>
+      <h2 style="margin-top:0;font-size:18px;">Test in progress</h2>
       <p style="color:var(--muted);line-height:1.6;">
-        Salvo em ${new Date(saved.savedAt).toLocaleString('pt-BR')}<br>
-        Modo: <strong>${escapeHtml(getModeLabelFor(saved.sessionMode))}</strong><br>
-        Questão <strong>${saved.current + 1}</strong> / ${saved.questionIds.length}<br>
-        Respondidas: <strong>${answeredCount}</strong> · Acertos: <strong>${saved.score}</strong><br>
+        Saved on ${new Date(saved.savedAt).toLocaleString('en-US')}<br>
+        Mode: <strong>${escapeHtml(getModeLabelFor(saved.sessionMode))}</strong><br>
+        Question <strong>${saved.current + 1}</strong> / ${saved.questionIds.length}<br>
+        Answered: <strong>${answeredCount}</strong> · Correct: <strong>${saved.score}</strong><br>
         ${saved.timeLimitMs
           ? (totalMs >= saved.timeLimitMs
-              ? '<strong>O tempo do exame esgotou.</strong> Ao continuar, o exame será entregue.'
-              : `Tempo restante: <strong>${formatDuration(saved.timeLimitMs - totalMs)}</strong>`)
-          : `Tempo: <strong>${formatDuration(totalMs)}</strong>`}
+              ? '<strong>The exam time is up.</strong> If you continue, the exam will be submitted.'
+              : `Time remaining: <strong>${formatDuration(saved.timeLimitMs - totalMs)}</strong>`)
+          : `Time: <strong>${formatDuration(totalMs)}</strong>`}
       </p>
       <div class="btn-row" style="justify-content:center;">
-        <button class="btn-primary" onclick="restoreSession()">Continuar teste</button>
-        <button class="btn-secondary" onclick="discardSavedSession()">Descartar e começar novo</button>
+        <button class="btn-primary" onclick="restoreSession()">Continue test</button>
+        <button class="btn-secondary" onclick="discardSavedSession()">Discard and start over</button>
       </div>
     </div>`;
   document.getElementById('qNumLabel').textContent = saved.current + 1;
@@ -403,7 +403,7 @@ function discardSavedSession(){
 function retryWrongOnly(){
   const wrongQs = questions.filter((q,i)=> answered[i] && !correctFlags[i]);
   if(!wrongQs.length){
-    alert('Nenhuma questão errada para refazer.');
+    alert('No wrong answers to retry.');
     return;
   }
   startTest('wrong-only', wrongQs);
@@ -411,13 +411,13 @@ function retryWrongOnly(){
 
 function stopTest(){
   if(sessionState !== 'running') return;
-  if(!confirm('Encerrar o teste agora?')) return;
+  if(!confirm('End the test now?')) return;
   stopTimer();
   sessionState = 'stopped';
   clearSession();
   saveAttemptHistory();
   updateHeaderControls();
-  showPostTestNotice('Teste encerrado. Gere o relatório para ver o desempenho.');
+  showPostTestNotice('Test ended. Generate the report to see your performance.');
 }
 
 function finishTestNaturally(){
@@ -427,7 +427,7 @@ function finishTestNaturally(){
   clearSession();
   saveAttemptHistory();
   updateHeaderControls();
-  showPostTestNotice('Teste concluído! Gere o relatório para ver o desempenho.');
+  showPostTestNotice('Test completed! Generate the report to see your performance.');
 }
 
 function finishByTimeLimit(){
@@ -439,7 +439,7 @@ function finishByTimeLimit(){
   clearSession();
   saveAttemptHistory();
   updateHeaderControls();
-  showPostTestNotice('Tempo esgotado! O exame foi entregue. Questões não respondidas contam como erradas no total.');
+  showPostTestNotice('Time is up! The exam was submitted. Unanswered questions count as wrong in the total.');
 }
 
 function showPostTestNotice(message){
@@ -450,14 +450,14 @@ function showPostTestNotice(message){
     <div class="card start-screen">
       <p>${escapeHtml(message)}</p>
       <p style="color:var(--muted);font-size:14px;">
-        Tempo: <strong>${formatDuration(timerElapsedMs)}</strong><br>
-        Respondidas: <strong>${stats.answeredCount}</strong> / ${stats.total}<br>
-        Acertos: <strong>${stats.score}</strong>
+        Time: <strong>${formatDuration(timerElapsedMs)}</strong><br>
+        Answered: <strong>${stats.answeredCount}</strong> / ${stats.total}<br>
+        Correct: <strong>${stats.score}</strong>
       </p>
       <div class="btn-row" style="justify-content:center;">
-        <button class="btn-primary" onclick="generateReport()">Gerar relatório</button>
-        ${stats.wrongItems.length ? '<button class="btn-secondary" onclick="retryWrongOnly()">Só erradas</button>' : ''}
-        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">Novo teste</button>
+        <button class="btn-primary" onclick="generateReport()">Generate report</button>
+        ${stats.wrongItems.length ? '<button class="btn-secondary" onclick="retryWrongOnly()">Wrong answers only</button>' : ''}
+        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">New test</button>
       </div>
     </div>`;
 }
@@ -508,9 +508,9 @@ function buildDomainTableHtml(byDomain){
     </tr>`;
   });
   return `
-    <h3 style="text-align:left;font-size:16px;margin:18px 0 8px;">Acerto por domínio</h3>
+    <h3 style="text-align:left;font-size:16px;margin:18px 0 8px;">Score by domain</h3>
     <table class="domain-table">
-      <thead><tr><th>Domínio</th><th class="num">Acertos</th><th class="num">No teste</th><th class="num">%</th></tr></thead>
+      <thead><tr><th>Domain</th><th class="num">Correct</th><th class="num">In test</th><th class="num">%</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
@@ -525,11 +525,11 @@ function generateReport(){
 
   let wrongHtml = '';
   if(!stats.wrongItems.length){
-    wrongHtml = '<p style="color:var(--sn-green);font-weight:600;">Nenhuma questão errada entre as respondidas.</p>';
+    wrongHtml = '<p style="color:var(--sn-green);font-weight:600;">No wrong answers among the questions you answered.</p>';
   } else {
     stats.wrongItems.forEach(({q,i,selection})=>{
       wrongHtml += `<div class="review-item bad">
-        <div class="qn">Questão ${i+1}</div>
+        <div class="qn">Question ${i+1}</div>
         <div>${escapeHtml(q.text.split('\n')[0])}</div>
         <div class="ans">${escapeHtml(formatUserAnswer(q, selection))}</div>
       </div>`;
@@ -538,29 +538,29 @@ function generateReport(){
 
   resultsArea.innerHTML = `
     <div class="card results">
-      <h2>Relatório do teste</h2>
+      <h2>Test report</h2>
       <div class="report-meta">
-        ${new Date().toLocaleString('pt-BR')} · Tempo: ${formatDuration(timerElapsedMs)}<br>
-        Modo: ${escapeHtml(getModeLabel())} ·
-        Respondidas: ${stats.answeredCount} / ${stats.total} · Acertos: ${stats.score}
+        ${new Date().toLocaleString('en-US')} · Time: ${formatDuration(timerElapsedMs)}<br>
+        Mode: ${escapeHtml(getModeLabel())} ·
+        Answered: ${stats.answeredCount} / ${stats.total} · Correct: ${stats.score}
       </div>
       <div class="score-grid">
         <div class="score-box">
           <div class="pct">${stats.pctAnswered}%</div>
-          <div class="lbl">Das questões respondidas<br>${stats.score} / ${stats.answeredCount} acertos</div>
+          <div class="lbl">Of answered questions<br>${stats.score} / ${stats.answeredCount} correct</div>
         </div>
         <div class="score-box">
           <div class="pct">${stats.pctTotal}%</div>
-          <div class="lbl">De todas as questões<br>${stats.score} / ${stats.total} acertos</div>
+          <div class="lbl">Of all questions<br>${stats.score} / ${stats.total} correct</div>
         </div>
       </div>
       <div class="btn-row" style="justify-content:center;margin-bottom:20px;">
-        ${stats.wrongItems.length ? '<button class="btn-primary" onclick="retryWrongOnly()">Refazer só erradas</button>' : ''}
-        <button class="btn-secondary" onclick="window.print()">Imprimir</button>
-        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">Novo teste</button>
+        ${stats.wrongItems.length ? '<button class="btn-primary" onclick="retryWrongOnly()">Retry wrong answers</button>' : ''}
+        <button class="btn-secondary" onclick="window.print()">Print</button>
+        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">New test</button>
       </div>
       ${buildDomainTableHtml(stats.byDomain)}
-      <h3 style="text-align:left;font-size:16px;margin:18px 0 10px;">Questões erradas (${stats.wrongItems.length})</h3>
+      <h3 style="text-align:left;font-size:16px;margin:18px 0 10px;">Wrong answers (${stats.wrongItems.length})</h3>
       <div style="text-align:left;">${wrongHtml}</div>
     </div>`;
 
@@ -568,16 +568,16 @@ function generateReport(){
 }
 
 function formatUserAnswer(q, selection){
-  if(!selection) return 'Sem resposta registrada.';
+  if(!selection) return 'No answer recorded.';
   if(q.type === 'match'){
-    return 'Respostas de matching incorretas.';
+    return 'Incorrect matching answers.';
   }
   const labels = selection.map(l=>{
     const opt = q.options.find(o=>o.l === l);
     return opt ? (l + '. ' + opt.t) : l;
   });
   const correctText = q.options.filter(o=>q.correct.includes(o.l)).map(o=>o.l+'. '+o.t).join(' | ');
-  return 'Sua resposta: ' + labels.join(' | ') + ' · Correta: ' + correctText;
+  return 'Your answer: ' + labels.join(' | ') + ' · Correct: ' + correctText;
 }
 
 function saveAttemptHistory(){
@@ -619,35 +619,38 @@ function showHistory(){
 
   let listHtml = '';
   if(!hist.length){
-    listHtml = '<div class="history-empty">Nenhuma tentativa registrada ainda.</div>';
+    listHtml = '<div class="history-empty">No attempts recorded yet.</div>';
   } else {
     hist.forEach((a,i)=>{
-      const date = new Date(a.ts).toLocaleString('pt-BR');
+      const date = new Date(a.ts).toLocaleString('en-US');
+      // Rótulos antigos foram gravados em português; o rótulo atual do modo tem prioridade.
+      const modeLabel = getModeLabelFor(a.mode);
+      const label = modeLabel !== a.mode ? modeLabel : (a.modeLabel || a.mode);
       listHtml += `<div class="history-item">
         <strong>#${i+1}</strong> · ${date}<br>
-        Tempo: ${formatDuration(a.durationMs)} ·
-        ${escapeHtml(a.modeLabel || getModeLabelFor(a.mode))} ·
-        ${a.score}/${a.total} acertos<br>
-        <strong>${a.pctAnswered}%</strong> das respondidas ·
-        <strong>${a.pctTotal}%</strong> do total ·
-        ${a.wrongIds.length} errada(s)
+        Time: ${formatDuration(a.durationMs)} ·
+        ${escapeHtml(label)} ·
+        ${a.score}/${a.total} correct<br>
+        <strong>${a.pctAnswered}%</strong> of answered ·
+        <strong>${a.pctTotal}%</strong> of total ·
+        ${a.wrongIds.length} wrong
       </div>`;
     });
   }
 
   quizArea.innerHTML = `
     <div class="card">
-      <h2 style="margin-top:0;font-size:18px;">Histórico (últimas ${MAX_HISTORY})</h2>
+      <h2 style="margin-top:0;font-size:18px;">History (last ${MAX_HISTORY})</h2>
       ${listHtml}
       <div class="btn-row" style="margin-top:16px;">
-        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">Voltar</button>
-        ${hist.length ? '<button class="btn-danger" onclick="clearHistory()">Limpar histórico</button>' : ''}
+        <button class="btn-secondary" onclick="showIdleScreen(); updateHeaderControls();">Back</button>
+        ${hist.length ? '<button class="btn-danger" onclick="clearHistory()">Clear history</button>' : ''}
       </div>
     </div>`;
 }
 
 function clearHistory(){
-  if(!confirm('Limpar todo o histórico?')) return;
+  if(!confirm('Clear the entire history?')) return;
   localStorage.removeItem(HISTORY_KEY);
   showHistory();
 }
@@ -731,7 +734,7 @@ function toggleTheme(){
 function updateThemeButton(){
   const btn = document.getElementById('themeToggle');
   if(!btn) return;
-  btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+  btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Light' : '🌙 Dark';
 }
 
 function shuffle(arr){
@@ -756,7 +759,7 @@ function renderQuestion(idx){
   updateProgressBar();
 
   let html = '<div class="card">';
-  html += `<div class="qmeta">Question ${idx+1} of ${questions.length}${sessionMode === 'wrong-only' ? ' · só erradas' : ''}${q.type==='multi' ? ' · select ' + q.correct.length + ' options' : ''}${q.type==='match' ? ' · matching' : ''}</div>`;
+  html += `<div class="qmeta">Question ${idx+1} of ${questions.length}${sessionMode === 'wrong-only' ? ' · wrong answers only' : ''}${q.type==='multi' ? ' · select ' + q.correct.length + ' options' : ''}${q.type==='match' ? ' · matching' : ''}</div>`;
   html += `<div class="qtext">${escapeHtml(q.text)}</div>`;
 
   if(q.type==='single'){
@@ -794,7 +797,7 @@ function renderQuestion(idx){
   } else if(idx < questions.length-1){
     html += `<button class="btn-primary" onclick="goTo(${idx+1})">Next question →</button>`;
   } else {
-    html += `<button class="btn-primary" onclick="finishTestNaturally()">Concluir teste</button>`;
+    html += `<button class="btn-primary" onclick="finishTestNaturally()">Finish test</button>`;
   }
   if(idx>0){
     html += `<button class="btn-secondary" onclick="goTo(${idx-1})">← Back</button>`;
@@ -918,7 +921,7 @@ function submitAnswer(idx){
     if(idx < questions.length-1){
       submitBtn.outerHTML = `<button class="btn-primary" onclick="goTo(${idx+1})">Next question →</button>`;
     } else {
-      submitBtn.outerHTML = `<button class="btn-primary" onclick="finishTestNaturally()">Concluir teste</button>`;
+      submitBtn.outerHTML = `<button class="btn-primary" onclick="finishTestNaturally()">Finish test</button>`;
     }
   }
   saveSession();
@@ -970,7 +973,7 @@ function buildDocsHtml(docs){
     .filter(d=>d && typeof d.url === 'string' && /^https:\/\//.test(d.url))
     .map(d=>`<a href="${escapeAttr(d.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title || d.url)}</a>`);
   if(!links.length) return '';
-  return `<div class="docs-links"><b>Documentação oficial:</b> ${links.join(' · ')}</div>`;
+  return `<div class="docs-links"><b>Official documentation:</b> ${links.join(' · ')}</div>`;
 }
 
 function refreshJump(){

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CIS-DF Practice Quiz — Estudo por classificação</title>
-<link rel="stylesheet" href="src/css/quiz.css?v=8">
+<title>CIS-DF Practice Quiz — Study by classification</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=9">
 </head>
 <body>
 <div class="app">
@@ -15,16 +15,16 @@
     <div class="header-top">
       <div>
         <h1>CIS-DF Practice Quiz</h1>
-        <div class="sub">Estudo por classificação</div>
+        <div class="sub">Study by classification</div>
       </div>
       <div class="header-actions">
-        <a class="hdr-btn" href="index.html#cis-df" title="Voltar à página inicial">Início</a>
-        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Iniciar teste</button>
-        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Parar teste</button>
-        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Gerar relatório</button>
-        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Só erradas</button>
-        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">Histórico</button>
-        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+        <a class="hdr-btn" href="index.html#cis-df" title="Back to the home page">Home</a>
+        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Start test</button>
+        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Stop test</button>
+        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Generate report</button>
+        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Wrong answers only</button>
+        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">History</button>
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙 Dark</button>
       </div>
     </div>
     <div class="header-bar">
@@ -61,8 +61,8 @@
 
   function bestHtml(history, mode){
     const b = bestResultFor(history, mode);
-    if(!b) return '<div class="best">Nunca feito</div>';
-    return `<div class="best">Melhor: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('pt-BR')}</div>`;
+    if(!b) return '<div class="best">Not attempted yet</div>';
+    return `<div class="best">Best: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('en-US')}</div>`;
   }
 
   function idsWhere(bank, fn){
@@ -71,11 +71,11 @@
 
   function tabsHtml(){
     const tabs = [
-      ['trilha','Trilha de estudo'],
-      ['pares','Pares confundíveis'],
-      ['nivel','Por nível'],
-      ['tag','Por tag'],
-      ['revisar','Revisar sinalizadas']
+      ['trilha','Study path'],
+      ['pares','Confusable pairs'],
+      ['nivel','By level'],
+      ['tag','By tag'],
+      ['revisar','Review flagged']
     ];
     return '<div class="study-tabs">' + tabs.map(([id,label])=>
       `<button type="button" class="${activeTab===id?'active':''}" onclick="window.__studySetTab('${id}')">${label}</button>`
@@ -84,7 +84,7 @@
 
   function trilhaHtml(ctx){
     const {questionBank, studyMeta, history} = ctx;
-    let html = '<p class="intro">Dez domínios em quatro fases, do fundamento ao consumo. Dentro de cada domínio a ordem das questões é aleatória a cada tentativa.</p>';
+    let html = '<p class="intro">Ten domains in four phases, from the fundamentals to consumption. Within each domain, the question order is random on each attempt.</p>';
     studyMeta.phases.forEach(ph=>{
       html += `<div class="phase"><div class="phase-title">${escapeHtml(ph.title)}</div><div class="mode-list">`;
       ph.domains.forEach(code=>{
@@ -95,10 +95,10 @@
           <div class="mode-item">
             <div class="mode-info">
               <strong>${escapeHtml(d ? d.name : code)}</strong>
-              <span class="count">${count} questões</span>
+              <span class="count">${count} questions</span>
               ${bestHtml(history, mode)}
             </div>
-            <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Iniciar</button>
+            <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Start</button>
           </div>`;
       });
       html += '</div></div>';
@@ -108,7 +108,7 @@
 
   function paresHtml(ctx){
     const {questionBank, studyMeta, history} = ctx;
-    let html = '<p class="intro">Conceitos que o exame adora trocar. Cada par vira um mini-quiz só com as questões que exigem distinguir os dois lados.</p><div class="mode-list">';
+    let html = '<p class="intro">Concepts the exam loves to swap. Each pair becomes a mini-quiz with only the questions that require telling the two sides apart.</p><div class="mode-list">';
     studyMeta.pairs.forEach(p=>{
       const count = questionBank.filter(q=>q.pair===p.id).length;
       const mode = 'pair:' + p.id;
@@ -116,11 +116,11 @@
         <div class="mode-item">
           <div class="mode-info">
             <strong>${escapeHtml(p.title)}</strong>
-            <span class="count">${count} questões</span>
+            <span class="count">${count} questions</span>
             <div class="desc">${escapeHtml(p.hint || '')}</div>
             ${bestHtml(history, mode)}
           </div>
-          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')" ${count?'':'disabled'}>Iniciar</button>
+          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')" ${count?'':'disabled'}>Start</button>
         </div>`;
     });
     return html + '</div>';
@@ -128,7 +128,7 @@
 
   function nivelHtml(ctx){
     const {questionBank, studyMeta, history} = ctx;
-    let html = '<p class="intro">Filtre pelo tipo de raciocínio exigido.</p><div class="mode-list">';
+    let html = '<p class="intro">Filter by the type of reasoning required.</p><div class="mode-list">';
     studyMeta.levels.forEach(l=>{
       const count = questionBank.filter(q=>q.level===l.code).length;
       const mode = 'level:' + l.code;
@@ -136,11 +136,11 @@
         <div class="mode-item">
           <div class="mode-info">
             <strong>${escapeHtml(l.name)}</strong>
-            <span class="count">${count} questões</span>
+            <span class="count">${count} questions</span>
             <div class="desc">${escapeHtml(l.description || '')}</div>
             ${bestHtml(history, mode)}
           </div>
-          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Iniciar</button>
+          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Start</button>
         </div>`;
     });
     return html + '</div>';
@@ -153,13 +153,13 @@
     questionBank.forEach(q=>(q.tags||[]).forEach(t=>{ counts[t]=(counts[t]||0)+1; }));
     const all = Object.entries(counts).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]));
     const tags = showAllTags ? all : all.filter(([,n])=>n >= 2);
-    let html = '<p class="intro">Ferramentas e personas que aparecem nas questões. Clique em uma tag para praticar só as questões que a mencionam.</p><div class="tag-grid">';
+    let html = '<p class="intro">Tools and personas that appear in the questions. Click a tag to practice only the questions that mention it.</p><div class="tag-grid">';
     tags.forEach(([t,n])=>{
       html += `<button type="button" class="tag-chip" onclick="window.__studyStart('tag:${escapeAttr(t)}')">${escapeHtml(t)}<small>${n}</small></button>`;
     });
     html += '</div>';
     if(all.length > tags.length || showAllTags){
-      html += `<div class="btn-row" style="margin-top:12px;"><button class="btn-secondary" onclick="window.__studyToggleTags()">${showAllTags ? 'Mostrar só tags com 2+ questões' : 'Mostrar todas as tags (' + all.length + ')'}</button></div>`;
+      html += `<div class="btn-row" style="margin-top:12px;"><button class="btn-secondary" onclick="window.__studyToggleTags()">${showAllTags ? 'Show only tags with 2+ questions' : 'Show all tags (' + all.length + ')'}</button></div>`;
     }
     return html;
   }
@@ -172,11 +172,11 @@
   function revisarHtml(ctx){
     const {questionBank, studyMeta} = ctx;
     const flagged = questionBank.filter(q=>q.review);
-    let html = `<p class="intro">Questões cujo gabarito ou enunciado foi sinalizado para revisão. Estude-as com cautela e confirme na documentação oficial. Você também pode praticá-las como um quiz.</p>`;
-    html += `<div class="btn-row" style="margin-bottom:14px;"><button class="btn-primary" onclick="window.__studyStart('review')" ${flagged.length?'':'disabled'}>Praticar sinalizadas (${flagged.length})</button></div>`;
+    let html = `<p class="intro">Questions whose answer key or wording was flagged for review. Study them carefully and confirm against the official documentation. You can also practice them as a quiz.</p>`;
+    html += `<div class="btn-row" style="margin-bottom:14px;"><button class="btn-primary" onclick="window.__studyStart('review')" ${flagged.length?'':'disabled'}>Practice flagged questions (${flagged.length})</button></div>`;
     flagged.forEach(q=>{
       const d = studyMeta.domains.find(x=>x.code===q.domain);
-      const extra = q.duplicateOf ? ' · duplicata de ' + q.duplicateOf : '';
+      const extra = q.duplicateOf ? ' · duplicate of ' + q.duplicateOf : '';
       html += `<div class="review-item">
         <div class="qn">${escapeHtml(q.id)} <span class="meta">· ${escapeHtml(d ? d.short : q.domain)}${escapeHtml(extra)}</span></div>
         <div>${escapeHtml(q.text.split('\n')[0])}</div>
@@ -196,11 +196,11 @@
     else body = revisarHtml(ctx);
     return `
       <div class="card mode-picker">
-        <h2>Estudo por classificação</h2>
+        <h2>Study by classification</h2>
         ${tabsHtml()}
         <div class="study-section">${body}</div>
         <div class="btn-row" style="margin-top:16px;">
-          <button class="btn-secondary" onclick="showHistory()">Ver histórico</button>
+          <button class="btn-secondary" onclick="showHistory()">View history</button>
         </div>
       </div>`;
   }
@@ -225,13 +225,13 @@
   window.QUIZ_PAGE = {
     pageId: 'estudo',
     sessionKey: 'cisdf_session_estudo_v1',
-    subtitle: 'Estudo por classificação',
+    subtitle: 'Study by classification',
     loadData: async function(){ /* sem quizzes fixos nesta página */ },
-    getModeLabel: function(mode){ return mode === 'review' ? 'Revisar sinalizadas' : null; },
+    getModeLabel: function(mode){ return mode === 'review' ? 'Review flagged' : null; },
     buildPicker: buildPicker
   };
 })();
 </script>
-<script src="src/js/quiz-engine.js?v=8"></script>
+<script src="src/js/quiz-engine.js?v=9"></script>
 </body>
 </html>

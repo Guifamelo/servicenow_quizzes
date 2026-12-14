@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CIS-HRSD Practice Quiz — Simulados</title>
-<link rel="stylesheet" href="src/css/quiz.css?v=8">
+<title>CIS-HRSD Practice Quiz — Practice exams</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=9">
 </head>
 <body>
 <div class="app">
@@ -15,16 +15,16 @@
     <div class="header-top">
       <div>
         <h1>CIS-HRSD Practice Quiz</h1>
-        <div class="sub">Simulados</div>
+        <div class="sub">Practice exams</div>
       </div>
       <div class="header-actions">
-        <a class="hdr-btn" href="index.html#hrsd" title="Voltar à página inicial">Início</a>
-        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Iniciar teste</button>
-        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Parar teste</button>
-        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Gerar relatório</button>
-        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Só erradas</button>
-        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">Histórico</button>
-        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+        <a class="hdr-btn" href="index.html#hrsd" title="Back to the home page">Home</a>
+        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Start test</button>
+        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Stop test</button>
+        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Generate report</button>
+        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Wrong answers only</button>
+        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">History</button>
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙 Dark</button>
       </div>
     </div>
     <div class="header-bar">
@@ -47,7 +47,7 @@
 <script>
 window.CERT = { id: 'hrsd', dataDir: 'src/data/hrsd', historyKey: 'hrsd_quiz_history_v1' };
 </script>
-<script src="src/js/cert-simulados.js?v=8"></script>
-<script src="src/js/quiz-engine.js?v=8"></script>
+<script src="src/js/cert-simulados.js?v=9"></script>
+<script src="src/js/quiz-engine.js?v=9"></script>
 </body>
 </html>

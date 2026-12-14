@@ -1,7 +1,7 @@
 {
   "id": "pacote-1",
-  "title": "Pacote 1 — 65 questões",
-  "description": "Um terço do banco, balanceado por domínio. Os 3 pacotes juntos cobrem as 195 questões sem repetição. Ordem aleatória a cada tentativa.",
+  "title": "Pack 1 — 65 questions",
+  "description": "One third of the bank, balanced by domain. The 3 packs together cover all 195 questions with no repeats. Random order on each attempt.",
   "questionCount": 65,
   "questionIds": [
     "q1-1",

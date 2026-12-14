@@ -11,9 +11,9 @@
 
   function bestHtml(history, mode){
     const attempts = history.filter(h => h.mode === mode);
-    if(!attempts.length) return '<div class="best">Nunca feito</div>';
+    if(!attempts.length) return '<div class="best">Not attempted yet</div>';
     const b = attempts.reduce((best,h)=> h.pctTotal > best.pctTotal ? h : best);
-    return `<div class="best">Melhor: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('pt-BR')}</div>`;
+    return `<div class="best">Best: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('en-US')}</div>`;
   }
 
   function reviewed(bank){
@@ -31,30 +31,30 @@
       .join(' · ');
     return `
       <div class="card mode-picker">
-        <h2>Escolha o modo de simulado</h2>
-        <p class="intro">Os simulados usam só as ${pool.length} questões com gabarito confirmado na documentação oficial. As demais ficam na área de estudo.</p>
+        <h2>Choose a practice exam mode</h2>
+        <p class="intro">Practice exams only use the ${pool.length} questions whose answers are confirmed by the official documentation. The others are in the study area.</p>
         <div class="mode-list">
           <div class="mode-item featured">
             <div class="mode-info">
-              <strong>Exame no formato oficial</strong>
-              <span class="count">${exam.questions} questões · ${exam.minutes} min</span>
-              <div class="desc">Questões sorteadas por domínio na proporção do exame (${quotaText}). Contagem regressiva de ${exam.minutes} minutos; ao zerar, o exame é entregue.</div>
+              <strong>Official-format exam</strong>
+              <span class="count">${exam.questions} questions · ${exam.minutes} min</span>
+              <div class="desc">Questions drawn per domain in the exam's proportions (${quotaText}). ${exam.minutes}-minute countdown; when it reaches zero, the exam is submitted.</div>
               ${bestHtml(history, CERT.id + '-exam')}
             </div>
-            <button type="button" class="btn-start" onclick="window.__certStart('exam')">Iniciar</button>
+            <button type="button" class="btn-start" onclick="window.__certStart('exam')">Start</button>
           </div>
           <div class="mode-item">
             <div class="mode-info">
-              <strong>Todas as questões</strong>
-              <span class="count">${pool.length} questões</span>
-              <div class="desc">Todas as questões revisadas, em ordem aleatória a cada tentativa.</div>
+              <strong>All questions</strong>
+              <span class="count">${pool.length} questions</span>
+              <div class="desc">Every reviewed question, in random order on each attempt.</div>
               ${bestHtml(history, CERT.id + '-all')}
             </div>
-            <button type="button" class="btn-start" onclick="window.__certStart('all')">Iniciar</button>
+            <button type="button" class="btn-start" onclick="window.__certStart('all')">Start</button>
           </div>
         </div>
         <div class="btn-row" style="margin-top:16px;">
-          <button class="btn-secondary" onclick="showHistory()">Ver histórico</button>
+          <button class="btn-secondary" onclick="showHistory()">View history</button>
         </div>
       </div>`;
   }
@@ -63,7 +63,7 @@
     const ids = [];
     for(const [domain, quota] of Object.entries(exam.quotas)){
       const pool = reviewed(bank).filter(q=>q.domain === domain);
-      if(pool.length < quota) throw new Error('Questões revisadas insuficientes no domínio ' + domain);
+      if(pool.length < quota) throw new Error('Not enough reviewed questions in domain ' + domain);
       ids.push(...shuffle(pool).slice(0, quota).map(q=>q.id));
     }
     return ids;
@@ -88,11 +88,11 @@
     historyKey: CERT.historyKey,
     questionsUrl: CERT.dataDir + '/questions.json',
     studyUrl: CERT.dataDir + '/study.json',
-    subtitle: 'Simulados',
+    subtitle: 'Practice exams',
     loadData: async function(){ /* sem quizzes fixos */ },
     getModeLabel: function(mode){
-      if(mode === CERT.id + '-exam') return 'Exame no formato oficial';
-      if(mode === CERT.id + '-all') return 'Todas as questões';
+      if(mode === CERT.id + '-exam') return 'Official-format exam';
+      if(mode === CERT.id + '-all') return 'All questions';
       return null;
     },
     buildPicker: buildPicker

@@ -29,7 +29,7 @@
         "conceito",
         "cenario"
       ],
-      "note": "Classificação para a trilha de estudo. Metadados (nomes, fases, pares) em src/data/study.json."
+      "note": "Classification for the study path. Metadata (names, phases, pairs) in src/data/study.json."
     }
   },
   "questions": [
@@ -93,7 +93,7 @@
         "Application Service"
       ],
       "review": true,
-      "reviewNote": "Associações invertidas em relação a q2-122. Pela documentação, Top-down (pattern-based) é o método preciso para aplicações de missão crítica; Connection Suggestion/Tag-based servem para ambientes cloud-native. Esta versão veio de screenshot parcial e deve ser corrigida."
+      "reviewNote": "Associations reversed compared with q2-122. Per the documentation, Top-down (pattern-based) is the accurate method for mission-critical applications; Connection Suggestion/Tag-based are for cloud-native environments. This version came from a partial screenshot and should be corrected."
     },
     {
       "id": "q1-3",
@@ -2278,7 +2278,7 @@
         "CMDB Administrator"
       ],
       "review": true,
-      "reviewNote": "Fontes divergem: a maioria dos bancos públicos dá \"Data Quality Scheduled Job\" (gabarito atual), outros dão \"CMDB Workspace\". O enunciado é ambíguo; gabarito mantido."
+      "reviewNote": "Sources disagree: most public banks give \"Data Quality Scheduled Job\" (current key), others give \"CMDB Workspace\". The question is ambiguous; key kept."
     },
     {
       "id": "q1-63",
@@ -2651,7 +2651,7 @@
         "Customization"
       ],
       "review": true,
-      "reviewNote": "Gabarito aponta \"Scheduled Jobs precisam ser configurados\". Alterar a query de um SGC é customização; o efeito documentado é que atualizações do conector passam a ser puladas no upgrade (compare com q2-69). Verificar."
+      "reviewNote": "The key points to \"Scheduled Jobs need to be configured\". Changing an SGC query is a customization; the documented effect is that connector updates get skipped on upgrade (compare with q2-69). To verify."
     },
     {
       "id": "q2-2",
@@ -3937,7 +3937,7 @@
       ],
       "pair": "scope-rules",
       "review": true,
-      "reviewNote": "Health Inclusion Rules definem o escopo do CMDB Health Dashboard, não do processo de identificação do IRE. Enunciado e gabarito confundem os dois conceitos."
+      "reviewNote": "Health Inclusion Rules define the scope of the CMDB Health Dashboard, not of the IRE identification process. The question and key mix up the two concepts."
     },
     {
       "id": "q2-38",
@@ -4770,7 +4770,7 @@
       ],
       "pair": "dashboards",
       "review": true,
-      "reviewNote": "Gabarito: \"CMDB Health Dashboard Playbooks\". A q1-43 (mesmo cenário) aponta \"CMDB Data Foundation Playbook\". Os Remediation Playbooks pertencem ao Data Foundations Dashboard; verificar qual gabarito está correto."
+      "reviewNote": "Key: \"CMDB Health Dashboard Playbooks\". q1-43 (same scenario) points to \"CMDB Data Foundation Playbook\". Remediation Playbooks belong to the Data Foundations Dashboard; verify which key is correct."
     },
     {
       "id": "q2-60",
@@ -5275,7 +5275,7 @@
         "Cardinality"
       ],
       "review": true,
-      "reviewNote": "Fontes divergem entre many-to-many (gabarito atual) e one-to-many. Gabarito mantido."
+      "reviewNote": "Sources disagree between many-to-many (current key) and one-to-many. Key kept."
     },
     {
       "id": "q2-74",
@@ -5530,7 +5530,7 @@
         "Criterion attributes"
       ],
       "review": true,
-      "reviewNote": "Version está listada como criterion attribute; se a versão muda, o IRE não encontra match e tende a criar um novo CI. O gabarito \"CI existente reconciliado e versão atualizada\" parece inconsistente com a regra descrita. Verificar."
+      "reviewNote": "Version is listed as a criterion attribute; if the version changes, IRE finds no match and tends to create a new CI. The key \"existing CI reconciled and version updated\" looks inconsistent with the rule described. To verify."
     },
     {
       "id": "q2-81",
@@ -6163,7 +6163,7 @@
       ],
       "docs": [
         {
-          "title": "CMDB Data Foundations dashboard (referência geral)",
+          "title": "CMDB Data Foundations dashboard (general reference)",
           "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cmdb-data-foundations-dashboard.html"
         }
       ]
@@ -6511,7 +6511,7 @@
       ],
       "pair": "groups",
       "review": true,
-      "reviewNote": "Gabarito (Owned by + Managed by) conflita com q2-94 (Change + Support) e q2-34 (Managed by vem da TSO). A sincronização via Technical Service Offering cobre Support, Managed by e Change group; alinhar as três questões."
+      "reviewNote": "The key (Owned by + Managed by) conflicts with q2-94 (Change + Support) and q2-34 (Managed by comes from the TSO). Synchronization via the Technical Service Offering covers Support, Managed by and Change group; align the three questions."
     },
     {
       "id": "q2-107",
@@ -6719,7 +6719,7 @@
         "Fix Data"
       ],
       "review": true,
-      "reviewNote": "Fontes divergem entre Fix Data + Govern Data (gabarito atual) e Fix Data + Analyze Data. Gabarito mantido."
+      "reviewNote": "Sources disagree between Fix Data + Govern Data (current key) and Fix Data + Analyze Data. Key kept."
     },
     {
       "id": "q2-112",
@@ -7087,7 +7087,7 @@
         "Domains"
       ],
       "review": true,
-      "reviewNote": "Associação \"Business Process → Foundation\" é questionável: no CSDM 4 o Business Process pertence ao domínio Design and Planning. Confirmar com a versão do CSDM adotada."
+      "reviewNote": "The \"Business Process → Foundation\" mapping is questionable: in CSDM 4, Business Process belongs to the Design and Planning domain. Confirm against the CSDM version in use."
     },
     {
       "id": "q2-122",
@@ -7125,7 +7125,7 @@
       ],
       "duplicateOf": "q1-2",
       "review": true,
-      "reviewNote": "Versão alinhada à documentação (Top-down = pattern-based/missão crítica). Conflita com q1-2, que está invertida."
+      "reviewNote": "Version aligned with the documentation (Top-down = pattern-based/mission-critical). Conflicts with q1-2, which is reversed."
     },
     {
       "id": "q2-123",

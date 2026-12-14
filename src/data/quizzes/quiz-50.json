@@ -1,7 +1,7 @@
 {
   "id": "quiz-50",
-  "title": "Quiz de 50 Questões",
-  "description": "Conjunto fixo de 50 questões selecionadas do banco completo. Ordem aleatória a cada tentativa.",
+  "title": "50-Question Quiz",
+  "description": "A fixed set of 50 questions selected from the full bank. Random order on each attempt.",
   "questionCount": 50,
   "questionIds": [
     "q2-80",

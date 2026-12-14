@@ -3,31 +3,31 @@
     {
       "code": "data-model",
       "name": "CSM foundational data model",
-      "short": "Modelo de dados",
+      "short": "Data model",
       "weight": 27
     },
     {
       "code": "configuration",
       "name": "CSM configuration",
-      "short": "Configuração",
+      "short": "Configuration",
       "weight": 38
     },
     {
       "code": "case-management",
       "name": "Case management",
-      "short": "Gestão de casos",
+      "short": "Case management",
       "weight": 17
     },
     {
       "code": "workspace",
       "name": "CSM Workspace, Portals, Service Catalog, Analytics, Reporting",
-      "short": "Workspace e portais",
+      "short": "Workspace and portals",
       "weight": 8
     },
     {
       "code": "best-practices",
       "name": "CSM Best Practices and Knowledge Management",
-      "short": "Boas práticas e KM",
+      "short": "Best practices and KM",
       "weight": 10
     }
   ],
@@ -35,87 +35,87 @@
     {
       "id": "accounts",
       "domain": "data-model",
-      "title": "Contas, contatos e parceiros"
+      "title": "Accounts, contacts and partners"
     },
     {
       "id": "consumers",
       "domain": "data-model",
-      "title": "Consumidores (B2C) e households"
+      "title": "Consumers (B2C) and households"
     },
     {
       "id": "roles",
       "domain": "data-model",
-      "title": "Papéis e acesso de clientes"
+      "title": "Customer roles and access"
     },
     {
       "id": "products",
       "domain": "data-model",
-      "title": "Produtos, ativos e install base"
+      "title": "Products, assets and install base"
     },
     {
       "id": "entitlements",
       "domain": "data-model",
-      "title": "Contratos, entitlements e SLAs"
+      "title": "Contracts, entitlements and SLAs"
     },
     {
       "id": "routing",
       "domain": "configuration",
-      "title": "Roteamento e atribuição (AWA, matching rules)"
+      "title": "Routing and assignment (AWA, matching rules)"
     },
     {
       "id": "case-config",
       "domain": "configuration",
-      "title": "Tipos de caso e configuração base"
+      "title": "Case types and base configuration"
     },
     {
       "id": "channels",
       "domain": "configuration",
-      "title": "Canais de comunicação"
+      "title": "Communication channels"
     },
     {
       "id": "ai-guidance",
       "domain": "configuration",
-      "title": "Virtual Agent, IA e orientação ao agente"
+      "title": "Virtual Agent, AI and agent guidance"
     },
     {
       "id": "integrations",
       "domain": "configuration",
-      "title": "Integrações (ITSM, FSM, IntegrationHub)"
+      "title": "Integrations (ITSM, FSM, IntegrationHub)"
     },
     {
       "id": "install",
       "domain": "configuration",
-      "title": "Plugins, instalação e atendimento proativo"
+      "title": "Plugins, installation and proactive service"
     },
     {
       "id": "lifecycle",
       "domain": "case-management",
-      "title": "Ciclo de vida do caso"
+      "title": "Case lifecycle"
     },
     {
       "id": "escalation",
       "domain": "case-management",
-      "title": "Escalonamento"
+      "title": "Escalation"
     },
     {
       "id": "major-issue",
       "domain": "case-management",
-      "title": "Major issue e comunicação direcionada"
+      "title": "Major issues and targeted communications"
     },
     {
       "id": "workspace",
       "domain": "workspace",
-      "title": "CSM Workspace, analytics e special handling"
+      "title": "CSM Workspace, analytics and special handling"
     },
     {
       "id": "portals",
       "domain": "workspace",
-      "title": "Portais, comunidades e autoatendimento"
+      "title": "Portals, communities and self-service"
     },
     {
       "id": "catalog",
       "domain": "workspace",
-      "title": "Catálogo e record producers"
+      "title": "Catalog and record producers"
     },
     {
       "id": "knowledge",
@@ -125,7 +125,7 @@
     {
       "id": "implementation",
       "domain": "best-practices",
-      "title": "Implementação e boas práticas"
+      "title": "Implementation and best practices"
     }
   ],
   "exam": {

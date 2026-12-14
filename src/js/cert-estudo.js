@@ -10,27 +10,27 @@
   const STATUS_TABS = {
     naoconfirmadas: {
       status: 'unconfirmed',
-      label: 'Não confirmadas',
-      intro: 'Questões cuja resposta é apenas sugerida: a documentação oficial não a confirma por completo. Elas não entram nos simulados. Estude-as com cautela e leia o aviso que aparece junto da resposta.'
+      label: 'Unconfirmed',
+      intro: 'Questions whose answer is only suggested: the official documentation does not fully confirm it. They are not used in practice exams. Study them carefully and read the note shown with the answer.'
     },
     historicas: {
       status: 'legacy',
-      label: 'Históricas',
-      intro: 'Questões sobre funcionalidades antigas ou descontinuadas. A resposta descreve o comportamento antigo; o produto atual pode ser diferente. Elas não entram nos simulados.'
+      label: 'Legacy',
+      intro: 'Questions about older or deprecated features. The answer describes the old behavior; the current product may differ. They are not used in practice exams.'
     },
     emaberto: {
       status: 'open',
-      label: 'Em aberto',
+      label: 'Open',
       readOnly: true,
-      intro: 'Questões que circulam nos simulados, mas para as quais nenhuma alternativa foi confirmada pela documentação oficial. Não valem como quiz: leia o enunciado, o motivo da dúvida e consulte os links oficiais.'
+      intro: 'Questions found in mock exams for which no option is confirmed by the official documentation. They are not scored: read the question, why it is unresolved, and the official links.'
     }
   };
 
   function bestHtml(history, mode){
     const attempts = history.filter(h => h.mode === mode);
-    if(!attempts.length) return '<div class="best">Nunca feito</div>';
+    if(!attempts.length) return '<div class="best">Not attempted yet</div>';
     const b = attempts.reduce((best,h)=> h.pctTotal > best.pctTotal ? h : best);
-    return `<div class="best">Melhor: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('pt-BR')}</div>`;
+    return `<div class="best">Best: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('en-US')}</div>`;
   }
 
   function reviewedWhere(bank, fn){
@@ -42,7 +42,7 @@
   }
 
   function tabsHtml(bank){
-    const tabs = [['dominios','Domínios do exame'], ['temas','Temas']];
+    const tabs = [['dominios','Exam domains'], ['temas','Themes']];
     for(const [id, cfg] of Object.entries(STATUS_TABS)){
       const n = bank.filter(q=>q.status === cfg.status).length;
       if(n) tabs.push([id, `${cfg.label} (${n})`]);
@@ -54,7 +54,7 @@
 
   function dominiosHtml(ctx){
     const {questionBank, studyMeta, history} = ctx;
-    let html = '<p class="intro">Os domínios do exame, com o peso de cada um na prova. Comece pelos de maior peso. A ordem das questões muda a cada tentativa.</p><div class="mode-list">';
+    let html = '<p class="intro">The exam domains, with the weight of each one. Start with the heaviest. The question order changes on each attempt.</p><div class="mode-list">';
     officialDomains(studyMeta).forEach(d=>{
       const count = reviewedWhere(questionBank, q=>q.domain === d.code).length;
       const mode = 'domain:' + d.code;
@@ -62,10 +62,10 @@
         <div class="mode-item">
           <div class="mode-info">
             <strong>${escapeHtml(d.name)}</strong>
-            <span class="count">${count} questões · ${d.weight}% do exame</span>
+            <span class="count">${count} questions · ${d.weight}% of the exam</span>
             ${bestHtml(history, mode)}
           </div>
-          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Iniciar</button>
+          <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')">Start</button>
         </div>`;
     });
     return html + '</div>';
@@ -73,7 +73,7 @@
 
   function temasHtml(ctx){
     const {questionBank, studyMeta, history} = ctx;
-    let html = '<p class="intro">Assuntos menores dentro de cada domínio, para revisar um tema específico de cada vez.</p>';
+    let html = '<p class="intro">Smaller topics within each domain, to review one theme at a time.</p>';
     officialDomains(studyMeta).forEach(d=>{
       html += `<div class="phase"><div class="phase-title">${escapeHtml(d.name)} · ${d.weight}%</div><div class="mode-list">`;
       studyMeta.themes.filter(t=>t.domain === d.code).forEach(t=>{
@@ -83,10 +83,10 @@
           <div class="mode-item">
             <div class="mode-info">
               <strong>${escapeHtml(t.title)}</strong>
-              <span class="count">${count} questões</span>
+              <span class="count">${count} questions</span>
               ${bestHtml(history, mode)}
             </div>
-            <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')" ${count?'':'disabled'}>Iniciar</button>
+            <button type="button" class="btn-start" onclick="window.__studyStart('${mode}')" ${count?'':'disabled'}>Start</button>
           </div>`;
       });
       html += '</div></div>';
@@ -104,7 +104,7 @@
     return `<details class="review-item open-item">
       <summary><div class="qn">${itemMeta(q, studyMeta)}</div><div>${escapeHtml(q.text)}</div></summary>
       <ul class="open-options">${options}</ul>
-      <div class="answer-note"><b>Por que está em aberto:</b> ${escapeHtml(q.explanation)}</div>
+      <div class="answer-note"><b>Why it is open:</b> ${escapeHtml(q.explanation)}</div>
       ${buildDocsHtml(q.docs)}
     </details>`;
   }
@@ -116,7 +116,7 @@
     if(cfg.readOnly){
       return html + list.map(q=>readOnlyItemHtml(q, studyMeta)).join('');
     }
-    html += `<div class="btn-row" style="margin-bottom:6px;"><button class="btn-primary" onclick="window.__studyStart('${cfg.status}')" ${list.length?'':'disabled'}>Praticar ${escapeHtml(cfg.label.toLowerCase())} (${list.length})</button></div>`;
+    html += `<div class="btn-row" style="margin-bottom:6px;"><button class="btn-primary" onclick="window.__studyStart('${cfg.status}')" ${list.length?'':'disabled'}>Practice ${escapeHtml(cfg.label.toLowerCase())} questions (${list.length})</button></div>`;
     html += bestHtml(history, cfg.status).replace('class="best"', 'class="best" style="margin-bottom:12px;font-size:12px;color:var(--muted);"');
     list.forEach(q=>{
       html += `<div class="review-item">
@@ -135,11 +135,11 @@
     else body = statusHtml(ctx, STATUS_TABS[activeTab]);
     return `
       <div class="card mode-picker">
-        <h2>Estudo por tema</h2>
+        <h2>Study by theme</h2>
         ${tabsHtml(ctx.questionBank)}
         <div class="study-section">${body}</div>
         <div class="btn-row" style="margin-top:16px;">
-          <button class="btn-secondary" onclick="showHistory()">Ver histórico</button>
+          <button class="btn-secondary" onclick="showHistory()">View history</button>
         </div>
       </div>`;
   }
@@ -167,16 +167,16 @@
     historyKey: CERT.historyKey,
     questionsUrl: CERT.dataDir + '/questions.json',
     studyUrl: CERT.dataDir + '/study.json',
-    subtitle: 'Estudo por tema',
+    subtitle: 'Study by theme',
     loadData: async function(){ /* sem quizzes fixos */ },
     getModeLabel: function(mode){
-      if(mode === 'unconfirmed') return 'Não confirmadas';
-      if(mode === 'legacy') return 'Históricas';
-      if(mode === CERT.id + '-exam') return 'Exame no formato oficial';
-      if(mode === CERT.id + '-all') return 'Todas as questões';
+      if(mode === 'unconfirmed') return 'Unconfirmed';
+      if(mode === 'legacy') return 'Legacy';
+      if(mode === CERT.id + '-exam') return 'Official-format exam';
+      if(mode === CERT.id + '-all') return 'All questions';
       if(String(mode).startsWith('theme:')){
         const t = (studyMeta.themes || []).find(x=>x.id === mode.slice(6));
-        return 'Tema: ' + (t ? t.title : mode.slice(6));
+        return 'Theme: ' + (t ? t.title : mode.slice(6));
       }
       return null;
     },

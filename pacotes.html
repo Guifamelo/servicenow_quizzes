@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CIS-DF Practice Quiz — Pacotes de 65</title>
-<link rel="stylesheet" href="src/css/quiz.css?v=8">
+<title>CIS-DF Practice Quiz — 65-question packs</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=9">
 </head>
 <body>
 <div class="app">
@@ -15,16 +15,16 @@
     <div class="header-top">
       <div>
         <h1>CIS-DF Practice Quiz</h1>
-        <div class="sub">Pacotes de 65</div>
+        <div class="sub">65-question packs</div>
       </div>
       <div class="header-actions">
-        <a class="hdr-btn" href="index.html#cis-df" title="Voltar à página inicial">Início</a>
-        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Iniciar teste</button>
-        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Parar teste</button>
-        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Gerar relatório</button>
-        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Só erradas</button>
-        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">Histórico</button>
-        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+        <a class="hdr-btn" href="index.html#cis-df" title="Back to the home page">Home</a>
+        <button type="button" class="hdr-btn primary" id="startTestBtn" onclick="showIdleScreen()">Start test</button>
+        <button type="button" class="hdr-btn danger hidden" id="stopTestBtn" onclick="stopTest()">Stop test</button>
+        <button type="button" class="hdr-btn hidden" id="reportBtn" onclick="generateReport()">Generate report</button>
+        <button type="button" class="hdr-btn hidden" id="retryWrongBtn" onclick="retryWrongOnly()">Wrong answers only</button>
+        <button type="button" class="hdr-btn hidden" id="historyBtn" onclick="showHistory()">History</button>
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙 Dark</button>
       </div>
     </div>
     <div class="header-bar">
@@ -49,9 +49,9 @@
 (function(){
   function bestHtml(history, mode){
     const attempts = history.filter(h => h.mode === mode);
-    if(!attempts.length) return '<div class="best">Nunca feito</div>';
+    if(!attempts.length) return '<div class="best">Not attempted yet</div>';
     const b = attempts.reduce((best,h)=> h.pctTotal > best.pctTotal ? h : best);
-    return `<div class="best">Melhor: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('pt-BR')}</div>`;
+    return `<div class="best">Best: <b>${b.pctTotal}%</b> (${b.score}/${b.total}) · ${new Date(b.ts).toLocaleDateString('en-US')}</div>`;
   }
 
   function buildPicker(ctx){
@@ -63,20 +63,20 @@
         <div class="mode-item">
           <div class="mode-info">
             <strong>${escapeHtml(cfg.title)}</strong>
-            <span class="count">${cfg.questionIds.length} questões</span>
+            <span class="count">${cfg.questionIds.length} questions</span>
             <div class="desc">${escapeHtml(cfg.description || '')}</div>
             ${bestHtml(history, cfg.id)}
           </div>
-          <button type="button" class="btn-start" onclick="startTestFromConfig('${escapeAttr(cfg.id)}')">Iniciar</button>
+          <button type="button" class="btn-start" onclick="startTestFromConfig('${escapeAttr(cfg.id)}')">Start</button>
         </div>`;
     });
     return `
       <div class="card mode-picker">
-        <h2>Pacotes de 65 questões</h2>
-        <p class="intro">O banco de ${questionBank.length} questões dividido em 3 pacotes sem repetição (${covered} questões cobertas). Cada pacote tem cerca de um terço de cada domínio — são três provas equivalentes. As questões de cada pacote são sempre as mesmas; só a ordem muda.</p>
+        <h2>65-question packs</h2>
+        <p class="intro">The ${questionBank.length}-question bank split into 3 packs with no repeats (${covered} questions covered). Each pack has about a third of each domain, so they are three equivalent exams. The questions in each pack are always the same; only the order changes.</p>
         <div class="mode-list">${items}</div>
         <div class="btn-row" style="margin-top:16px;">
-          <button class="btn-secondary" onclick="showHistory()">Ver histórico</button>
+          <button class="btn-secondary" onclick="showHistory()">View history</button>
         </div>
       </div>`;
   }
@@ -84,12 +84,12 @@
   window.QUIZ_PAGE = {
     pageId: 'pacotes',
     sessionKey: 'cisdf_session_pacotes_v1',
-    subtitle: 'Pacotes de 65',
+    subtitle: '65-question packs',
     quizFiles: ['pacote-1','pacote-2','pacote-3'],
     buildPicker: buildPicker
   };
 })();
 </script>
-<script src="src/js/quiz-engine.js?v=8"></script>
+<script src="src/js/quiz-engine.js?v=9"></script>
 </body>
 </html>

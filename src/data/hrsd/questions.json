@@ -57,7 +57,7 @@
       "theme": "roles",
       "topic": "HR roles",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR002",
@@ -194,7 +194,7 @@
       "theme": "platform-security",
       "topic": "ACLs",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR005",
@@ -275,7 +275,7 @@
       "theme": "user-criteria",
       "topic": "Knowledge access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR007",
@@ -356,7 +356,7 @@
       "theme": "data-model",
       "topic": "HR tables",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR009",
@@ -481,7 +481,7 @@
       "theme": "documents",
       "topic": "Legacy document templates",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR012",
@@ -682,7 +682,7 @@
       "theme": "cases",
       "topic": "Guided setup",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR017",
@@ -782,7 +782,7 @@
       "theme": "contextual-security",
       "topic": "Content access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR019",
@@ -824,7 +824,7 @@
       "theme": "lifecycle",
       "topic": "Lifecycle Events",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava C."
+      "answerNote": "Answer key corrected: some of the original mock exams marked C."
     },
     {
       "id": "HR020",
@@ -860,7 +860,7 @@
       "theme": "additional",
       "topic": "Implementation methodology",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR021",
@@ -1029,7 +1029,7 @@
       "theme": "documents",
       "topic": "Legacy document generation",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Gabarito corrigido: parte dos simulados de origem marcava C."
+      "answerNote": "Legacy feature: current behavior may differ. Answer key corrected: some of the original mock exams marked C."
     },
     {
       "id": "HR025",
@@ -1118,7 +1118,7 @@
       "theme": "data-model",
       "topic": "Employment types",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR027",
@@ -1201,7 +1201,7 @@
       "theme": "platform-security",
       "topic": "Cross-scope access",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR029",
@@ -1245,7 +1245,7 @@
       "theme": "cases",
       "topic": "Guided setup",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR030",
@@ -1328,7 +1328,7 @@
       "theme": "cases",
       "topic": "HR services",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: os simulados de origem marcavam C."
+      "answerNote": "Answer key corrected: the original mock exams marked C."
     },
     {
       "id": "HR032",
@@ -1366,7 +1366,7 @@
       "theme": "employee-center",
       "topic": "Contextual search",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava C."
+      "answerNote": "Answer key corrected: some of the original mock exams marked C."
     },
     {
       "id": "HR033",
@@ -1447,7 +1447,7 @@
       "theme": "user-criteria",
       "topic": "Knowledge access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR035",
@@ -1489,7 +1489,7 @@
       "theme": "cases",
       "topic": "Case templates",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR036",
@@ -1537,7 +1537,7 @@
       "theme": "data-model",
       "topic": "HR profiles",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR037",
@@ -1573,7 +1573,7 @@
       "theme": "additional",
       "topic": "Implementation complexity",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR038",
@@ -1693,7 +1693,7 @@
       "theme": "documents",
       "topic": "Legacy document templates",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR041",
@@ -1735,7 +1735,7 @@
       "theme": "contextual-security",
       "topic": "HR profile access",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR042",
@@ -1853,7 +1853,7 @@
       "theme": "cases",
       "topic": "Guided setup",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR045",
@@ -1895,7 +1895,7 @@
       "theme": "documents",
       "topic": "Legacy document templates",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR046",
@@ -1978,7 +1978,7 @@
       "theme": "documents",
       "topic": "Legacy document templates",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Legacy feature: current behavior may differ. Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR048",
@@ -2020,7 +2020,7 @@
       "theme": "user-criteria",
       "topic": "User criteria",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR049",
@@ -2058,7 +2058,7 @@
       "theme": "employee-center",
       "topic": "Contextual search",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava B."
+      "answerNote": "Answer key corrected: some of the original mock exams marked B."
     },
     {
       "id": "HR050",
@@ -2100,7 +2100,7 @@
       "theme": "cases",
       "topic": "Case templates",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR051",
@@ -2142,7 +2142,7 @@
       "theme": "cases",
       "topic": "Case templates",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR052",
@@ -2272,7 +2272,7 @@
       "theme": "documents",
       "topic": "Legacy document generation",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Legacy feature: current behavior may differ. Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR055",
@@ -2314,7 +2314,7 @@
       "theme": "roles",
       "topic": "Integration roles",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava C."
+      "answerNote": "Answer key corrected: some of the original mock exams marked C."
     },
     {
       "id": "HR056",
@@ -2354,7 +2354,7 @@
       "theme": "roles",
       "topic": "Knowledge roles",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR057",
@@ -2435,7 +2435,7 @@
       "theme": "cases",
       "topic": "Bulk cases",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR059",
@@ -2524,7 +2524,7 @@
       "theme": "analytics-integrations",
       "topic": "Dashboards",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A, B, D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A, B, D."
     },
     {
       "id": "HR061",
@@ -2564,7 +2564,7 @@
       "theme": "additional",
       "topic": "Maturity model",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR062",
@@ -2604,7 +2604,7 @@
       "theme": "cases",
       "topic": "HR profiles",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR063",
@@ -2730,7 +2730,7 @@
       "theme": "scopes-plugins",
       "topic": "Application scope",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava B, D, E."
+      "answerNote": "Answer key corrected: some of the original mock exams marked B, D, E."
     },
     {
       "id": "HR066",
@@ -2768,7 +2768,7 @@
       "theme": "roles",
       "topic": "Group administration",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR067",
@@ -2845,7 +2845,7 @@
       "theme": "user-criteria",
       "topic": "Knowledge access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR069",
@@ -2928,7 +2928,7 @@
       "theme": "cases",
       "topic": "HR skills",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava B."
+      "answerNote": "Answer key corrected: some of the original mock exams marked B."
     },
     {
       "id": "HR071",
@@ -3050,7 +3050,7 @@
       "theme": "analytics-integrations",
       "topic": "Reporting",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR074",
@@ -3086,7 +3086,7 @@
       "theme": "additional",
       "topic": "Configuration",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR075",
@@ -3210,7 +3210,7 @@
       "theme": "data-model",
       "topic": "HR tables",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava B."
+      "answerNote": "Answer key corrected: some of the original mock exams marked B."
     },
     {
       "id": "HR078",
@@ -3375,7 +3375,7 @@
       "theme": "roles",
       "topic": "Delegated development",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava C."
+      "answerNote": "Answer key corrected: some of the original mock exams marked C."
     },
     {
       "id": "HR082",
@@ -3411,7 +3411,7 @@
       "theme": "additional",
       "topic": "Licensing",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR083",
@@ -3492,7 +3492,7 @@
       "theme": "documents",
       "topic": "Legacy document generation",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR085",
@@ -3610,7 +3610,7 @@
       "theme": "additional",
       "topic": "Story import",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR088",
@@ -3693,7 +3693,7 @@
       "theme": "scopes-plugins",
       "topic": "HR plugins",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava A."
+      "answerNote": "Answer key corrected: some of the original mock exams marked A."
     },
     {
       "id": "HR090",
@@ -3735,7 +3735,7 @@
       "theme": "roles",
       "topic": "Portal roles",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR091",
@@ -3814,7 +3814,7 @@
       "theme": "employee-center",
       "topic": "Portal design",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: os simulados de origem marcavam A."
+      "answerNote": "Answer key corrected: the original mock exams marked A."
     },
     {
       "id": "HR093",
@@ -3943,7 +3943,7 @@
       "theme": "analytics-integrations",
       "topic": "Legacy chat",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR096",
@@ -4024,7 +4024,7 @@
       "theme": "analytics-integrations",
       "topic": "Performance Analytics",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR098",
@@ -4066,7 +4066,7 @@
       "theme": "contextual-security",
       "topic": "Document security",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR099",
@@ -4106,7 +4106,7 @@
       "theme": "user-criteria",
       "topic": "Knowledge access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR100",
@@ -4146,7 +4146,7 @@
       "theme": "documents",
       "topic": "E-signature",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR101",
@@ -4607,7 +4607,7 @@
       "theme": "platform-security",
       "topic": "Cross-scope access",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR112",
@@ -4643,7 +4643,7 @@
       "theme": "additional",
       "topic": "Implementation planning",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR113",
@@ -4724,7 +4724,7 @@
       "theme": "platform-security",
       "topic": "Cross-scope troubleshooting",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR115",
@@ -4807,7 +4807,7 @@
       "theme": "analytics-integrations",
       "topic": "Integrations",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR117",
@@ -4854,7 +4854,7 @@
       "theme": "documents",
       "topic": "Legacy document generation",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Gabarito corrigido: os simulados de origem marcavam B, D."
+      "answerNote": "Legacy feature: current behavior may differ. Answer key corrected: the original mock exams marked B, D."
     },
     {
       "id": "HR118",
@@ -4892,7 +4892,7 @@
       "theme": "lifecycle",
       "topic": "Lifecycle Events",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava B."
+      "answerNote": "Answer key corrected: some of the original mock exams marked B."
     },
     {
       "id": "HR119",
@@ -4932,7 +4932,7 @@
       "theme": "contextual-security",
       "topic": "Document security",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR120",
@@ -4968,7 +4968,7 @@
       "theme": "analytics-integrations",
       "topic": "Legacy integrations",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR121",
@@ -5010,7 +5010,7 @@
       "theme": "lifecycle",
       "topic": "Lifecycle Events",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: parte dos simulados de origem marcava D."
+      "answerNote": "Answer key corrected: some of the original mock exams marked D."
     },
     {
       "id": "HR122",
@@ -5187,7 +5187,7 @@
       "theme": "lifecycle",
       "topic": "Lifecycle Events",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR126",
@@ -5227,7 +5227,7 @@
       "theme": "additional",
       "topic": "Licensing",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR127",
@@ -5597,7 +5597,7 @@
       "theme": "analytics-integrations",
       "topic": "Integrations",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR136",
@@ -5633,7 +5633,7 @@
       "theme": "analytics-integrations",
       "topic": "Legacy integrations",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR137",
@@ -5673,7 +5673,7 @@
       "theme": "additional",
       "topic": "Licensing",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR138",
@@ -5877,7 +5877,7 @@
       "theme": "documents",
       "topic": "Employee documents",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR143",
@@ -5919,7 +5919,7 @@
       "theme": "documents",
       "topic": "Legacy document generation",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente."
+      "answerNote": "Legacy feature: current behavior may differ."
     },
     {
       "id": "HR144",
@@ -6037,7 +6037,7 @@
       "theme": "employee-center",
       "topic": "Catalog categories",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR147",
@@ -6077,7 +6077,7 @@
       "theme": "lifecycle",
       "topic": "Lifecycle Events",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR148",
@@ -6154,7 +6154,7 @@
       "theme": "roles",
       "topic": "Dashboard roles",
       "status": "open",
-      "answerNote": "Em aberto: nenhuma alternativa foi confirmada pela documentação oficial."
+      "answerNote": "Open: no option has been confirmed by the official documentation."
     },
     {
       "id": "HR151",
@@ -6196,7 +6196,7 @@
       "theme": "cases",
       "topic": "HR profiles",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: os simulados de origem marcavam D."
+      "answerNote": "Answer key corrected: the original mock exams marked D."
     }
   ]
 }

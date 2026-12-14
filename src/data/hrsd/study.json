@@ -3,25 +3,25 @@
     {
       "code": "architecture",
       "name": "HR System Architecture",
-      "short": "Arquitetura",
+      "short": "Architecture",
       "weight": 30
     },
     {
       "code": "core-apps",
       "name": "Core HR Applications and Employee Center",
-      "short": "Aplicações e Employee Center",
+      "short": "Applications and Employee Center",
       "weight": 40
     },
     {
       "code": "security",
       "name": "Platform, Role, and Contextual Security",
-      "short": "Segurança",
+      "short": "Security",
       "weight": 30
     },
     {
       "code": "additional",
       "name": "Additional / legacy training topics",
-      "short": "Tópicos adicionais",
+      "short": "Additional topics",
       "weight": 0,
       "extra": true
     }
@@ -30,62 +30,62 @@
     {
       "id": "scopes-plugins",
       "domain": "architecture",
-      "title": "Escopos, aplicações e plugins"
+      "title": "Scopes, applications and plugins"
     },
     {
       "id": "data-model",
       "domain": "architecture",
-      "title": "Tabelas, COEs, perfis HR e modelo de dados"
+      "title": "Tables, COEs, HR profiles and data model"
     },
     {
       "id": "cases",
       "domain": "core-apps",
-      "title": "Casos, serviços e atribuição"
+      "title": "Cases, services and assignment"
     },
     {
       "id": "lifecycle",
       "domain": "core-apps",
-      "title": "Lifecycle Events, campanhas e público-alvo"
+      "title": "Lifecycle Events, campaigns and audiences"
     },
     {
       "id": "employee-center",
       "domain": "core-apps",
-      "title": "Employee Center, catálogo e busca"
+      "title": "Employee Center, catalog and search"
     },
     {
       "id": "documents",
       "domain": "core-apps",
-      "title": "Documentos, formulários e e-signature"
+      "title": "Documents, forms and e-signature"
     },
     {
       "id": "analytics-integrations",
       "domain": "core-apps",
-      "title": "Relatórios, pesquisas e integrações"
+      "title": "Reports, surveys and integrations"
     },
     {
       "id": "roles",
       "domain": "security",
-      "title": "Papéis HR e administração de grupos"
+      "title": "HR roles and group administration"
     },
     {
       "id": "contextual-security",
       "domain": "security",
-      "title": "Segurança contextual e COE"
+      "title": "Contextual and COE security"
     },
     {
       "id": "platform-security",
       "domain": "security",
-      "title": "ACLs, escopos e segurança da plataforma"
+      "title": "ACLs, scopes and platform security"
     },
     {
       "id": "user-criteria",
       "domain": "security",
-      "title": "User criteria e acesso ao conhecimento"
+      "title": "User criteria and knowledge access"
     },
     {
       "id": "additional",
       "domain": "additional",
-      "title": "Tópicos adicionais de treinamento"
+      "title": "Additional training topics"
     }
   ],
   "exam": {

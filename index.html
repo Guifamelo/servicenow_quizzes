@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>ServiceNow Practice Quiz — Início</title>
-<link rel="stylesheet" href="src/css/quiz.css?v=8">
+<title>ServiceNow Practice Quiz — Home</title>
+<link rel="stylesheet" href="src/css/quiz.css?v=9">
 </head>
 <body>
 <div class="app">
@@ -15,139 +15,139 @@
     <div class="header-top">
       <div>
         <h1>ServiceNow Practice Quiz</h1>
-        <div class="sub" id="pageSub">Escolha a certificação que você quer praticar</div>
+        <div class="sub" id="pageSub">Choose the certification you want to practice</div>
       </div>
       <div class="header-actions">
-        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙 Escuro</button>
+        <button type="button" class="hdr-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙 Dark</button>
       </div>
     </div>
   </header>
 
   <section class="cert-section" id="cert-chooser">
-  <h2>Qual certificação você vai estudar?</h2>
-  <p>Escolha uma certificação para ver os modos de prática. Seu progresso fica salvo separadamente em cada uma.</p>
+  <h2>Which certification are you studying for?</h2>
+  <p>Choose a certification to see its practice modes. Your progress is saved separately for each one.</p>
   <div class="cert-list">
     <a class="cert-card" href="#cis-df">
       <span class="kicker">CIS-DF</span>
       <strong>Data Foundations</strong>
       <span class="cert-desc">CMDB &amp; CSDM</span>
-      <span class="cert-meta">195 questões · simulados, estudo por classificação e pacotes de 65</span>
-      <span class="cert-go">Escolher →</span>
+      <span class="cert-meta">195 questions · practice exams, study by classification and 65-question packs</span>
+      <span class="cert-go">Choose →</span>
     </a>
     <a class="cert-card" href="#hrsd">
       <span class="kicker">CIS-HRSD</span>
       <strong>HR Service Delivery</strong>
-      <span class="cert-desc">HR, Employee Center e segurança contextual</span>
-      <span class="cert-meta">99 questões revisadas · exame de 60 questões em 90 min · estudo por tema</span>
-      <span class="cert-go">Escolher →</span>
+      <span class="cert-desc">HR, Employee Center and contextual security</span>
+      <span class="cert-meta">99 reviewed questions · 60-question exam in 90 min · study by theme</span>
+      <span class="cert-go">Choose →</span>
     </a>
     <a class="cert-card" href="#csm">
       <span class="kicker">CIS-CSM</span>
       <strong>Customer Service Management</strong>
-      <span class="cert-desc">Casos, contas, canais e portais</span>
-      <span class="cert-meta">164 questões revisadas · exame de 60 questões em 90 min · estudo por tema</span>
-      <span class="cert-go">Escolher →</span>
+      <span class="cert-desc">Cases, accounts, channels and portals</span>
+      <span class="cert-meta">164 reviewed questions · 60-question exam in 90 min · study by theme</span>
+      <span class="cert-go">Choose →</span>
     </a>
   </div>
   </section>
 
   <section class="cert-section" id="cis-df" data-title="CIS-DF · Data Foundations" hidden>
-  <a class="back-link" href="#">← Trocar certificação</a>
+  <a class="back-link" href="#">← Change certification</a>
   <h2>CIS-DF · Data Foundations</h2>
-  <p>CMDB &amp; CSDM · 195 questões</p>
+  <p>CMDB &amp; CSDM · 195 questions</p>
   <div class="route-list">
     <div class="route-card">
-      <div class="kicker">Rota A</div>
-      <h2>Simulados</h2>
-      <p>Pratique no formato do exame: questões misturadas de todos os tópicos, cronômetro e relatório completo.</p>
+      <div class="kicker">Route A</div>
+      <h2>Practice exams</h2>
+      <p>Practice in the exam format: questions mixed from every topic, a timer and a full report.</p>
       <ul>
-        <li>Quiz Completo com todas as questões</li>
-        <li>Quizzes fixos de 30, 40, 50 e 75 questões</li>
-        <li>Refazer só as erradas e histórico de tentativas</li>
+        <li>Full Quiz with every question</li>
+        <li>Fixed quizzes of 30, 40, 50 and 75 questions</li>
+        <li>Retry only the wrong answers, plus attempt history</li>
       </ul>
-      <a class="btn-primary" href="cis_df_quiz.html">Abrir simulados</a>
+      <a class="btn-primary" href="cis_df_quiz.html">Open practice exams</a>
     </div>
     <div class="route-card">
-      <div class="kicker">Rota B</div>
-      <h2>Estudo por classificação</h2>
-      <p>Estude por tema, do fundamento ao consumo, e ataque os conceitos que o exame mais confunde.</p>
+      <div class="kicker">Route B</div>
+      <h2>Study by classification</h2>
+      <p>Study by topic, from the fundamentals to consumption, and tackle the concepts the exam most often mixes up.</p>
       <ul>
-        <li>Trilha de estudo em 4 fases (10 domínios)</li>
-        <li>Pares confundíveis, filtros por nível e por tag</li>
-        <li>Lista de questões sinalizadas para revisão</li>
+        <li>Study path in 4 phases (10 domains)</li>
+        <li>Confusable pairs, level and tag filters</li>
+        <li>List of questions flagged for review</li>
       </ul>
-      <a class="btn-primary" href="estudo.html">Abrir estudo</a>
+      <a class="btn-primary" href="estudo.html">Open study</a>
     </div>
     <div class="route-card">
-      <div class="kicker">Rota C</div>
-      <h2>Pacotes de 65</h2>
-      <p>O banco inteiro dividido em três provas equivalentes. Fazendo as três, você passa por todas as questões uma única vez.</p>
+      <div class="kicker">Route C</div>
+      <h2>65-question packs</h2>
+      <p>The whole bank split into three equivalent exams. Taking all three, you see every question exactly once.</p>
       <ul>
-        <li>3 quizzes fixos de 65 questões (65 × 3 = 195)</li>
-        <li>Nenhuma questão se repete entre os pacotes</li>
-        <li>Cada pacote com cerca de um terço de cada domínio</li>
+        <li>3 fixed 65-question quizzes (65 × 3 = 195)</li>
+        <li>No question repeats across packs</li>
+        <li>Each pack has about a third of each domain</li>
       </ul>
-      <a class="btn-primary" href="pacotes.html">Abrir pacotes</a>
+      <a class="btn-primary" href="pacotes.html">Open packs</a>
     </div>
   </div>
   </section>
 
   <section class="cert-section" id="csm" data-title="CIS-CSM · Customer Service Management" hidden>
-  <a class="back-link" href="#">← Trocar certificação</a>
+  <a class="back-link" href="#">← Change certification</a>
   <h2>CIS-CSM · Customer Service Management</h2>
-  <p>164 questões com gabarito confirmado, mais 54 para estudo com aviso</p>
+  <p>164 questions with a confirmed answer key, plus 54 for study with a note</p>
   <div class="route-list">
     <div class="route-card">
-      <div class="kicker">Rota A</div>
-      <h2>Simulados</h2>
-      <p>Pratique no formato do exame, só com questões de gabarito confirmado na documentação oficial.</p>
+      <div class="kicker">Route A</div>
+      <h2>Practice exams</h2>
+      <p>Practice in the exam format, using only questions whose answers are confirmed by the official documentation.</p>
       <ul>
-        <li>Exame no formato oficial: 60 questões em 90 minutos</li>
-        <li>Todas as 164 questões revisadas</li>
-        <li>Refazer só as erradas e histórico de tentativas</li>
+        <li>Official-format exam: 60 questions in 90 minutes</li>
+        <li>All 164 reviewed questions</li>
+        <li>Retry only the wrong answers, plus attempt history</li>
       </ul>
-      <a class="btn-primary" href="csm_quiz.html">Abrir simulados</a>
+      <a class="btn-primary" href="csm_quiz.html">Open practice exams</a>
     </div>
     <div class="route-card">
-      <div class="kicker">Rota B</div>
-      <h2>Estudo por tema</h2>
-      <p>Estude um domínio ou um tema de cada vez e veja onde precisa reforçar.</p>
+      <div class="kicker">Route B</div>
+      <h2>Study by theme</h2>
+      <p>Study one domain or theme at a time and see where you need to improve.</p>
       <ul>
-        <li>5 domínios do exame, com o peso de cada um</li>
-        <li>19 temas dentro dos domínios</li>
-        <li>Questões não confirmadas e históricas, com aviso</li>
+        <li>5 exam domains, with the weight of each one</li>
+        <li>19 themes within the domains</li>
+        <li>Unconfirmed and legacy questions, with a note</li>
       </ul>
-      <a class="btn-primary" href="csm_estudo.html">Abrir estudo</a>
+      <a class="btn-primary" href="csm_estudo.html">Open study</a>
     </div>
   </div>
   </section>
 
   <section class="cert-section" id="hrsd" data-title="CIS-HRSD · HR Service Delivery" hidden>
-  <a class="back-link" href="#">← Trocar certificação</a>
+  <a class="back-link" href="#">← Change certification</a>
   <h2>CIS-HRSD · HR Service Delivery</h2>
-  <p>99 questões com gabarito confirmado, 12 históricas e 39 em aberto para leitura</p>
+  <p>99 questions with a confirmed answer key, 12 legacy and 39 open questions for reading</p>
   <div class="route-list">
     <div class="route-card">
-      <div class="kicker">Rota A</div>
-      <h2>Simulados</h2>
-      <p>Pratique no formato do exame, só com questões de gabarito confirmado na documentação oficial.</p>
+      <div class="kicker">Route A</div>
+      <h2>Practice exams</h2>
+      <p>Practice in the exam format, using only questions whose answers are confirmed by the official documentation.</p>
       <ul>
-        <li>Exame no formato oficial: 60 questões em 90 minutos</li>
-        <li>Todas as 99 questões revisadas</li>
-        <li>Refazer só as erradas e histórico de tentativas</li>
+        <li>Official-format exam: 60 questions in 90 minutes</li>
+        <li>All 99 reviewed questions</li>
+        <li>Retry only the wrong answers, plus attempt history</li>
       </ul>
-      <a class="btn-primary" href="hrsd_quiz.html">Abrir simulados</a>
+      <a class="btn-primary" href="hrsd_quiz.html">Open practice exams</a>
     </div>
     <div class="route-card">
-      <div class="kicker">Rota B</div>
-      <h2>Estudo por tema</h2>
-      <p>Estude um domínio ou um tema de cada vez e veja onde precisa reforçar.</p>
+      <div class="kicker">Route B</div>
+      <h2>Study by theme</h2>
+      <p>Study one domain or theme at a time and see where you need to improve.</p>
       <ul>
-        <li>3 domínios do exame, com o peso de cada um</li>
-        <li>11 temas dentro dos domínios</li>
-        <li>Questões históricas e em aberto, com aviso</li>
+        <li>3 exam domains, with the weight of each one</li>
+        <li>11 themes within the domains</li>
+        <li>Legacy and open questions, with a note</li>
       </ul>
-      <a class="btn-primary" href="hrsd_estudo.html">Abrir estudo</a>
+      <a class="btn-primary" href="hrsd_estudo.html">Open study</a>
     </div>
   </div>
   </section>
@@ -160,7 +160,7 @@ function applyTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem(THEME_KEY, theme);
   const btn = document.getElementById('themeToggle');
-  if(btn) btn.textContent = theme === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+  if(btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
 }
 function toggleTheme(){
   const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -178,8 +178,8 @@ function showView(){
   CERT_IDS.forEach(c => { document.getElementById(c).hidden = c !== cert; });
   const section = cert && document.getElementById(cert);
   document.getElementById('pageSub').textContent = section
-    ? section.dataset.title + ' · escolha como quer praticar'
-    : 'Escolha a certificação que você quer praticar';
+    ? section.dataset.title + ' · choose how to practice'
+    : 'Choose the certification you want to practice';
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', showView);

@@ -35,7 +35,7 @@
       "theme": "knowledge",
       "topic": "Community knowledge harvesting",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Role preconditions prevent treating False as an unconditional role-permission statement; retain as tentative."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Role preconditions prevent treating False as an unconditional role-permission statement; retain as tentative."
     },
     {
       "id": "CSM002",
@@ -112,7 +112,7 @@
       "theme": "lifecycle",
       "topic": "Creating cases",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Current creation guidance says cases can originate from associated entities, not an exclusive three-place list. Contact may also qualify; do not score this choose-three version."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Current creation guidance says cases can originate from associated entities, not an exclusive three-place list. Contact may also qualify; do not score this choose-three version."
     },
     {
       "id": "CSM004",
@@ -196,7 +196,7 @@
       "theme": "routing",
       "topic": "Matching rules",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: o simulado de origem marcava A."
+      "answerNote": "Answer key corrected: the original mock exam marked A."
     },
     {
       "id": "CSM006",
@@ -361,7 +361,7 @@
       "theme": "lifecycle",
       "topic": "Classic case timeline",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Rechecked the Zurich classic timeline: blue circles are state changes. Keep historical; current ribbon blue ranges represent customer time."
+      "answerNote": "Legacy feature: current behavior may differ. Rechecked the Zurich classic timeline: blue circles are state changes. Keep historical; current ribbon blue ranges represent customer time."
     },
     {
       "id": "CSM010",
@@ -490,7 +490,7 @@
       "theme": "implementation",
       "topic": "Implementation success factors",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The exact four-way exclusion remains unsupported; the source key is a study suggestion only."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The exact four-way exclusion remains unsupported; the source key is a study suggestion only."
     },
     {
       "id": "CSM013",
@@ -530,7 +530,7 @@
       "theme": "implementation",
       "topic": "Solution design",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The primary success map favors baseline functionality, but does not establish a unique three-choice priority list."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The primary success map favors baseline functionality, but does not establish a unique three-choice priority list."
     },
     {
       "id": "CSM014",
@@ -573,7 +573,7 @@
       "theme": "implementation",
       "topic": "Engagement management",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The engagement-manager sheet supports coordination/intermediation generally, not this exact before-workshop pair. Keep A/B tentative rather than certify a correction."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The engagement-manager sheet supports coordination/intermediation generally, not this exact before-workshop pair. Keep A/B tentative rather than certify a correction."
     },
     {
       "id": "CSM015",
@@ -615,7 +615,7 @@
       "theme": "implementation",
       "topic": "Pre-engagement planning",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Public guidance does not establish this as the only required pre-engagement document. The supplied B stays unscored."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Public guidance does not establish this as the only required pre-engagement document. The supplied B stays unscored."
     },
     {
       "id": "CSM016",
@@ -659,7 +659,7 @@
       "theme": "knowledge",
       "topic": "Knowledge content",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Contract information can literally appear inside an article; the requested three cannot be certified without narrowing the question."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Contract information can literally appear inside an article; the requested three cannot be certified without narrowing the question."
     },
     {
       "id": "CSM017",
@@ -701,7 +701,7 @@
       "theme": "knowledge",
       "topic": "Contextual Search",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: o simulado de origem marcava B."
+      "answerNote": "Answer key corrected: the original mock exam marked B."
     },
     {
       "id": "CSM018",
@@ -828,7 +828,7 @@
       "theme": "knowledge",
       "topic": "Knowledge product entitlements",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Only the product-based restriction is directly established. Exact reductions in call/case volume are not a universal documented three-choice outcome."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Only the product-based restriction is directly established. Exact reductions in call/case volume are not a universal documented three-choice outcome."
     },
     {
       "id": "CSM021",
@@ -912,7 +912,7 @@
       "theme": "accounts",
       "topic": "Proxy contacts",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Brazil procedure now uses sn_csm_proxy_cont while other role references retain the older name. The functions fit B/D, but the identifier conflict prevents scoring."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Brazil procedure now uses sn_csm_proxy_cont while other role references retain the older name. The functions fit B/D, but the identifier conflict prevents scoring."
     },
     {
       "id": "CSM023",
@@ -1028,7 +1028,7 @@
       "theme": "install",
       "topic": "Plugin dependencies",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The retrieved dependency list is Yokohama, not a Brazil dependency guarantee. Keep D historical."
+      "answerNote": "Legacy feature: current behavior may differ. The retrieved dependency list is Yokohama, not a Brazil dependency guarantee. Keep D historical."
     },
     {
       "id": "CSM027",
@@ -1111,7 +1111,7 @@
       "theme": "channels",
       "topic": "Social channels",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. A schema/channel example is not proof of an exhaustive current Facebook/Twitter/LinkedIn availability list."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. A schema/channel example is not proof of an exhaustive current Facebook/Twitter/LinkedIn availability list."
     },
     {
       "id": "CSM029",
@@ -1289,7 +1289,7 @@
       "theme": "portals",
       "topic": "Community forum users",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The three offered forum user types are documented, but Communities is hidden for new Brazil instances; retain for historical review only."
+      "answerNote": "Legacy feature: current behavior may differ. The three offered forum user types are documented, but Communities is hidden for new Brazil instances; retain for historical review only."
     },
     {
       "id": "CSM033",
@@ -1328,7 +1328,7 @@
       "theme": "portals",
       "topic": "Communities licensing",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. No authenticated current licensing schedule was available to certify these absolute licensing claims."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. No authenticated current licensing schedule was available to certify these absolute licensing claims."
     },
     {
       "id": "CSM034",
@@ -1358,7 +1358,7 @@
       "theme": "portals",
       "topic": "Community moderation",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The configurable reporting threshold disproves a universal one-report rule; historical context remains visible."
+      "answerNote": "Legacy feature: current behavior may differ. The configurable reporting threshold disproves a universal one-report rule; historical context remains visible."
     },
     {
       "id": "CSM035",
@@ -1401,7 +1401,7 @@
       "theme": "case-config",
       "topic": "Case types",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Modern playbook applications add further case types, so the unqualified Product/Order pair is not exhaustive."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Modern playbook applications add further case types, so the unqualified Product/Order pair is not exhaustive."
     },
     {
       "id": "CSM036",
@@ -1525,7 +1525,7 @@
       "theme": "consumers",
       "topic": "Consumer data permissions",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. No table/field ACL evidence establishes the blanket cannot-update claim for all configurations and granular role combinations."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. No table/field ACL evidence establishes the blanket cannot-update claim for all configurations and granular role combinations."
     },
     {
       "id": "CSM039",
@@ -1844,7 +1844,7 @@
       "theme": "channels",
       "topic": "OpenFrame configurations",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The guide permits multiple configurations but provides no literal unlimited guarantee; keep B tentative."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The guide permits multiple configurations but provides no literal unlimited guarantee; keep B tentative."
     },
     {
       "id": "CSM048",
@@ -1883,7 +1883,7 @@
       "theme": "implementation",
       "topic": "Data migration",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The migration categories are not an exclusive two-record list; preserving case history can also be legitimate."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The migration categories are not an exclusive two-record list; preserving case history can also be legitimate."
     },
     {
       "id": "CSM049",
@@ -2060,7 +2060,7 @@
       "theme": "channels",
       "topic": "Portal communication channels",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The claimed default two-channel pair is not shown in current portal guidance; web and chat fit the UI but do not validate the supplied Chat/Email pair."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The claimed default two-channel pair is not shown in current portal guidance; web and chat fit the UI but do not validate the supplied Chat/Email pair."
     },
     {
       "id": "CSM053",
@@ -2238,7 +2238,7 @@
       "theme": "portals",
       "topic": "Communities licensing",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. No accessible current licensing terms establish the blanket assertion or its converse; keep the source False unscored."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. No accessible current licensing terms establish the blanket assertion or its converse; keep the source False unscored."
     },
     {
       "id": "CSM058",
@@ -2314,7 +2314,7 @@
       "theme": "implementation",
       "topic": "Demo data removal",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Only an official indexed support excerpt was accessible; it cannot establish the exact two release-path choices."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Only an official indexed support excerpt was accessible; it cannot establish the exact two release-path choices."
     },
     {
       "id": "CSM060",
@@ -2489,7 +2489,7 @@
       "theme": "implementation",
       "topic": "Import good practices",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The two marked import practices remain plausible but the complete pair lacks accessible primary support; no scored key."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The two marked import practices remain plausible but the complete pair lacks accessible primary support; no scored key."
     },
     {
       "id": "CSM065",
@@ -2723,7 +2723,7 @@
       "theme": "implementation",
       "topic": "Support desk planning",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Support tools can also influence a desk design, so the exact choose-four exclusion cannot be justified from the primary material."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Support tools can also influence a desk design, so the exact choose-four exclusion cannot be justified from the primary material."
     },
     {
       "id": "CSM071",
@@ -2802,7 +2802,7 @@
       "theme": "case-config",
       "topic": "Demo case types",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. Order is retained only as the older demo-data answer; it is not a current exhaustive case-type statement."
+      "answerNote": "Legacy feature: current behavior may differ. Order is retained only as the older demo-data answer; it is not a current exhaustive case-type statement."
     },
     {
       "id": "CSM073",
@@ -2957,7 +2957,7 @@
       "theme": "portals",
       "topic": "Cases from community questions",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The two roles are documented for community-to-case creation, with the Brazil new-installation restriction made explicit."
+      "answerNote": "Legacy feature: current behavior may differ. The two roles are documented for community-to-case creation, with the Brazil new-installation restriction made explicit."
     },
     {
       "id": "CSM077",
@@ -3258,7 +3258,7 @@
       "theme": "portals",
       "topic": "Community benefits",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The benefits are plausible but multiple marketing effects can occur; the exact three-item selection is not established by accessible primary evidence."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The benefits are plausible but multiple marketing effects can occur; the exact three-item selection is not established by accessible primary evidence."
     },
     {
       "id": "CSM085",
@@ -3458,7 +3458,7 @@
       "theme": "ai-guidance",
       "topic": "Virtual Agent NLU setup",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Current NLU settings default the provider and activation on new installations; the asserted mandatory two-step premise is outdated and not scored."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Current NLU settings default the provider and activation on new installations; the asserted mandatory two-step premise is outdated and not scored."
     },
     {
       "id": "CSM090",
@@ -3546,7 +3546,7 @@
       "theme": "knowledge",
       "topic": "Knowledge product entitlement property",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: o simulado de origem marcava D."
+      "answerNote": "Answer key corrected: the original mock exam marked D."
     },
     {
       "id": "CSM092",
@@ -3742,7 +3742,7 @@
       "theme": "routing",
       "topic": "AWA overflow",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Overflow has configured eligibility conditions and timing; the immediate capacity-trigger claim is too absolute to certify."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Overflow has configured eligibility conditions and timing; the immediate capacity-trigger claim is too absolute to certify."
     },
     {
       "id": "CSM097",
@@ -3862,7 +3862,7 @@
       "theme": "accounts",
       "topic": "Proxy contacts",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Proxy Contact is the intended role, but the option misspells the identifier and current Brazil guidance uses sn_csm_proxy_cont; retain only a tentative answer."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Proxy Contact is the intended role, but the option misspells the identifier and current Brazil guidance uses sn_csm_proxy_cont; retain only a tentative answer."
     },
     {
       "id": "CSM100",
@@ -4297,7 +4297,7 @@
       "theme": "catalog",
       "topic": "Product/catalog relationship plugin",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The named Product Model/Catalog relationship plugin is deprecated from Xanadu; keep its intended contextual-catalog answer as historical only."
+      "answerNote": "Legacy feature: current behavior may differ. The named Product Model/Catalog relationship plugin is deprecated from Xanadu; keep its intended contextual-catalog answer as historical only."
     },
     {
       "id": "CSM110",
@@ -4339,7 +4339,7 @@
       "theme": "integrations",
       "topic": "ITSM case updates",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The retrieved incident integration explicitly updates case work notes, but the universal incident/problem/change statement lacks complete current corroboration; withhold scoring."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The retrieved incident integration explicitly updates case work notes, but the universal incident/problem/change statement lacks complete current corroboration; withhold scoring."
     },
     {
       "id": "CSM111",
@@ -4623,7 +4623,7 @@
       "theme": "implementation",
       "topic": "Implementation workshops",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Financial handling can also be sound workshop practice; the exact three-choice training list is not uniquely verified."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Financial handling can also be sound workshop practice; the exact three-choice training list is not uniquely verified."
     },
     {
       "id": "CSM118",
@@ -5031,7 +5031,7 @@
       "theme": "products",
       "topic": "Model categories",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Model categories also classify product models in current documentation, making C plausible alongside the three marked choices; the exact choose-three exclusion is not certified."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Model categories also classify product models in current documentation, making C plausible alongside the three marked choices; the exact choose-three exclusion is not certified."
     },
     {
       "id": "CSM128",
@@ -5245,7 +5245,7 @@
       "theme": "implementation",
       "topic": "Customization",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The choices mix custom functionality with implementation mechanisms; the broad definition cannot establish one exclusive current answer."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The choices mix custom functionality with implementation mechanisms; the broad definition cannot establish one exclusive current answer."
     },
     {
       "id": "CSM133",
@@ -5283,7 +5283,7 @@
       "theme": "workspace",
       "topic": "In-form analytics",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The requested popup is In-form Analytics, an older feature deprecated for new instances and Platform Analytics migration."
+      "answerNote": "Legacy feature: current behavior may differ. The requested popup is In-form Analytics, an older feature deprecated for new instances and Platform Analytics migration."
     },
     {
       "id": "CSM134",
@@ -5369,7 +5369,7 @@
       "theme": "portals",
       "topic": "Customer portal access",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Current role guidance also permits service-contract access; the exact three default-visibility choices cannot be certified without configuration context."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Current role guidance also permits service-contract access; the exact three default-visibility choices cannot be certified without configuration context."
     },
     {
       "id": "CSM136",
@@ -5531,7 +5531,7 @@
       "theme": "workspace",
       "topic": "Special handling entities",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Consumer is plausible as an entity, but configurable support for arbitrary tables does not establish this as an out-of-box entity setting."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Consumer is plausible as an entity, but configurable support for arbitrary tables does not establish this as an out-of-box entity setting."
     },
     {
       "id": "CSM140",
@@ -5570,7 +5570,7 @@
       "theme": "catalog",
       "topic": "Default customer catalogs",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The accessible current integration page does not certify the two default catalog names; retain AB as tentative only."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The accessible current integration page does not certify the two default catalog names; retain AB as tentative only."
     },
     {
       "id": "CSM141",
@@ -5823,7 +5823,7 @@
       "theme": "accounts",
       "topic": "Unique account responsibility",
       "status": "reviewed",
-      "answerNote": "Gabarito corrigido: o simulado de origem marcava D."
+      "answerNote": "Answer key corrected: the original mock exam marked D."
     },
     {
       "id": "CSM147",
@@ -5944,7 +5944,7 @@
       "theme": "consumers",
       "topic": "Consumer data permissions",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Current granular consumer-data permissions and inherited roles make the exhaustive two-role claim unsafe without the actual ACL context."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Current granular consumer-data permissions and inherited roles make the exhaustive two-role claim unsafe without the actual ACL context."
     },
     {
       "id": "CSM150",
@@ -6105,7 +6105,7 @@
       "theme": "integrations",
       "topic": "ITSM integration roles",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Granular incident write roles now permit creation, so the claimed universal itil requirement is not current and is excluded from scoring."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Granular incident write roles now permit creation, so the claimed universal itil requirement is not current and is excluded from scoring."
     },
     {
       "id": "CSM154",
@@ -6442,7 +6442,7 @@
       "theme": "workspace",
       "topic": "Legacy workspace comparison",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The comparison uses the retired Agent Workspace; creation is supported in Configurable/CRM Workspace but the historical exclusivity is not current exam guidance."
+      "answerNote": "Legacy feature: current behavior may differ. The comparison uses the retired Agent Workspace; creation is supported in Configurable/CRM Workspace but the historical exclusivity is not current exam guidance."
     },
     {
       "id": "CSM162",
@@ -6724,7 +6724,7 @@
       "theme": "channels",
       "topic": "Social case creation",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Automatic social case creation depends on the integration and channel setup; the current schema source cannot certify the exhaustive channel behavior."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Automatic social case creation depends on the integration and channel setup; the current schema source cannot certify the exhaustive channel behavior."
     },
     {
       "id": "CSM169",
@@ -6929,7 +6929,7 @@
       "theme": "workspace",
       "topic": "Agent Assist sources",
       "status": "legacy",
-      "answerNote": "Funcionalidade antiga: o comportamento atual pode ser diferente. The exact three default sources are documented in Xanadu Agent Assist guidance, but not confirmed as current Brazil defaults; retain only as a historical question."
+      "answerNote": "Legacy feature: current behavior may differ. The exact three default sources are documented in Xanadu Agent Assist guidance, but not confirmed as current Brazil defaults; retain only as a historical question."
     },
     {
       "id": "CSM174",
@@ -7051,7 +7051,7 @@
       "theme": "integrations",
       "topic": "FSM case synchronization",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The readable current FSM overview does not establish a universal case/work-order sync prohibition; A remains tentative rather than a scored rule."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The readable current FSM overview does not establish a universal case/work-order sync prohibition; A remains tentative rather than a scored rule."
     },
     {
       "id": "CSM177",
@@ -7183,7 +7183,7 @@
       "theme": "implementation",
       "topic": "Application scoping",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Scope supports delegated ownership and resource protection, but the absolute claim of independence from IT is not established by the current primary source. The exact choose-three set remains tentative."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Scope supports delegated ownership and resource protection, but the absolute claim of independence from IT is not established by the current primary source. The exact choose-three set remains tentative."
     },
     {
       "id": "CSM180",
@@ -7234,7 +7234,7 @@
       "theme": "escalation",
       "topic": "Account escalation access",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Current agent inheritance includes an escalation requester through de-escalation requester; absence of the role is not a clean default explanation, so the exact pair remains unscored."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Current agent inheritance includes an escalation requester through de-escalation requester; absence of the role is not a clean default explanation, so the exact pair remains unscored."
     },
     {
       "id": "CSM181",
@@ -7272,7 +7272,7 @@
       "theme": "workspace",
       "topic": "Historic analytics collection",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Historical data collection is the intended operation, but the exact current job label has not been verified from accessible primary evidence."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Historical data collection is the intended operation, but the exact current job label has not been verified from accessible primary evidence."
     },
     {
       "id": "CSM182",
@@ -7633,7 +7633,7 @@
       "theme": "accounts",
       "topic": "Partners and third parties",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The current core account definition does not establish these exclusive partner/third-party ownership assumptions; retain the marked pair as tentative context only."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The current core account definition does not establish these exclusive partner/third-party ownership assumptions; retain the marked pair as tentative context only."
     },
     {
       "id": "CSM192",
@@ -7802,7 +7802,7 @@
       "theme": "channels",
       "topic": "Conversation history",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Prior-conversation access plausibly reduces search effort, but the exact two business-outcome claims are not fully verified by the accessible current feature page."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Prior-conversation access plausibly reduces search effort, but the exact two business-outcome claims are not fully verified by the accessible current feature page."
     },
     {
       "id": "CSM196",
@@ -7882,7 +7882,7 @@
       "theme": "portals",
       "topic": "Work order visibility",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The current accessible FSM material does not verify the exact two company-hierarchy visibility roles; do not score this pair."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The current accessible FSM material does not verify the exact two company-hierarchy visibility roles; do not score this pair."
     },
     {
       "id": "CSM198",
@@ -7962,7 +7962,7 @@
       "theme": "accounts",
       "topic": "Primary contact account",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The primary Account field has one account, but relationship records can associate a contact with additional accounts. Without specifying the primary field, the single-answer wording is ambiguous."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The primary Account field has one account, but relationship records can associate a contact with additional accounts. Without specifying the primary field, the single-answer wording is ambiguous."
     },
     {
       "id": "CSM200",
@@ -8048,7 +8048,7 @@
       "theme": "integrations",
       "topic": "FSM integration benefits",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. The integration overview confirms work-order information, but the complete two-benefit creation-and-customer-visibility statement lacks sufficiently specific current evidence."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. The integration overview confirms work-order information, but the complete two-benefit creation-and-customer-visibility statement lacks sufficiently specific current evidence."
     },
     {
       "id": "CSM202",
@@ -8374,7 +8374,7 @@
       "theme": "case-config",
       "topic": "Case type hierarchy",
       "status": "unconfirmed",
-      "answerNote": "Resposta sugerida, não confirmada pela documentação oficial. Leaf-level is plausible terminology, but the exact label is not established by the accessible official case-type hierarchy material."
+      "answerNote": "Suggested answer, not confirmed by the official documentation. Leaf-level is plausible terminology, but the exact label is not established by the accessible official case-type hierarchy material."
     },
     {
       "id": "CSM210",
